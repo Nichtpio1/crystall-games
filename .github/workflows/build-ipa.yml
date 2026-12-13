@@ -4735,6 +4735,11 @@ jobs:
             echo "===== failing build commands ====="
             sed -n '/The following build commands failed/,/failures)/p' \
               "$GITHUB_WORKSPACE/archive.log" | cut -c1-200 | head -15
+            # Crystall Games: the same lines as annotations, which the public API shows without a sign-in.
+            { grep -E "^[^ ].*: (error|fatal error):" "$GITHUB_WORKSPACE/archive.log" | head -12
+              grep -E "Undefined symbol|^ld: |symbol\(s\) not found|duplicate symbol" "$GITHUB_WORKSPACE/archive.log" | head -12
+              sed -n '/The following build commands failed/,/failures)/p' "$GITHUB_WORKSPACE/archive.log" | head -8
+            } | cut -c1-400 | while IFS= read -r line; do echo "::error title=Archive::${line//%/%25}"; done
           fi
           exit "$rc"
 
