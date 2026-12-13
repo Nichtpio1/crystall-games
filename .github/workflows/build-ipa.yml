@@ -2461,6 +2461,16 @@ jobs:
         shell: bash
         run: |
           INC="$GITHUB_WORKSPACE/madeira-d3d12/third_party/metal-shader-converter/include"
+          # Crystall Games: BCD's public tree no longer tracks Apple's iOS library (its 0.1.573 removed it; Apple's agreement
+          # allows distributing it inside the app for shader conversion, not hosting it). It is taken here from the commit of this
+          # repository's history that tracked it, only into the app being built; deps.sh checks its pinned SHA-256 below.
+          MSC_LIB=app/Madeira/d3d12/libmetalirconverter.dylib
+          if [ ! -f "$MSC_LIB" ]; then
+            git fetch -q --no-tags --depth 1 origin 8a8cabebe5fdf159af0a4c69fcff85b3b1fc4e05 \
+              && git show FETCH_HEAD:app/Madeira/d3d12/libmetalirconverter.dylib > "$MSC_LIB" \
+              && echo "::notice::Metal Shader Converter iOS library taken from commit 8a8cabeb ($(wc -c < "$MSC_LIB" | tr -d ' ') bytes)" \
+              || { rm -f "$MSC_LIB"; echo "::error::the Metal Shader Converter iOS library could not be taken from commit 8a8cabeb"; }
+          fi
           if ! bash -c 'source build/madeira-d3d12/deps.sh'; then
             echo "::error::the vendored Metal Shader Converter does not match its pinned hashes (build/madeira-d3d12/deps.sh)"
             exit 1
