@@ -4708,6 +4708,15 @@ jobs:
         shell: bash
         run: |
           set +e
+          # Crystall Games: Xcode copies these folders into the app and stops (CpResource) when one is missing. compat was made only
+          # by the LuaJIT step for LOVE games, which this fork does not build; gl and vulkan come from steps that may fail softly.
+          for d in compat gl vulkan; do
+            if [ ! -d "app/Madeira/$d" ]; then
+              mkdir -p "app/Madeira/$d"
+              echo "Crystall Games builds nothing for this folder; Minecraft Legends and Dungeons do not need it." > "app/Madeira/$d/README.txt"
+              echo "::warning title=Crystall Games::app/Madeira/$d was missing; an empty folder is packed in its place"
+            fi
+          done
           # madeira-bcd pool-reserve: BCD_POOL_BSS_MB=1152 in the environment (run.sh / local_ci.py pass
           # it through) compiles JITAllocator.c's exec-time JIT pool reservation in. Unset or 0: the
           # command is exactly the one before, and the build carries no reservation.
