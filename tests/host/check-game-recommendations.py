@@ -2192,7 +2192,7 @@ MATCH = {
     'star-wars-galactic-racer': {'steamAppIDs': [4078430], 'steamFolders': ['star wars galactic racer'], 'programs': [{'name': 'swgr-win64-shipping.exe'}]},
     # Minecraft Dungeons II: the Steam folder only (the PR's own paths; no App ID or log yet). Its programs, Dungeons.exe and
     # Dungeons-Win64-Shipping.exe, are Minecraft Dungeons' (the first game's) names too, so no program entry.
-    'minecraft-dungeons-2': {'steamFolders': ['minecraft dungeons ii']},
+    'minecraft-dungeons-2': {'steamAppIDs': [1912410], 'steamFolders': ['minecraft dungeons ii']},   # Crystall Games: its Steam app ID (2026-12-13)
     'denshattack': {'steamAppIDs': [2524850], 'steamFolders': ['denshattack'], 'programs': [{'name': 'denshattack_proto.exe'}]},
     'final-fantasy-resonance-demo': {'steamAppIDs': [4474710], 'steamFolders': ['final fantasy resonance demo'], 'programs': [{'name': 'ffrs.exe'}]},
     'no-rest-for-the-wicked': {'steamAppIDs': [1371980], 'steamFolders': ['norestforthewicked'], 'programs': [{'name': 'norestforthewicked.exe'}]},

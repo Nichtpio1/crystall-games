@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | **Minecraft Legends** | Action strategy (2023) | [store page](https://store.steampowered.com/app/1928870/) |
 | **Minecraft Dungeons** | Dungeon crawler (2020) | [store page](https://store.steampowered.com/app/1672970/) |
-| **Minecraft Dungeons II** | Dungeon crawler | search "Minecraft Dungeons II" on Steam |
+| **Minecraft Dungeons II** | Dungeon crawler (2026) | [store page](https://store.steampowered.com/app/1912410/) |
 
 None of these games was ever made for iOS. Crystall Games runs their **Windows version** on your iPad: it is
 a Windows compatibility engine that Crystall loads when you tap **Play** on one of the three games in
@@ -162,8 +162,14 @@ recommended settings switch fixes on from certain build numbers, and this number
 - **Recommended settings for Minecraft Legends and Minecraft Dungeons**, found by Steam app ID and folder
   name, with MetalFX upscaling on.
 - **Crystall's name and End Crystal logo**; update checks look at this repository.
-- **A faster build:** 645 build steps that only checked text in other games' code are gone; every step
-  that builds or patches something is still there.
+- **A faster build:** 645 build steps that only checked text in other games' code are gone, and BCD's
+  remaining checks warn instead of stopping the build (several read documents BCD's public repository
+  doesn't include).
+- **Only what the three games need is built:** LLVM is built with just the libraries DXMT's shader
+  converter uses (no machine-code generator, debug info, LTO or JIT; if anything turns out to be missing,
+  the build falls back to all of LLVM). Not built any more: the opt-in second build of Wine's 64-bit DLLs,
+  LuaJIT (LÖVE games), Direct3D 8, DirectDraw and DXMT's Direct3D 9 for 64-bit games, the test programs,
+  BCD's smoke tests and the Epic Games host. Legends needs DirectX 12 and Dungeons DirectX 11, so both stay.
 - The extra workflow that published an AltStore source is gone (Crystall has its own source).
 
 Every change is in this repository's commit history.

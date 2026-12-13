@@ -2043,36 +2043,6 @@ jobs:
           path: toolchains/llvm-mingw-20260421-ucrt-macos-universal
           key: llvm-mingw-20260421-ucrt-macos-universal
 
-      # Bundle stock GC64 LuaJIT for LÖVE games and a second variant for
-      # games whose Lua scripts use C-style comments. The loader selects the
-      # variant for the session (build/wineserver/luajit_compat.c).
-      - name: Restore GC64 LuaJIT (LOVE games)
-        id: lovecache
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            app/Madeira/compat/love/lua51.dll
-            app/Madeira/compat/love/lua51.dll.version
-            app/Madeira/compat/lua-c-comments/lua51.dll
-            app/Madeira/licenses/LuaJIT-MIT.txt
-          key: luajit-gc64-v1-${{ hashFiles('build/luajit-x64/build.sh', 'build/luajit-x64/*.patch') }}
-
-      - name: Build the GC64 LuaJIT (LOVE games)
-        if: steps.lovecache.outputs.cache-hit != 'true' && env.MINGW_OK == '1'
-        continue-on-error: true
-        run: bash build/luajit-x64/build.sh
-
-      - name: Save GC64 LuaJIT (LOVE games)
-        if: steps.lovecache.outputs.cache-hit != 'true' && hashFiles('app/Madeira/compat/love/lua51.dll') != '' && hashFiles('app/Madeira/compat/lua-c-comments/lua51.dll') != ''
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            app/Madeira/compat/love/lua51.dll
-            app/Madeira/compat/love/lua51.dll.version
-            app/Madeira/compat/lua-c-comments/lua51.dll
-            app/Madeira/licenses/LuaJIT-MIT.txt
-          key: luajit-gc64-v1-${{ hashFiles('build/luajit-x64/build.sh', 'build/luajit-x64/*.patch') }}
-
       # env.MADEIRA_DXGI_BUDGET_EVENTS = 1 (opt-in): the budget-change events
       # tools/patch-dxgi-budget-events.py adds to dxgi-src.dll, checked (and
       # compiled for arm64ec) before the build below applies it.
@@ -2143,25 +2113,6 @@ jobs:
         env:
           MINGW: ${{ github.workspace }}/toolchains/llvm-mingw-20260421-ucrt-macos-universal/bin
         run: python3 tests/host/check-d3d9-x64.py
-
-      # The 64-bit guest fault report of d3d9-dxmt.dll ("[fault-dump]", Darksiders II's crash after its intro video): the portable
-      # core against fake memory laid out like the crash, the glue for arm64ec, and that nothing but the ARM64EC d3d9 build compiles it.
-      - name: Check the 64-bit fault report (d3d9-dxmt.dll)
-        env:
-          MINGW: ${{ github.workspace }}/toolchains/llvm-mingw-20260421-ucrt-macos-universal/bin
-        run: python3 tests/host/check-d3d9-fault-dump.py
-
-      # madeira-bcd (round 602): DXMT's Direct3D 9 as the default of a 64-bit game whose folder shows no Direct3D 11, DXGI or Direct3D 12:
-      # the production BCDGraphicsScan.swift compiled with swiftc and run on synthetic game folders (Unity, Unreal, Chromium, 32-bit,
-      # unsure scans), the one-line hook and the game's own word winning.
-
-      # madeira-bcd (round 602): the two opt-in 32-bit replacements, crosire's d3d8to9 (env.MADEIRA_D3D8 = d3d9) and cnc-ddraw
-      # (env.MADEIRA_DDRAW = cnc): the vendored sources byte for byte, the build scripts, the link helper (BCDGraphicsRoutes.c, compiled
-      # and run on temporary folders), the bridge hook, the catalog, the list policy and auto-tune's rules.
-      - name: Check the Direct3D 8 and DirectDraw routes (d3d8to9, cnc-ddraw)
-        env:
-          MINGW: ${{ github.workspace }}/toolchains/llvm-mingw-20260421-ucrt-macos-universal/bin
-        run: python3 tests/host/check-d3d8-to-d3d9.py
 
       # The Xcode project links 7 archives out of FEX/build-ios/ -- FEXCore,
       # FEXCore_Base, JemallocLibs plus the External deps. Nothing built them
@@ -2391,8 +2342,36 @@ jobs:
             -DLLVM_ENABLE_TERMINFO=Off -DLLVM_ENABLE_LIBXML2=Off \
             -DLLVM_ENABLE_ZSTD=Off -DLLVM_ENABLE_ZLIB=Off \
             > "$GITHUB_WORKSPACE/llvm-ios-cfg.log" 2>&1
-          cmake --build toolchains/llvm-ios-build -j"$(sysctl -n hw.ncpu)" \
-            > "$GITHUB_WORKSPACE/llvm-ios-build.log" 2>&1
+          # Crystall Games: only the libraries DXMT's airconv uses (its IR builder, bitcode reader and writer, the linker and the
+          # optimisation passes PassBuilder runs), with what they link; not CodeGen, debug info, LTO, the JITs or the object tools.
+          # If a built library still needs an LLVM symbol none of them has (or the targets do not build), all of LLVM is built as before.
+          LLVM_LIBS="LLVMPasses LLVMLinker LLVMBitReader LLVMBitWriter LLVMIRReader LLVMipo LLVMInstCombine LLVMScalarOpts LLVMTransformUtils LLVMAnalysis LLVMCore LLVMSupport LLVMDemangle"
+          llvm_all() {
+            echo "::warning title=LLVM::$1; building all of LLVM"
+            cmake --build toolchains/llvm-ios-build -j"$(sysctl -n hw.ncpu)" >> "$GITHUB_WORKSPACE/llvm-ios-build.log" 2>&1
+          }
+          if cmake --build toolchains/llvm-ios-build -j"$(sysctl -n hw.ncpu)" --target $LLVM_LIBS \
+               > "$GITHUB_WORKSPACE/llvm-ios-build.log" 2>&1; then
+            if python3 - toolchains/llvm-ios-build/lib <<'PY'
+          import glob, subprocess, sys
+          defined, needed = set(), set()
+          for lib in glob.glob(sys.argv[1] + "/*.a"):
+              out = subprocess.run(["xcrun", "nm", "-gP", lib], capture_output=True, text=True).stdout
+              for line in out.splitlines():
+                  parts = line.split()
+                  if len(parts) < 2 or line.endswith(":"):
+                      continue
+                  (needed if parts[1] == "U" else defined).add(parts[0])
+          missing = sorted(s for s in needed - defined if s.startswith(("__ZN4llvm", "_LLVM")))
+          print("LLVM libraries: %d, symbols missing from them: %d %s" % (len(glob.glob(sys.argv[1] + "/*.a")), len(missing), missing[:5]))
+          sys.exit(1 if missing else 0)
+          PY
+            then echo "::notice title=LLVM::only the libraries airconv uses were built"
+            else llvm_all "the trimmed LLVM misses symbols"
+            fi
+          else
+            llvm_all "the trimmed LLVM targets did not build"
+          fi
 
       - name: Verify LLVM iOS build
         if: always()
@@ -3280,104 +3259,6 @@ jobs:
           git -C wine checkout -- dlls/kernelbase/file.c   # build 666: the overlapped poll (i386 farm here; arm64ec only in kernelbase-optin.dll)
           git -C wine checkout -- dlls/winegstreamer/wm_reader.c   # 2026-11-25: tools/patch-wine-wmreader-compressed-streams.py (i386 farm here; the extra-DLL step builds the 64-bit winegstreamer.dll from this tree)
 
-      # madeira-bcd: DXMT's Direct3D 9 frontend compiled for arm64ec (tools/build-d3d9-x64-dll.sh), shipped as
-      # arm64ec-windows/d3d9-dxmt.dll NEXT TO Wine's d3d9.dll, which stays the default: a 64-bit game gets it as its d3d9.dll only
-      # with env.MADEIRA_D3D9_X64 = dxmt (WineProcessBridge.m). Here, after every DXMT patch step and the i386 farm, so the
-      # sources are the tree d3d9-emulated.dll was built from; outside the i386 farm's cache key (no tools/patch-dxmt-*.py,
-      # tools/patch-wine-*.py or build/wine-i386/build.sh changed for it). Nothing that ships today may change: the step hashes the
-      # d3d9, d3d11, dxgi, d3d10core and winemetal DLLs of both farms before and after and fails if one differs. A failure only
-      # warns: nothing is shipped and Wine's d3d9.dll goes out alone, as before.
-      - name: Build d3d9-dxmt.dll (DXMT Direct3D 9 for 64-bit games, arm64ec)
-        continue-on-error: true
-        shell: bash
-        run: |
-          shipped() {
-            for f in app/Madeira/arm64ec-windows/{d3d9,d3d11,dxgi,d3d10core,winemetal}.dll \
-                     app/Madeira/i386-windows/{d3d9,d3d9shim,d3d9-emulated,d3d11,dxgi,d3d10core,winemetal}.dll; do
-              [ -f "$f" ] && shasum -a 256 "$f"
-            done
-            return 0
-          }
-          T="$(mktemp -d)"
-          shipped > "$T/before"
-          rc=0
-          bash tools/build-d3d9-x64-dll.sh || rc=$?
-          shipped > "$T/after"
-          if ! cmp -s "$T/before" "$T/after"; then
-            echo "::error::a shipped Direct3D / DXGI / winemetal DLL changed while d3d9-dxmt.dll was built:"
-            diff "$T/before" "$T/after" || true
-            exit 1
-          fi
-          echo "::notice::the $(wc -l < "$T/before" | tr -d ' ') shipped d3d9, d3d11, dxgi, d3d10core and winemetal DLLs are byte for byte what they were before d3d9-dxmt.dll was built"
-          exit "$rc"
-
-      # madeira-bcd (round 602): crosire's d3d8to9 (Direct3D 8 on Direct3D 9, BSD-2-Clause, third-party/d3d8to9) and FunkyFr3sh's cnc-ddraw
-      # (a DirectDraw replacement, MIT, third-party/cnc-ddraw), built for i686 with llvm-mingw into the i386 farm AFTER its cache was
-      # saved (outside the farm's cache key, like d3d9-dxmt.dll above), as d3d8to9.dll and cnc-ddraw.dll NEXT TO Wine's d3d8.dll and
-      # ddraw.dll, which stay the default: a game gets them only with env.MADEIRA_D3D8 = d3d9 / env.MADEIRA_DDRAW = cnc (BCDGraphicsRoutes.c).
-      # Nothing that ships today may change: each step hashes the farm's Direct3D, DirectDraw, DXGI and winemetal DLLs before and after
-      # and fails if one differs. A failure only warns: nothing is shipped and Wine's DLLs go out alone, as before.
-      - name: Build d3d8to9.dll (Direct3D 8 on Direct3D 9, i386)
-        continue-on-error: true
-        shell: bash
-        run: |
-          shipped() {
-            for f in app/Madeira/i386-windows/{d3d8,d3d9,d3d9shim,d3d9-emulated,d3d11,dxgi,d3d10core,winemetal,ddraw,wined3d,d3dx9_43}.dll; do
-              [ -f "$f" ] && shasum -a 256 "$f"
-            done
-            return 0
-          }
-          T="$(mktemp -d)"
-          shipped > "$T/before"
-          rc=0
-          bash tools/build-d3d8to9-dll.sh || rc=$?
-          shipped > "$T/after"
-          if ! cmp -s "$T/before" "$T/after"; then
-            echo "::error::a shipped Direct3D / DirectDraw / DXGI / winemetal DLL of the i386 farm changed while d3d8to9.dll was built:"
-            diff "$T/before" "$T/after" || true
-            exit 1
-          fi
-          exit "$rc"
-
-      - name: Build cnc-ddraw.dll (DirectDraw replacement, i386)
-        continue-on-error: true
-        shell: bash
-        run: |
-          shipped() {
-            for f in app/Madeira/i386-windows/{d3d8,d3d9,d3d9shim,d3d9-emulated,d3d11,dxgi,d3d10core,winemetal,ddraw,wined3d,d3dx9_43}.dll; do
-              [ -f "$f" ] && shasum -a 256 "$f"
-            done
-            return 0
-          }
-          T="$(mktemp -d)"
-          shipped > "$T/before"
-          rc=0
-          bash tools/build-cnc-ddraw-dll.sh || rc=$?
-          shipped > "$T/after"
-          if ! cmp -s "$T/before" "$T/after"; then
-            echo "::error::a shipped Direct3D / DirectDraw / DXGI / winemetal DLL of the i386 farm changed while cnc-ddraw.dll was built:"
-            diff "$T/before" "$T/after" || true
-            exit 1
-          fi
-          exit "$rc"
-
-      # madeira-bcd FORK-ONLY (owner's decision, 2026-10-11): never part of a pull request to
-      # upstream. The D3D9 (i386, into the farm above, after its cache is saved) and D3D11
-      # (x86-64) smoke tests the home screen's "Test programs" start (bcd-smoke/).
-      - name: Build the fork-only smoke tests (bcd-smoke)
-        if: env.MINGW_OK == '1'
-        run: bash bcd-smoke/build.sh
-
-      # BCD Host (bcd-host/, BCD's own, Epic Games milestone 2): bcdhost.exe, a ~17 KB x86-64 program with
-      # kernel32 only that the app starts for an Epic game it starts signed in. A build output staged in
-      # arm64ec-windows (gitignored); without it a signed-in start is not offered and every game starts as
-      # before, so a failure here only warns (as the Dock host's does).
-      - name: Build BCD Host
-        if: env.MINGW_OK == '1'
-        continue-on-error: true
-        run: |
-          bash build/bcd-host/build.sh || echo "::warning::BCD Host not built: Epic games start without the Epic sign-in"
-
       - name: Build dxmt-ios
         shell: bash
         run: |
@@ -4021,18 +3902,6 @@ jobs:
         env:
           MAD_BUILD_ID: ipa ${{ steps.bn.outputs.n }}
         run: bash tools/build-madeira-d3d12-dll.sh
-
-      # BCD's Direct3D 9, 10 and 11 test programs for the Wine desktop's Start menu, next to the Direct3D 12 one the step above
-      # builds: plain C for x86-64 Windows, shaders as bytecode in the repository. A build that fails keeps the tracked program.
-      - name: Build the Direct3D 9, 10 and 11 test programs
-        continue-on-error: true
-        run: bash tools/build-dx-tests.sh
-
-      # BCD's system tests (tests/systests/systest.c): bcd-systest-x64.exe into arm64ec-windows and bcd-systest-x86.exe into the
-      # i386 farm's folder (after the farm, so its cache does not carry it). A build that fails keeps the tracked programs.
-      - name: Build the system test programs (x64 and x86)
-        continue-on-error: true
-        run: bash tools/build-systests.sh
 
       # BCD's runtime installer (bcd-runtimes/runtimes.c, round 603): bcd-runtimes-x64.exe into arm64ec-windows, after the farm. A build that
       # fails keeps the tracked program.
