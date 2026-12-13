@@ -6,11 +6,9 @@ name: Build Madeira IPA (unsigned)
 
 on:
   workflow_dispatch:
-  # Paused while builds run on the owner's Mac (2026-10-13). To build on push
-  # to main again, uncomment the three lines below.
-  # push:
-  #   branches: [main]
-  #   paths: [".github/workflows/build-ipa.yml"]
+  # Crystall Games: every push to main builds (a newer push cancels the running build)
+  push:
+    branches: [main]
 
 # A push and a manual dispatch seconds apart used to start two parallel
 # multi-hour macOS jobs on the same commit.
@@ -20,8 +18,8 @@ concurrency:
 
 jobs:
   build:
-    # madeira-bcd: runs only in the owner's repository; a fork's run is skipped.
-    if: github.repository == 'thebcd69/madeira-bcd'
+    # Crystall Games: runs only in Nichtpio1/crystall-games
+    if: github.repository == 'Nichtpio1/crystall-games'
     runs-on: macos-15
     # contents: write only so the token can see DRAFT releases, which is where
     # the Metal Shader Converter installer is kept (drafts are not public).
@@ -55,16 +53,16 @@ jobs:
       # before it dispatches this workflow, commits it as "Build N (...)".
       # GitHub's own run_number does not follow that sequence, so nothing below
       # uses it.
+      # Crystall Games: BCD's number when the fork began (docs/local-build/BUILD-NUMBER, 1009)
+      # plus GitHub's run number, so the games' fixes gated by a minBuild stay on (version 0.1.<number>)
       - name: Build number
         id: bn
         shell: bash
         run: |
-          n=$(grep -v '^#' docs/local-build/BUILD-NUMBER | tr -d '[:space:]')
-          case "$n" in
-            ''|*[!0-9]*) echo "::error::docs/local-build/BUILD-NUMBER holds no build number"; exit 1 ;;
-          esac
+          base=$(grep -v '^#' docs/local-build/BUILD-NUMBER | tr -d '[:space:]')
+          n=$(( base + ${{ github.run_number }} ))
           echo "n=$n" >> "$GITHUB_OUTPUT"
-          echo "::notice::build $n (GitHub run #${{ github.run_number }})"
+          echo "::notice::build $n"
 
       - name: Toolchain versions
         run: |
@@ -6392,38 +6390,20 @@ jobs:
       - name: Package the BCD unsigned IPA
         run: python3 tools/ota-variants.py package build-out/Madeira.xcarchive/Products/Applications/Madeira.app build-out ${{ steps.bn.outputs.n }}
 
-      # Over-the-air install: sign with the owner's certificate (kept in the
-      # owner's PRIVATE bucket, never in the repository) and put the signed BCD IPA
-      # and its installation pages (7-day pre-signed links) in the same bucket.
-      # A signing/upload failure is caught by the private-bucket gate below.
-      - name: Sign for OTA install (private bucket)
-        id: ota
-        continue-on-error: true
+      # Crystall Games: the unsigned IPA becomes a pre-release on GitHub, to be
+      # installed (and signed) with SideStore
+      - name: Publish the IPA as a pre-release
         env:
-          B2_KEY_ID: ${{ secrets.B2_KEY_ID }}
-          B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
-          B2_S3_ENDPOINT: ${{ secrets.B2_S3_ENDPOINT }}
-          B2_SIGN_BUCKET: ${{ secrets.B2_SIGN_BUCKET }}
-          SIGN_P12_PASSWORD: ${{ secrets.SIGN_P12_PASSWORD }}
-          OTA_MAIL_USER: ${{ secrets.OTA_MAIL_USER }}
-          OTA_MAIL_APP_PASSWORD: ${{ secrets.OTA_MAIL_APP_PASSWORD }}
-          OTA_MAIL_TO: ${{ secrets.OTA_MAIL_TO }}
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_BUCKET: ${{ secrets.R2_BUCKET }}
-        run: bash tools/sign-and-publish-ota.sh build-out/Madeira-0.1.${{ steps.bn.outputs.n }}-unsigned.ipa ${{ steps.bn.outputs.n }}
-
-      # Owner's decision (2026-10-02): no IPA artifact on GitHub at all. The
-      # repository and its Actions are public, so an artifact is downloadable by
-      # anyone; the only copy of a build is the signed IPA in the owner's
-      # private R2 bucket (the OTA step above). If that step did not succeed,
-      # the build fails here instead of keeping the IPA somewhere public.
-      - name: Check the IPA reached the private bucket
-        if: steps.ota.outcome != 'success'
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
-          echo "::error::OTA signing/upload did not succeed: this build's IPA was not kept anywhere (no GitHub artifact by design)"
-          exit 1
+          N=${{ steps.bn.outputs.n }}
+          cp "build-out/Madeira-0.1.$N-unsigned.ipa" CrystallGames.ipa
+          SIZE=$(du -m CrystallGames.ipa | cut -f1)
+          gh release create "v0.1.$N" CrystallGames.ipa --prerelease --target "${{ github.sha }}" \
+            --title "Crystall Games 0.1.$N (beta)" \
+            --notes "Unsigned test build $N of Crystall Games (based on BCD, GPL-3.0). Install it with SideStore: My Apps, +, choose CrystallGames.ipa."
+          echo "::notice title=Crystall Games::published build $N ($SIZE MB)"
 
       # Full logs as an artifact -- the annotations above are truncated, and
       # digging them out of the raw job log is painful.

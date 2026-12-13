@@ -79,7 +79,7 @@ enum BCDUpdateRules {
         return checker
     }()
     static let autoCheckKey = "bcd.updates.autoCheck"
-    static let endpoint = URL(string: "https://api.github.com/repos/thebcd69/bcd-games/releases/latest")!
+    static let endpoint = URL(string: "https://api.github.com/repos/Nichtpio1/crystall-games/releases/latest")!
 
     @Published private(set) var state = State.idle
     /// The newest release GitHub named, once a check succeeded.

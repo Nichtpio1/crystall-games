@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": 101,
+  "version": 1000101,
   "generated": "2026-12-10",
   "rules": [
     {
@@ -12667,6 +12667,39 @@
       ],
       "notes": [
         "Round 1006 (0JM8E7): FEX_MULTIBLOCK = 0 avoids stale pre-decryption translation across the in-place XOR packer stub at +0xdd4a4eb."
+      ]
+    },
+    {
+      "id": "minecraft-legends",
+      "title": "Minecraft Legends",
+      "version": 1,
+      "match": {"steamAppIDs": [1928870], "steamFolders": ["minecraft legends"]},
+      "config": [
+        "# Crystall Games' starting settings for Minecraft Legends (not yet tested on a device).",
+        "# Reset to Recommended, at the bottom of the game's settings, brings them back.",
+        "env.MADEIRA_EC_HOOK_TRACE = 0",
+        "quiet-log = 1",
+        "metalfx-upscale = fit"
+      ],
+      "notes": [
+        "Crystall Games (2026-12-13): Minecraft Legends (Steam, Direct3D 12). quiet-log avoids the Direct3D 12 census frames; MetalFX brings a lower",
+        "in-game resolution up to the screen. Untested: replace with a real recipe once a log comes in."
+      ]
+    },
+    {
+      "id": "minecraft-dungeons",
+      "title": "Minecraft Dungeons",
+      "version": 1,
+      "match": {"steamAppIDs": [1672970], "steamFolders": ["minecraft dungeons"]},
+      "config": [
+        "# Crystall Games' starting settings for Minecraft Dungeons (not yet tested on a device).",
+        "# Reset to Recommended, at the bottom of the game's settings, brings them back.",
+        "env.MADEIRA_EC_HOOK_TRACE = 0",
+        "metalfx-upscale = fit"
+      ],
+      "notes": [
+        "Crystall Games (2026-12-13): Minecraft Dungeons (Steam, Unreal Engine 4, Direct3D 11). MetalFX brings a lower in-game resolution up to the",
+        "screen. Untested: replace with a real recipe once a log comes in."
       ]
     },
     {

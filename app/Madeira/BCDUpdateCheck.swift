@@ -12,7 +12,7 @@ import Foundation
 // env.MADEIRA_UPDATE_CHECK = 0 turns it off. The core is Foundation only (tests/host/check-update-check.py).
 
 enum BCDUpdateCheck {
-    static let sourceURL = URL(string: "https://thebcd69.github.io/bcd-games/source.json")!
+    static let sourceURL = URL(string: "https://raw.githubusercontent.com/Nichtpio1/crystall-games/main/source.json")!
     /// The source file is about 7 KB; anything far larger is not it.
     static let maxBytes = 256 << 10
     /// The local day of the last answer from the source (yyyy-MM-dd).

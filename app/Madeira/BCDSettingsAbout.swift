@@ -36,7 +36,8 @@ struct BCDAboutSettings<Backend: BCDAboutBackend>: View {
             HStack(spacing: 16) {
                 BCDLogoMark(size: layout == .pad ? 72 : 60)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("BCD").font(BCDStyle.title(layout == .pad ? 32 : 26))
+                    Text("Crystall Games").font(BCDStyle.title(layout == .pad ? 32 : 26))
+                    Text("A fork of BCD for Minecraft Legends, Dungeons and Dungeons II").font(BCDStyle.body(13)).foregroundStyle(BCDStyle.textSoft)
                     Text("Version \(backend.version) (\(backend.build)) · Beta").font(BCDStyle.label(15)).monospacedDigit()
                     if let stamp = backend.stamp, !stamp.isEmpty {
                         Text(stamp).font(BCDStyle.body(13)).foregroundStyle(BCDStyle.textSoft)

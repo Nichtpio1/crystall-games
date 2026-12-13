@@ -1,3 +1,11 @@
+# Crystall Games
+
+A fork of BCD for Minecraft Legends, Minecraft Dungeons and Minecraft Dungeons II (Steam copies) on iPad and iPhone.
+Not the official BCD. Includes work from BCD by thebcd69 (https://github.com/thebcd69/bcd-games), GPL-3.0 with the terms in LICENSE-BCD.md.
+Builds: the Releases page (CrystallGames.ipa, install it with SideStore).
+
+---
+
 <p align="center">
   <img src="assets/readme/icon.png" width="128" alt="BCD">
 </p>
