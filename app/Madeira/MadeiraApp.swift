@@ -12,6 +12,12 @@ struct MadeiraApp: App {
     @UIApplicationDelegateAdaptor(BCDOrientationDelegate.self) private var orientationDelegate
 
     init() {
+        Self.setUp()
+    }
+
+    /// Crystall Games: what the app's start does, also run once when Crystall opens the games inside itself
+    /// (CrystallGamesEntry below).
+    @MainActor static func setUp() {
         // madeira-bcd: the Metal Performance HUD's performance insights (the
         // notes that stack up left of its panel: shader compiles, similar render
         // passes, blit encoders) cover the game. Off unless bcd.cfg says
@@ -43,6 +49,16 @@ struct MadeiraApp: App {
         BCDTVOutputLive.install()   // TV mode (BCDTVOutputLive.swift): a game alone on an external display; nothing runs without one
     }
 
+    /// Crystall Games: what the window's first appearance starts (also for CrystallGamesEntry).
+    @MainActor static func appeared() {
+        BCDLiveLogAccess.shared.restore()
+        ExternalDrives.shared.mountAll()
+        GamepadInput.shared.start()
+        BCDControllerHub.shared.start(.live)
+        HardwareInput.shared.start()
+        JITNetworkShortcut.shared.restoreLeftover()
+    }
+
     var body: some Scene {
         WindowGroup {
             // BCD's interface (BCDLiveFrontEnd, shown by ContentView) is the app's only interface.
@@ -52,19 +68,38 @@ struct MadeiraApp: App {
                 .modifier(BCDThemeTint())   // BCD Violet (the default) leaves the app's tint as it was; another profile tints the app
                 .modifier(ClaimGamepadEvents())
                 .onAppear {
-                    BCDLiveLogAccess.shared.restore()
-                    // External drives (ExternalDrives.swift, from Madeira #464): each saved drive is opened again and linked
-                    // as C:\External\<name> and its letter before Wine starts.
-                    ExternalDrives.shared.mountAll()
-                    GamepadInput.shared.start()
-                    // BCD (2026-10-18): controllers, their tester and the key mapping (BCDControllerHub.swift).
-                    BCDControllerHub.shared.start(.live)
-                    HardwareInput.shared.start()
-                    JITNetworkShortcut.shared.restoreLeftover()   // also starts its network path monitor
+                    // External drives (ExternalDrives.swift, from Madeira #464) are linked before Wine starts; controllers,
+                    // their tester and the key mapping (BCDControllerHub.swift); the JIT network path monitor.
+                    Self.appeared()
                 }
                 // madeira://jit-network/... (the Madeira JIT shortcut returning, JITNetwork.swift),
                 // else madeira://play?exe=... (Home Screen shortcuts, SavesAndShortcuts.swift).
                 .onOpenURL { url in if !JITNetworkShortcut.shared.handle(url) { ShortcutRouter.shared.handle(url) } }
         }
+    }
+}
+
+
+/// Crystall Games (2026-12-13): Crystall loads this app's code into its own process and shows the games' screens
+/// inside itself. Crystall finds this class through the Objective-C runtime (no exported symbol needed) and calls
+/// +makeViewController: once per opening; the app's start-up runs the first time.
+@objc(CrystallGamesEntry) public final class CrystallGamesEntry: NSObject {
+    @MainActor private static var started = false
+
+    @MainActor @objc public static func makeViewController(_ game: String?) -> UIViewController {
+        if !started {
+            started = true
+            MadeiraApp.setUp()
+            MadeiraApp.appeared()
+        }
+        let root = ContentView()
+            .modifier(BCDSystemColorSchemeWatcher())
+            .background(BCDTVAccessoryBridge())
+            .modifier(BCDThemeTint())
+            .modifier(ClaimGamepadEvents())
+            .onOpenURL { url in if !JITNetworkShortcut.shared.handle(url) { ShortcutRouter.shared.handle(url) } }
+        let host = UIHostingController(rootView: AnyView(root))
+        host.modalPresentationStyle = .fullScreen
+        return host
     }
 }

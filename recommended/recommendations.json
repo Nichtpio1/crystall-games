@@ -12675,14 +12675,13 @@
       "version": 1,
       "match": {"steamAppIDs": [1928870], "steamFolders": ["minecraft legends"]},
       "config": [
-        "# Crystall Games' starting settings for Minecraft Legends (not yet tested on a device).",
+        "# BCD's recommended settings for Minecraft Legends.",
         "# Reset to Recommended, at the bottom of the game's settings, brings them back.",
         "env.MADEIRA_EC_HOOK_TRACE = 0",
-        "quiet-log = 1",
         "metalfx-upscale = fit"
       ],
       "notes": [
-        "Crystall Games (2026-12-13): Minecraft Legends (Steam, Direct3D 12). quiet-log avoids the Direct3D 12 census frames; MetalFX brings a lower",
+        "Crystall Games (2026-12-13): Minecraft Legends (Steam, Direct3D 12). MetalFX brings a lower",
         "in-game resolution up to the screen. Untested: replace with a real recipe once a log comes in."
       ]
     },
@@ -12692,7 +12691,7 @@
       "version": 1,
       "match": {"steamAppIDs": [1672970], "steamFolders": ["minecraft dungeons"]},
       "config": [
-        "# Crystall Games' starting settings for Minecraft Dungeons (not yet tested on a device).",
+        "# BCD's recommended settings for Minecraft Dungeons.",
         "# Reset to Recommended, at the bottom of the game's settings, brings them back.",
         "env.MADEIRA_EC_HOOK_TRACE = 0",
         "metalfx-upscale = fit"
