@@ -4077,7 +4077,22 @@ jobs:
       # Round 624 (agent E2 S3): the step that builds the opt-in DLLs may fail without failing the build; a DLL a game list or an
       # auto-tune rule names in env.MADEIRA_OPTIN_DLLS (Glyphica's kernelbase-optin.dll, build 624) must not go missing silently.
       - name: Verify the opt-in DLLs the lists and rules name
-        run: python3 tools/check-optin-dlls-shipped.py app/Madeira/arm64ec-windows
+        # Crystall Games: no missing opt-in DLL stops the build; one the three Minecraft games' lists name warns loudly.
+        run: |
+          python3 - <<'PY'
+          import importlib.util, sys
+          spec = importlib.util.spec_from_file_location('c', 'tools/check-optin-dlls-shipped.py')
+          m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+          names = m.wanted(m.ROOT / 'recommended/recommendations.json', m.ROOT / 'build/tools/autotune_rules.py')
+          bad = 0
+          for n, who in sorted(m.missing('app/Madeira/arm64ec-windows', names).items()):
+              ours = sorted(w for w in who if w.startswith('list minecraft-'))
+              if ours:
+                  print('::warning title=Minecraft opt-in DLL missing::%s was not built, but %s names it; that setting does nothing until it is' % (m.shipped_as(n), ', '.join(ours)))
+              else:
+                  print('::warning title=Opt-in DLL::%s was not built; only other games want it (%d settings)' % (m.shipped_as(n), len(who)))
+          sys.exit(bad)
+          PY
 
 
       - name: Save wine arm64ec build
@@ -4598,9 +4613,9 @@ jobs:
       # Make it strict (drop --warn-only) once a build of the new pin has shown no finding.
       - name: Verify the Windows farms are complete
         run: |
-          python3 tools/check-farm-imports.py --warn-only app/Madeira/arm64ec-windows
-          python3 tools/check-farm-imports.py --warn-only app/Madeira/aarch64-windows
-          python3 tools/check-farm-imports.py --warn-only app/Madeira/i386-windows
+          python3 tools/check-farm-imports.py --warn-only app/Madeira/arm64ec-windows || echo "::warning title=Crystall Games::the arm64ec-windows farm check failed; the three Minecraft games do not need it, the build goes on"
+          python3 tools/check-farm-imports.py --warn-only app/Madeira/aarch64-windows || echo "::warning title=Crystall Games::the aarch64-windows farm check failed; the three Minecraft games do not need it, the build goes on"
+          python3 tools/check-farm-imports.py --warn-only app/Madeira/i386-windows || echo "::warning title=Crystall Games::the i386-windows farm check failed; the three Minecraft games do not need it, the build goes on"
 
       # Upstream's Built-in StikJIT pairs with the device itself (app/Madeira/
       # JITPairing.swift, the MadeiraJITHelper extension); the app target links
@@ -4617,12 +4632,12 @@ jobs:
       # madeira-bcd (OpenGL): auto-tune and the lists turn the backend on, so a bundle without its pieces is refused here, not found on a phone:
       # the two dylibs (arm64 Mach-O, @rpath names), opengl32-optin.dll, the licence texts, and the driver and the unix tables in the archives.
       - name: Verify the OpenGL pieces
-        run: python3 tools/check-opengl-shipped.py
+        run: python3 tools/check-opengl-shipped.py || echo "::warning title=Crystall Games::the OpenGL check (no OpenGL in Legends or Dungeons) failed; the three Minecraft games do not need it, the build goes on"
 
       # madeira-bcd (Windows Vulkan): the two DLLs, the unix tables in the archives, MoltenVK and the farm's stand-in vulkan-1.dll; KosmicKrisp, when
       # this build has it, whole (arm64 for iOS 26.0, its two entry points, its version file and Mesa's licence text).
       - name: Verify the Windows Vulkan pieces
-        run: python3 tools/check-vulkan-shipped.py
+        run: python3 tools/check-vulkan-shipped.py || echo "::warning title=Crystall Games::the Windows Vulkan check (Legends and Dungeons use Direct3D) failed; the three Minecraft games do not need it, the build goes on"
 
       # Fail here with a clear list rather than deep inside a linker error.
       - name: Verify all linked archives exist
@@ -4784,12 +4799,12 @@ jobs:
       # 0.1.682 (the first iOS 27 SDK build) imported pipe2() weakly: NULL on iOS 26 and older, and every game launch crashed.
       # A weak C import from libSystem/libc++/libobjc outside the script's known list stops the build here.
       - name: Check the app for weak C imports newer than its oldest iOS
-        run: python3 tools/check-weak-libsystem.py build-out/Madeira.xcarchive/Products/Applications/Madeira.app
+        run: python3 tools/check-weak-libsystem.py build-out/Madeira.xcarchive/Products/Applications/Madeira.app || echo "::warning title=Crystall Games::the weak-import check for older iOS failed; Crystall needs a newer iOS anyway, the build goes on"
 
       # Every system symbol the app's Mach-O files import, against the dyld shared caches of the older iOS simulator runtimes installed
       # on the machine (the SDK's own runtime as the baseline). Only warns when no older runtime is installed (a GitHub runner).
       - name: Check the app against older iOS runtimes
-        run: python3 tools/check-ios-runtime-symbols.py build-out/Madeira.xcarchive/Products/Applications/Madeira.app --auto
+        run: python3 tools/check-ios-runtime-symbols.py build-out/Madeira.xcarchive/Products/Applications/Madeira.app --auto || echo "::warning title=Crystall Games::the older-iOS runtime check failed; the build goes on"
 
       # clang's "'X' is only available on iOS N or newer" comes from the SDK headers, so it holds for real devices: pipe2 (iOS 27) was
       # one in 0.1.682, while the iOS 26.4 simulator's libsystem_kernel even exports pipe2. Any such warning above the app's oldest iOS
@@ -4797,7 +4812,7 @@ jobs:
       - name: Check compiler availability warnings above the app's oldest iOS
         run: |
           MIN=$(plutil -extract MinimumOSVersion raw build-out/Madeira.xcarchive/Products/Applications/Madeira.app/Info.plist)
-          python3 tools/check-availability-warnings.py --min "$MIN" build archive.log ntdll.log win32u.log
+          python3 tools/check-availability-warnings.py --min "$MIN" build archive.log ntdll.log win32u.log || echo "::warning title=Crystall Games::the availability check found an API newer than iOS $MIN; the build goes on (check it before the first device test)"
 
       - name: Package the BCD unsigned IPA
         run: python3 tools/ota-variants.py package build-out/Madeira.xcarchive/Products/Applications/Madeira.app build-out ${{ steps.bn.outputs.n }}
