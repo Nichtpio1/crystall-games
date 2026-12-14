@@ -65,9 +65,15 @@ struct BCDLiveFrontEnd: View {
         }
     }
 
+    @ObservedObject private var crystall = CrystallGameContext.shared
+
     @ViewBuilder private var shell: some View {
+        // Crystall Games: opened from Crystall for one game, Crystall's own screen for it instead of BCD's interface.
+        if let appID = crystall.appID {
+            CrystallGameScreen(appID: appID, store: live.store)
+                .toolbar(.hidden, for: .navigationBar)
         // The settings button and Menu open BCD's own Settings (BCDFrontEnd's).
-        if BCDDuoFeatures.active {
+        } else if BCDDuoFeatures.active {
             BCDFrontEnd(store: live.store, focus: focus)
         } else {
             BCDFrontEnd(store: live.store, focus: focus)

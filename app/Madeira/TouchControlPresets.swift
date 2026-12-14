@@ -868,3 +868,122 @@ final class ControlPresetsModel: ObservableObject {
         }
     }
 }
+
+
+// MARK: - Crystall Games: a touch layout made for each Minecraft game
+
+/// Crystall Games (2026-12-14): Minecraft Legends, Minecraft Dungeons and Minecraft Dungeons II read a controller, so each gets a
+/// layout of the touch controller's buttons placed and named for what that game does with them (the games' default Xbox mapping,
+/// minecraft.wiki Legends:Controls and the Dungeons wiki's Xbox controls). A game gets its layout the first time it starts with
+/// no controls of its own (Library.swift, session start); the player's changes are then kept with the game as before.
+enum CrystallGameLayouts {
+    static let legends = 1928870
+    static let dungeons = 1672970
+    static let dungeons2 = 1912410
+
+    static func has(_ appID: Int?) -> Bool { appID == legends || appID == dungeons || appID == dungeons2 }
+
+    static func name(_ appID: Int?) -> String? {
+        switch appID {
+        case legends: return "Minecraft Legends"
+        case dungeons: return "Minecraft Dungeons"
+        case dungeons2: return "Minecraft Dungeons II"
+        default: return nil
+        }
+    }
+
+    /// What the layout is, in a line for the game's screen.
+    static func summary(_ appID: Int?) -> String? {
+        switch appID {
+        case dungeons: return "Move stick, a big Attack button, Bow, Roll, Potion, the three artifacts, Bag and Map."
+        case legends: return "Both sticks, Jump, Attack, Lure and Command, Sprint, Songs, the four hotbars and Map."
+        case dungeons2: return "The whole controller. Button names come once Minecraft Dungeons II's controls are documented."
+        default: return nil
+        }
+    }
+
+    static func controls(appID: Int?, screen: ControlPresetScreen) -> [TouchControl]? {
+        switch appID {
+        case dungeons: return dungeonsLayout(screen)
+        case legends: return labelled(ControlPresetLayout.xbox(for: screen), legendsNames)
+        case dungeons2: return ControlPresetLayout.xbox(for: screen)
+        default: return nil
+        }
+    }
+
+    /// Minecraft Legends' default controller: A jump, B melee, X lure, Y direct (command), LB/RB hotbar left/right, stick
+    /// clicks sprint and songbook, the D-pad the four hotbars, View the map. LT and RT (build view, build) keep their names.
+    private static let legendsNames: [String: String] = [
+        "A": "Jump", "B": "Attack", "X": "Lure", "Y": "Command", "LB": "◀ Bar", "RB": "Bar ▶",
+        "L3": "Sprint", "R3": "Songs", "D↑": "Gather", "D↓": "Fight", "D←": "Build", "D→": "Upgrade", "View": "Map",
+    ]
+
+    private static func labelled(_ controls: [TouchControl], _ names: [String: String]) -> [TouchControl] {
+        controls.map { c in
+            var c = c
+            if let pad = c.action.padName, let text = names[pad] { c.face = TouchControl.Face(text: text) }
+            return c
+        }
+    }
+
+    /// Minecraft Dungeons' default controller: left stick move and aim, A melee (and pick up), RT ranged, RB dodge roll,
+    /// LB potion, X / Y / B artifacts 1 / 2 / 3, D-pad up inventory and down map, Menu. The right stick (a roll in a
+    /// direction) is left out: Roll does that with the move stick.
+    ///
+    ///   Bag  Map  (top left)                                  Menu (top right)
+    ///                                                  Potion
+    ///                                              1    2    3
+    ///                                        Bow
+    ///   Move (bottom left)                   Roll        ATTACK (bottom right)
+    private static func dungeonsLayout(_ screen: ControlPresetScreen) -> [TouchControl] {
+        let s = screen.landscape
+        let W = s.width, H = s.height
+        guard W > 0, H > 0 else { return [] }
+        let k = min(max(H / 400, 1.0), 1.3)
+        let (L, R, T, B) = ControlPresetLayout.margins(s)
+        var out: [TouchControl] = []
+        func add(_ pad: String, _ text: String?, _ scale: Double, _ x: Double, _ y: Double) {
+            var c = TouchControl()
+            c.action = .pad(pad)
+            c.scale = scale
+            c.nx = x / W
+            c.ny = y / H
+            if let text { c.face = TouchControl.Face(text: text) }
+            out.append(c)
+        }
+        func d(_ scale: Double) -> Double { ControlPresetLayout.baseDiameter * scale }
+
+        let stickScale = 1.55 * k
+        let stick = d(stickScale)
+        add("LS", nil, stickScale, L + 84 * k, H - B - 14 * k - stick / 2)
+
+        // Attack: the biggest button, in the bottom-right corner under the thumb
+        let attackScale = 1.35 * k, attack = d(attackScale)
+        let ax = W - R - 18 * k - attack / 2, ay = H - B - 16 * k - attack / 2
+        add("A", "Attack", attackScale, ax, ay)
+
+        // Roll and Bow: wide buttons in a column left of Attack
+        let wideScale = 0.9 * k, wideW = d(wideScale) * 1.6, wideH = d(wideScale) * 0.74
+        let columnX = ax - attack / 2 - 16 * k - wideW / 2
+        add("RB", "Roll", wideScale, columnX, ay + wideH / 2 + 6 * k)
+        add("RT", "Bow", wideScale, columnX, ay - wideH / 2 - 6 * k)
+
+        // Artifacts 1, 2, 3 (X, Y, B) in a row above Attack, ending over it
+        let artifactScale = 0.74 * k, artifact = d(artifactScale), step = artifact + 12 * k
+        let rowY = ay - attack / 2 - 14 * k - artifact / 2
+        add("B", "3", artifactScale, ax, rowY)
+        add("Y", "2", artifactScale, ax - step, rowY)
+        add("X", "1", artifactScale, ax - 2 * step, rowY)
+
+        // Potion above the artifacts, at the right edge
+        add("LB", "Potion", wideScale, W - R - 12 * k - wideW / 2, rowY - artifact / 2 - 14 * k - wideH / 2)
+
+        // Bag (inventory) and Map in the top-left corner, Menu in the top-right one (the middle stays the overlay's)
+        let smallScale = 0.72 * k, small = d(smallScale)
+        add("D↑", "Bag", smallScale, L + 10 * k + small / 2, T + 10 * k + small / 2)
+        add("D↓", "Map", smallScale, L + 22 * k + small * 1.5, T + 10 * k + small / 2)
+        let menuScale = 0.8 * k, menu = d(menuScale)
+        add("Menu", nil, menuScale, W - R - 12 * k - menu * 0.6, T + 12 * k + menu * 0.25)
+        return out
+    }
+}

@@ -1432,6 +1432,9 @@ final class LibraryModel: ObservableObject {
         let controls = TouchControlsModel.shared
         savedControls = controls.controls; savedVisible = controls.visible; savedSize = controls.sizeScale
         savedLayout = controls.layoutID
+        // Crystall Games: Minecraft Legends, Dungeons and Dungeons II start the first time with the touch layout made for
+        // them (CrystallGameLayouts), shown unless a controller is connected; the end of the session keeps it with the game.
+        let crystallFirstStart = entry.controls == nil && CrystallGameLayouts.has(entry.steamAppID)
         if let profile = entry.controls {
             controls.controls = profile
             // The game's controls come with the layout they were loaded from (if that
@@ -1439,8 +1442,13 @@ final class LibraryModel: ObservableObject {
             if ControlPresetsModel.enabled {
                 controls.layoutID = ControlPresetsModel.shared.store.resolvedID(entry.controlLayout)
             }
+        } else if crystallFirstStart,
+                  let made = CrystallGameLayouts.controls(appID: entry.steamAppID, screen: ControlPresetsModel.currentScreen()) {
+            controls.controls = made
+            controls.layoutID = nil
+            LogStore.shared.log("[crystall] \(CrystallGameLayouts.name(entry.steamAppID) ?? "game"): its own touch layout (\(made.count) controls)")
         }
-        controls.visible = entry.touchControls
+        controls.visible = crystallFirstStart ? GCController.controllers().isEmpty : entry.touchControls
         controls.sizeScale = min(max(entry.controlSize ?? 1, 0.5), 2)
         // madeira-bcd 578 (lead): the built-in default is NOT put on screen at session start: a player may keep touch
         // controls on with an empty overlay and use the touches as the mouse. It comes only when the player turns touch
