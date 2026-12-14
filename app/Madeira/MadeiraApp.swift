@@ -203,16 +203,6 @@ struct CrystallGameScreen: View {
     private var logoURL: URL? { game?.logoArt.first ?? URL(string: steamArt + "logo.png") }
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
-            AsyncImage(url: heroURL) { image in
-                image.resizable().scaledToFill()
-            } placeholder: {
-                LinearGradient(colors: [CrystallLook.accent.opacity(0.5), .black], startPoint: .top, endPoint: .bottom)
-            }
-            .ignoresSafeArea()
-            .overlay(LinearGradient(colors: [.black.opacity(0.25), .black.opacity(0.75), .black.opacity(0.95)],
-                                    startPoint: .top, endPoint: .bottom).ignoresSafeArea())
-
             ScrollView {
                 VStack(spacing: 16) {
                     header
@@ -240,6 +230,10 @@ struct CrystallGameScreen: View {
             }
             .scrollIndicators(.hidden)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // Behind the screen: a wide picture filling it must not make the screen wider (which pushed the top bar's
+        // buttons off its edges on Legends and Dungeons)
+        .background { heroBackground }
         .safeAreaInset(edge: .top) { topBar }
         .preferredColorScheme(.dark)
         .tint(CrystallLook.accent)
@@ -266,6 +260,21 @@ struct CrystallGameScreen: View {
     }
 
     // MARK: Parts
+
+    private var heroBackground: some View {
+        Color.black
+            .overlay {
+                AsyncImage(url: heroURL) { image in
+                    image.resizable().scaledToFill()
+                } placeholder: {
+                    LinearGradient(colors: [CrystallLook.accent.opacity(0.5), .black], startPoint: .top, endPoint: .bottom)
+                }
+            }
+            .clipped()
+            .overlay(LinearGradient(colors: [.black.opacity(0.25), .black.opacity(0.75), .black.opacity(0.95)],
+                                    startPoint: .top, endPoint: .bottom))
+            .ignoresSafeArea()
+    }
 
     private var topBar: some View {
         HStack {
@@ -348,7 +357,9 @@ struct CrystallGameScreen: View {
             } else {
                 Label("\(title) is not in your Steam library", systemImage: "cart")
                     .font(.headline)
-                Text("Crystall can only download games your Steam account owns. Copies from the Minecraft Launcher, the Microsoft Store or Game Pass don't count.")
+                Text(hasMicrosoftCopy
+                     ? "Crystall can only download games your Steam account owns. Bought it in the Minecraft Launcher? Choose Microsoft account above."
+                     : "Crystall can only download games your Steam account owns. Copies from the Minecraft Launcher, the Microsoft Store or Game Pass don't count.")
                     .font(.subheadline).foregroundStyle(.secondary)
                 if let url = URL(string: "https://store.steampowered.com/app/\(appID)/") {
                     Link(destination: url) {
