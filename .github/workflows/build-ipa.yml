@@ -20,7 +20,9 @@ jobs:
   build:
     # Crystall Games: runs only in Nichtpio1/crystall-games
     if: github.repository == 'Nichtpio1/crystall-games'
-    runs-on: macos-15
+    # Crystall: macos-26 (GitHub's standard arm64 image now). macos-15 arm64 runners stopped being handed out
+    # ("not acquired ... capacity constraints" on six runs in a row, 2026-12-14).
+    runs-on: macos-26
     # contents: write only so the token can see DRAFT releases, which is where
     # the Metal Shader Converter installer is kept (drafts are not public).
     # Nothing in this job creates, edits or pushes anything.
@@ -42,6 +44,8 @@ jobs:
           echo "-- installed Xcodes --"
           ls -d /Applications/Xcode*.app 2>/dev/null || echo "(none beyond the default)"
           NEWEST=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -1)
+          # Crystall: the Xcode every engine build so far used (26.3), also on the macos-26 image, if it is there
+          if [ -d /Applications/Xcode_26.3.0.app ]; then NEWEST=/Applications/Xcode_26.3.0.app; fi
           if [ -n "$NEWEST" ]; then
             sudo xcode-select -s "$NEWEST/Contents/Developer"
             echo "::notice::selected $NEWEST"
