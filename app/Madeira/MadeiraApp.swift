@@ -4,6 +4,7 @@
 import Foundation
 import SwiftUI
 import UIKit
+import GameController
 
 @main
 struct MadeiraApp: App {
@@ -180,9 +181,7 @@ struct CrystallGameScreen: View {
     @ObservedObject var store: BCDStore
     @ObservedObject private var signIn = SteamSignInModel.shared
     @ObservedObject private var steam = SteamOwnedLibrary.shared
-    @ObservedObject private var library = LibraryModel.shared
     @State private var confirmDelete = false
-    @State private var layoutReset = false
 
     private var gameID: String { BCDLiveID.steam(appID) }
     private var game: BCDGame? { store.games.first { $0.id == gameID } }
@@ -191,8 +190,6 @@ struct CrystallGameScreen: View {
     private var steamArt: String { "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appID)/" }
     private var heroURL: URL? { game?.heroArt.first ?? URL(string: steamArt + "library_hero.jpg") }
     private var logoURL: URL? { game?.logoArt.first ?? URL(string: steamArt + "logo.png") }
-    private var entry: LibraryEntry? { library.entries.first { $0.steamAppID == appID } }
-
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
@@ -209,7 +206,11 @@ struct CrystallGameScreen: View {
                 VStack(spacing: 16) {
                     header
                     statusCard
-                    if game?.state.isInstalled == true { controlsCard }
+                    if let installed = game, installed.state.isInstalled {
+                        CrystallGameSettingsCard(game: installed)
+                        CrystallControlsCard(appID: appID, title: title)
+                    }
+                    if signIn.signedIn { CrystallDeviceCard(store: store) }
                     if game?.state.isInstalled == true { moreCard }
                 }
                 .frame(maxWidth: 620)
@@ -355,26 +356,6 @@ struct CrystallGameScreen: View {
         Text("Keep Crystall open while it downloads.").font(.footnote).foregroundStyle(.secondary)
     }
 
-    private var controlsCard: some View {
-        CrystallCard {
-            Label("Touch controls", systemImage: "gamecontroller.fill").font(.headline)
-            Text(CrystallGameLayouts.summary(appID) ?? "")
-                .font(.subheadline).foregroundStyle(.secondary)
-            Text("They show when the game starts without a controller. Change them in the game's menu (Edit controls); your changes stay with this game.")
-                .font(.footnote).foregroundStyle(.secondary)
-            if entry?.controls != nil {
-                Button(layoutReset ? "Done: the next start uses \(title)'s layout" : "Back to \(title)'s layout") {
-                    guard var e = entry else { return }
-                    e.controls = nil
-                    e.controlLayout = nil
-                    library.save(e)
-                    layoutReset = true
-                }
-                .disabled(layoutReset)
-            }
-        }
-    }
-
     private var moreCard: some View {
         CrystallCard {
             Label("More", systemImage: "ellipsis.circle").font(.headline)
@@ -470,5 +451,369 @@ private struct CrystallSteamSignIn: View {
                 .disabled(code.isEmpty || model.signInBusy)
         }
         Button("Cancel", role: .cancel) { model.cancelSignIn() }
+    }
+}
+
+
+// MARK: - Crystall Games: the game's settings and its touch controls
+
+/// Reads and changes the game's library entry (LibraryEntry: what BCD keeps per game and uses at its next start).
+@MainActor private enum CrystallEntry {
+    static func current(_ appID: Int) -> LibraryEntry? { LibraryModel.shared.entries.first { $0.steamAppID == appID } }
+
+    /// The stored entry, or the one BCD's Play would make for the installed game.
+    static func editable(_ appID: Int, title: String) -> LibraryEntry? {
+        if let entry = current(appID) { return entry }
+        guard let installed = SteamGamesModel.shared.games.first(where: { $0.id == appID }) else { return nil }
+        return LibraryModel.shared.steamEntry(installed, title: title)
+    }
+
+    static func change(_ appID: Int, title: String, _ edit: (inout LibraryEntry) -> Void) {
+        guard var entry = editable(appID, title: title) else { return }
+        edit(&entry)
+        LibraryModel.shared.save(entry)
+    }
+
+    /// The game's controls: its own, else the layout made for it (CrystallGameLayouts) for this screen.
+    static func controls(_ appID: Int) -> [TouchControl] {
+        current(appID)?.controls ?? CrystallGameLayouts.controls(appID: appID, screen: ControlPresetsModel.currentScreen()) ?? []
+    }
+
+    /// The controls show at the start: the player's choice once there is one, else shown without a controller.
+    static func controlsShown(_ entry: LibraryEntry?) -> Bool {
+        guard let entry, entry.controls != nil else { return GCController.controllers().isEmpty }
+        return entry.touchControls
+    }
+}
+
+/// The game's settings: the engine's own list for the game (BCDGamePageLive, so every choice keeps its rules and is saved
+/// as the engine saves it), the important ones first and the rest under "All settings". Used from the game's next start.
+struct CrystallGameSettingsCard: View {
+    let game: BCDGame
+    @ObservedObject private var library = LibraryModel.shared
+    @State private var page = BCDGamePageLive()
+    @State private var groups: [BCDGameSettingGroup] = []
+    @State private var showAll = false
+    @State private var info: BCDGameSetting?
+
+    /// The important settings, in this order, with Crystall's names.
+    private struct Main: Identifiable { let id: String, title: String, symbol: String }
+    private static let main = [
+        Main(id: "resolution", title: "Resolution", symbol: "rectangle.on.rectangle"),
+        Main(id: "fps", title: "Frame rate", symbol: "speedometer"),
+        Main(id: "scaling", title: "Picture", symbol: "aspectratio"),
+        Main(id: "metalfx-upscale", title: "Sharper picture (MetalFX)", symbol: "sparkles"),
+        Main(id: "orientation", title: "Screen", symbol: "rotate.right"),
+        Main(id: "hud", title: "Show FPS", symbol: "chart.xyaxis.line"),
+        Main(id: "framegen", title: "Frame generation (experimental)", symbol: "square.stack.3d.forward.dottedline"),
+    ]
+    /// The touch controls card has these; the rest of the engine's groups are not for these games.
+    private static let elsewhere: Set<String> = ["touch", "opacity", "size", "controls.follow", "binds"]
+    private static let allGroups = ["display", "direct3d", "compatibility", "controls"]
+
+    private var settings: [BCDGameSetting] { groups.flatMap(\.settings) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Label("Settings", systemImage: "slider.horizontal.3").font(.headline)
+            ForEach(Self.main) { item in
+                if let setting = settings.first(where: { $0.id == item.id }) {
+                    row(setting, title: item.title, symbol: item.symbol)
+                }
+            }
+            DisclosureGroup(isExpanded: $showAll) {
+                VStack(alignment: .leading, spacing: 12) {
+                    ForEach(groups.filter { Self.allGroups.contains($0.id) }) { group in
+                        let rest = group.settings.filter { s in
+                            !Self.main.contains { $0.id == s.id } && !Self.elsewhere.contains(s.id) && Self.shown(s)
+                        }
+                        if !rest.isEmpty {
+                            Text(group.title).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary).padding(.top, 6)
+                            ForEach(rest) { row($0, title: Self.clean($0.title), symbol: nil) }
+                        }
+                    }
+                }
+                .padding(.top, 8)
+            } label: {
+                Label("All settings", systemImage: "list.bullet").font(.subheadline.weight(.semibold))
+            }
+            .tint(Color(red: 0.79, green: 0.64, blue: 0.93))
+            Text("Changes are used the next time the game starts. Tap ⓘ to see what a setting does.")
+                .font(.footnote).foregroundStyle(.secondary)
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.white.opacity(0.08)))
+        .onAppear(perform: refresh)
+        .onReceive(library.$entries) { _ in refresh() }
+        .alert(info.map { Self.clean($0.title) } ?? "", isPresented: Binding(get: { info != nil }, set: { if !$0 { info = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(Self.clean(info?.note ?? ""))
+        }
+    }
+
+    private func refresh() { groups = page.details(for: game, settings: true).groups }
+
+    private func set(_ id: String, _ value: String) {
+        page.set(id, to: value, for: game)
+        refresh()
+    }
+
+    /// A choice or a switch that asks nothing first (the others are the engine's own tools).
+    private static func shown(_ s: BCDGameSetting) -> Bool {
+        guard s.question == nil, !s.destructive else { return false }
+        switch s.kind {
+        case .choice, .toggle: return true
+        default: return false
+        }
+    }
+
+    @ViewBuilder private func row(_ s: BCDGameSetting, title: String, symbol: String?) -> some View {
+        HStack(spacing: 8) {
+            switch s.kind {
+            case .choice(let list):
+                label(title, symbol)
+                Spacer(minLength: 8)
+                Picker(title, selection: Binding(get: { s.value }, set: { set(s.id, $0) })) {
+                    ForEach(Self.unique(list)) { Text(Self.clean($0.label)).tag($0.value) }
+                }
+                .pickerStyle(.menu)
+                .labelsHidden()
+            case .toggle:
+                Toggle(isOn: Binding(get: { s.isOn }, set: { set(s.id, $0 ? "1" : "0") })) { label(title, symbol) }
+            default:
+                EmptyView()
+            }
+            if s.note != nil {
+                Button { info = s } label: { Image(systemName: "info.circle") }
+                    .buttonStyle(.plain).foregroundStyle(.secondary)
+            }
+        }
+        .disabled(s.locked != nil)
+    }
+
+    @ViewBuilder private func label(_ title: String, _ symbol: String?) -> some View {
+        if let symbol { Label(title, systemImage: symbol) } else { Text(title) }
+    }
+
+    private static func unique(_ list: [BCDGameChoice]) -> [BCDGameChoice] {
+        var seen = Set<String>()
+        return list.filter { $0.question == nil && seen.insert($0.value).inserted }
+    }
+
+    /// The engine's words, with Crystall's name for it.
+    static func clean(_ text: String) -> String {
+        text.replacingOccurrences(of: "BCD's", with: "the engine's").replacingOccurrences(of: "BCD", with: "the engine")
+    }
+}
+
+/// The touch controls: shown or not, size, see-through, and the editor that remaps every button.
+struct CrystallControlsCard: View {
+    let appID: Int
+    let title: String
+    @ObservedObject private var library = LibraryModel.shared
+    @State private var editing = false
+
+    private var entry: LibraryEntry? { library.entries.first { $0.steamAppID == appID } }
+
+    /// Everything stored marks the controls as chosen: the layout is written with them, so the start uses them as they are.
+    private func change(_ edit: @escaping (inout LibraryEntry) -> Void) {
+        let shown = CrystallEntry.controlsShown(entry)
+        let controls = CrystallEntry.controls(appID)
+        CrystallEntry.change(appID, title: title) { e in
+            if e.controls == nil { e.controls = controls; e.touchControls = shown }
+            edit(&e)
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Label("Touch controls", systemImage: "gamecontroller.fill").font(.headline)
+            Text(CrystallGameLayouts.summary(appID) ?? "").font(.subheadline).foregroundStyle(.secondary)
+            Toggle("Show on screen", isOn: Binding(get: { CrystallEntry.controlsShown(entry) },
+                                                   set: { on in change { $0.touchControls = on } }))
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Size of all controls: \(Int(((entry?.controlSize ?? 1) * 100).rounded())) %")
+                Slider(value: Binding(get: { entry?.controlSize ?? 1 }, set: { v in change { $0.controlSize = v } }),
+                       in: 0.5...2, step: 0.05)
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Visibility: \(Int(((entry?.controlOpacity ?? 0.7) * 100).rounded())) %")
+                Slider(value: Binding(get: { entry?.controlOpacity ?? 0.7 }, set: { v in change { $0.controlOpacity = v } }),
+                       in: 0.15...1, step: 0.05)
+            }
+            Button { editing = true } label: {
+                Label("Change buttons", systemImage: "square.grid.3x3.square").frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.bordered)
+            Text("Move them where you like during the game: game menu › Edit controls. A controller works too; the controls hide when one is connected at the start.")
+                .font(.footnote).foregroundStyle(.secondary)
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.white.opacity(0.08)))
+        .sheet(isPresented: $editing) {
+            CrystallControlsEditor(appID: appID, title: title,
+                                   save: { list in change { $0.controls = list; $0.controlLayout = nil } },
+                                   reset: { CrystallEntry.change(appID, title: title) { $0.controls = nil; $0.controlLayout = nil } })
+        }
+    }
+}
+
+/// Every control of the game's layout: which button it presses (remap), its name, its own size; add, remove, start over.
+private struct CrystallControlsEditor: View {
+    let appID: Int
+    let title: String
+    let save: ([TouchControl]) -> Void
+    let reset: () -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var controls: [TouchControl] = []
+    @State private var confirmReset = false
+    /// The list was just filled (opening, or the game's layout again): nothing to save for that.
+    @State private var loaded = false
+
+    struct Pad: Identifiable { let id: String, name: String }
+    static let buttons = [
+        Pad(id: "A", name: "A"), Pad(id: "B", name: "B"), Pad(id: "X", name: "X"), Pad(id: "Y", name: "Y"),
+        Pad(id: "LB", name: "LB · left bumper"), Pad(id: "RB", name: "RB · right bumper"),
+        Pad(id: "LT", name: "LT · left trigger"), Pad(id: "RT", name: "RT · right trigger"),
+        Pad(id: "D↑", name: "D-pad up"), Pad(id: "D↓", name: "D-pad down"), Pad(id: "D←", name: "D-pad left"), Pad(id: "D→", name: "D-pad right"),
+        Pad(id: "L3", name: "L3 · left stick click"), Pad(id: "R3", name: "R3 · right stick click"),
+        Pad(id: "View", name: "View"), Pad(id: "Menu", name: "Menu"),
+        Pad(id: "LS", name: "Left stick"), Pad(id: "RS", name: "Right stick"),
+    ]
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    ForEach($controls) { $control in
+                        CrystallControlRow(control: $control)
+                    }
+                    .onDelete { controls.remove(atOffsets: $0); save(controls) }
+                } header: {
+                    Text("\(controls.count) controls")
+                } footer: {
+                    Text("Button: what the game gets when you press it. Name: the word on it (empty: the button's own). Swipe left to remove one.")
+                }
+                Section {
+                    Button {
+                        var c = TouchControl()
+                        c.action = .pad("A")
+                        c.nx = 0.5; c.ny = 0.5; c.scale = 1
+                        c.face = TouchControl.Face(text: "New")
+                        controls.append(c)
+                        save(controls)
+                    } label: { Label("Add a button (it appears in the middle; move it in the game)", systemImage: "plus.circle") }
+                    Button(role: .destructive) { confirmReset = true } label: {
+                        Label("Back to \(title)'s layout", systemImage: "arrow.counterclockwise")
+                    }
+                }
+            }
+            .navigationTitle("Buttons · \(title)")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .onChange(of: controls) { _, now in
+                if loaded { loaded = false } else { save(now) }
+            }
+            .confirmationDialog("Go back to \(title)'s own layout?", isPresented: $confirmReset, titleVisibility: .visible) {
+                Button("Use \(title)'s layout", role: .destructive) {
+                    reset()
+                    fill(CrystallGameLayouts.controls(appID: appID, screen: ControlPresetsModel.currentScreen()) ?? [])
+                }
+            } message: { Text("Your changes to the buttons, their names and sizes are replaced.") }
+        }
+        .preferredColorScheme(.dark)
+        .onAppear { fill(CrystallEntry.controls(appID)) }
+    }
+
+    /// Shows a list without saving it (onChange sees the change only when it is one).
+    private func fill(_ list: [TouchControl]) {
+        loaded = list != controls
+        controls = list
+    }
+}
+
+private struct CrystallControlRow: View {
+    @Binding var control: TouchControl
+
+    private var pad: String { control.action.padName ?? "A" }
+    private var shown: String {
+        if let text = control.face?.text, !text.isEmpty { return text }
+        return pad
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 12) {
+                Text(shown)
+                    .font(.system(size: shown.count > 3 ? 11 : 15, weight: .heavy))
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                    .frame(width: 52, height: 52)
+                    .background(Circle().fill(Color.white.opacity(0.12)))
+                    .overlay(Circle().stroke(Color.white.opacity(0.5)))
+                VStack(alignment: .leading, spacing: 6) {
+                    Picker("Button", selection: Binding(get: { pad }, set: { control.action = .pad($0) })) {
+                        ForEach(CrystallControlsEditor.buttons) { Text($0.name).tag($0.id) }
+                    }
+                    .pickerStyle(.menu)
+                    if !["LS", "RS"].contains(pad) {
+                        TextField("Name on the button", text: Binding(
+                            get: { control.face?.text ?? "" },
+                            set: { text in
+                                var face = control.face ?? TouchControl.Face()
+                                face.text = text.isEmpty ? nil : String(text.prefix(12))
+                                control.face = face.isEmpty ? nil : face
+                            }))
+                        .textInputAutocapitalization(.words)
+                    }
+                }
+            }
+            HStack {
+                Image(systemName: "minus.magnifyingglass").foregroundStyle(.secondary)
+                Slider(value: $control.scale, in: 0.5...3, step: 0.05)
+                Image(systemName: "plus.magnifyingglass").foregroundStyle(.secondary)
+                Text("\(Int((control.scale * 100).rounded())) %").font(.caption.monospacedDigit()).frame(width: 48)
+            }
+        }
+        .padding(.vertical, 4)
+    }
+}
+
+/// What the device has for the game: JIT, memory and storage (BCD's system status).
+struct CrystallDeviceCard: View {
+    @ObservedObject var store: BCDStore
+
+    var body: some View {
+        let s = store.system
+        VStack(alignment: .leading, spacing: 10) {
+            Label("This iPad", systemImage: "ipad.landscape").font(.headline)
+            line("JIT", s.jit == .on ? "On" : s.jit == .waiting ? "Turning on…" : "Off: Play turns it on", ok: s.jit == .on)
+            line("Memory for games", s.memoryLimitBytes.map {
+                ByteCountFormatter.string(fromByteCount: $0, countStyle: .memory) + (s.increasedMemoryLimit ? " (more memory on)" : "")
+            } ?? "–", ok: s.increasedMemoryLimit)
+            line("Free storage", s.freeDeviceBytes.map { ByteCountFormatter.string(fromByteCount: $0, countStyle: .file) } ?? "–",
+                 ok: (s.freeDeviceBytes ?? 0) > 10_000_000_000)
+            if let pad = s.controllerName {
+                line("Controller", pad + (s.controllerBattery.map { " · \($0) %" } ?? ""), ok: true)
+            }
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.white.opacity(0.08)))
+    }
+
+    private func line(_ name: String, _ value: String, ok: Bool) -> some View {
+        HStack {
+            Image(systemName: ok ? "checkmark.circle.fill" : "circle").foregroundStyle(ok ? .green : .secondary)
+            Text(name)
+            Spacer()
+            Text(value).foregroundStyle(.secondary).multilineTextAlignment(.trailing)
+        }
+        .font(.subheadline)
     }
 }
