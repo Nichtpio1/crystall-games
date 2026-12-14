@@ -161,9 +161,12 @@ extension UIApplication {
 /// so TV mode works on iOS 27 SDK builds while keeping `Info.plist` for iOS 18–26.
 struct BCDTVAccessoryBridge: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIViewController {
+        // Crystall Games: the accessory registration needs the iOS 27 SDK; the project sets BCD_SDK_IOS27_1 only for that SDK (SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphoneos27.*]).
+        #if BCD_SDK_IOS27_1
         if #available(iOS 27.0, *) {
             return BCDTVAccessoryController()
         }
+        #endif
         let vc = UIViewController()
         vc.view.isHidden = true
         vc.view.isUserInteractionEnabled = false
@@ -171,18 +174,23 @@ struct BCDTVAccessoryBridge: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {
+        #if BCD_SDK_IOS27_1
         if #available(iOS 27.0, *), let controller = uiViewController as? BCDTVAccessoryController {
             controller.syncAccessoryState()
         }
+        #endif
     }
 
     static func dismantleUIViewController(_ uiViewController: UIViewController, coordinator: ()) {
+        #if BCD_SDK_IOS27_1
         if #available(iOS 27.0, *), let controller = uiViewController as? BCDTVAccessoryController {
             controller.teardown()
         }
+        #endif
     }
 }
 
+#if BCD_SDK_IOS27_1
 @available(iOS 27.0, *)
 private final class BCDTVAccessoryController: UIViewController {
     private var registration: UISceneAccessoryRegistration?
@@ -232,3 +240,4 @@ private final class BCDTVAccessoryController: UIViewController {
         }
     }
 }
+#endif
