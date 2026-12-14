@@ -902,6 +902,15 @@ enum CrystallGameLayouts {
         }
     }
 
+    /// The game an entry is: its Steam App ID, or Dungeons for the Microsoft copy Crystall downloaded from Mojang.
+    static func appID(for entry: LibraryEntry) -> Int? {
+        if let id = entry.steamAppID { return id }
+        if let microsoft = UserDefaults.standard.string(forKey: "crystall.dungeons.microsoft.entry"), microsoft == entry.id.uuidString {
+            return dungeons
+        }
+        return nil
+    }
+
     static func controls(appID: Int?, screen: ControlPresetScreen) -> [TouchControl]? {
         switch appID {
         case dungeons: return dungeonsLayout(screen)

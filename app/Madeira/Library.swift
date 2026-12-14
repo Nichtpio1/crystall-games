@@ -1434,7 +1434,8 @@ final class LibraryModel: ObservableObject {
         savedLayout = controls.layoutID
         // Crystall Games: Minecraft Legends, Dungeons and Dungeons II start the first time with the touch layout made for
         // them (CrystallGameLayouts), shown unless a controller is connected; the end of the session keeps it with the game.
-        let crystallFirstStart = entry.controls == nil && CrystallGameLayouts.has(entry.steamAppID)
+        let crystallGame = CrystallGameLayouts.appID(for: entry)
+        let crystallFirstStart = entry.controls == nil && CrystallGameLayouts.has(crystallGame)
         if let profile = entry.controls {
             controls.controls = profile
             // The game's controls come with the layout they were loaded from (if that
@@ -1443,10 +1444,10 @@ final class LibraryModel: ObservableObject {
                 controls.layoutID = ControlPresetsModel.shared.store.resolvedID(entry.controlLayout)
             }
         } else if crystallFirstStart,
-                  let made = CrystallGameLayouts.controls(appID: entry.steamAppID, screen: ControlPresetsModel.currentScreen()) {
+                  let made = CrystallGameLayouts.controls(appID: crystallGame, screen: ControlPresetsModel.currentScreen()) {
             controls.controls = made
             controls.layoutID = nil
-            LogStore.shared.log("[crystall] \(CrystallGameLayouts.name(entry.steamAppID) ?? "game"): its own touch layout (\(made.count) controls)")
+            LogStore.shared.log("[crystall] \(CrystallGameLayouts.name(crystallGame) ?? "game"): its own touch layout (\(made.count) controls)")
         }
         controls.visible = crystallFirstStart ? GCController.controllers().isEmpty : entry.touchControls
         controls.sizeScale = min(max(entry.controlSize ?? 1, 0.5), 2)

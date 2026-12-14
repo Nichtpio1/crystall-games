@@ -5,6 +5,7 @@ import Foundation
 import SwiftUI
 import UIKit
 import GameController
+import CryptoKit
 
 @main
 struct MadeiraApp: App {
@@ -182,8 +183,18 @@ struct CrystallGameScreen: View {
     @ObservedObject private var signIn = SteamSignInModel.shared
     @ObservedObject private var steam = SteamOwnedLibrary.shared
     @State private var confirmDelete = false
+    @State private var copy: CrystallCopy = .steam
+    @State private var confirmMicrosoftDelete = false
+    @ObservedObject private var mojang = CrystallMojangDungeons.shared
 
     private var gameID: String { BCDLiveID.steam(appID) }
+    private var hasMicrosoftCopy: Bool { appID == CrystallGameLayouts.dungeons }
+    private var usesMicrosoft: Bool { hasMicrosoftCopy && copy == .microsoft }
+    private var microsoftGame: BCDGame? {
+        CrystallMojangFiles.entryID.flatMap { id in store.games.first { $0.id == BCDLiveID.local(id) } }
+    }
+    /// The copy the settings, controls and More belong to.
+    private var activeGame: BCDGame? { usesMicrosoft ? microsoftGame : game }
     private var game: BCDGame? { store.games.first { $0.id == gameID } }
     private var download: BCDDownload? { store.downloads.first { $0.id == gameID } }
     private var title: String { game?.title ?? CrystallGameLayouts.name(appID) ?? "Game" }
@@ -205,13 +216,22 @@ struct CrystallGameScreen: View {
             ScrollView {
                 VStack(spacing: 16) {
                     header
-                    statusCard
-                    if let installed = game, installed.state.isInstalled {
+                    if hasMicrosoftCopy { copyPicker }
+                    if usesMicrosoft {
+                        CrystallCard { CrystallMicrosoftDungeons(store: store) }
+                    } else {
+                        statusCard
+                    }
+                    if let installed = activeGame, installed.state.isInstalled {
                         CrystallGameSettingsCard(game: installed)
                         CrystallControlsCard(appID: appID, title: title)
                     }
-                    if signIn.signedIn { CrystallDeviceCard(store: store) }
-                    if game?.state.isInstalled == true { moreCard }
+                    if signIn.signedIn || usesMicrosoft { CrystallDeviceCard(store: store) }
+                    if usesMicrosoft {
+                        if mojang.phase == .ready { microsoftMoreCard }
+                    } else if game?.state.isInstalled == true {
+                        moreCard
+                    }
                 }
                 .frame(maxWidth: 620)
                 .padding(.horizontal, 20)
@@ -223,6 +243,21 @@ struct CrystallGameScreen: View {
         .safeAreaInset(edge: .top) { topBar }
         .preferredColorScheme(.dark)
         .tint(CrystallLook.accent)
+        .onAppear {
+            guard hasMicrosoftCopy else { return }
+            if let chosen = CrystallCopy.chosen(appID) {
+                copy = chosen
+            } else if CrystallMojangDungeons.entry != nil, game?.state.isInstalled != true {
+                copy = .microsoft
+                CrystallCopy.choose(.microsoft, for: appID)
+            }
+        }
+        .onChange(of: copy) { _, now in if hasMicrosoftCopy { CrystallCopy.choose(now, for: appID) } }
+        .confirmationDialog("Delete the Microsoft copy of \(title)?", isPresented: $confirmMicrosoftDelete, titleVisibility: .visible) {
+            Button("Delete", role: .destructive) { mojang.delete() }
+        } message: {
+            Text("Its files are removed from this iPad. You can download them again from Mojang.")
+        }
         .confirmationDialog("Delete \(title) from this device?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) { if let game { store.actions?.uninstall(game) } }
         } message: {
@@ -356,6 +391,28 @@ struct CrystallGameScreen: View {
         Text("Keep Crystall open while it downloads.").font(.footnote).foregroundStyle(.secondary)
     }
 
+    /// Minecraft Dungeons: Steam's copy, or the Minecraft Launcher's from Mojang for a Microsoft account.
+    private var copyPicker: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Picker("Your copy", selection: $copy) {
+                Text("Steam").tag(CrystallCopy.steam)
+                Text("Microsoft account").tag(CrystallCopy.microsoft)
+            }
+            .pickerStyle(.segmented)
+            Text(copy == .steam ? "Your copy from Steam." : "Your copy from the Minecraft Launcher, with your Microsoft account.")
+                .font(.footnote).foregroundStyle(.secondary)
+        }
+    }
+
+    private var microsoftMoreCard: some View {
+        CrystallCard {
+            Label("More", systemImage: "ellipsis.circle").font(.headline)
+            Button { mojang.start(repair: true) } label: { Label("Check and repair files", systemImage: "checkmark.shield") }
+                .disabled(mojang.busy)
+            Button(role: .destructive) { confirmMicrosoftDelete = true } label: { Label("Delete from this device", systemImage: "trash") }
+        }
+    }
+
     private var moreCard: some View {
         CrystallCard {
             Label("More", systemImage: "ellipsis.circle").font(.headline)
@@ -459,11 +516,15 @@ private struct CrystallSteamSignIn: View {
 
 /// Reads and changes the game's library entry (LibraryEntry: what BCD keeps per game and uses at its next start).
 @MainActor private enum CrystallEntry {
-    static func current(_ appID: Int) -> LibraryEntry? { LibraryModel.shared.entries.first { $0.steamAppID == appID } }
+    static func current(_ appID: Int) -> LibraryEntry? {
+        if CrystallCopy.current(appID) == .microsoft { return CrystallMojangDungeons.entry }
+        return LibraryModel.shared.entries.first { $0.steamAppID == appID }
+    }
 
     /// The stored entry, or the one BCD's Play would make for the installed game.
     static func editable(_ appID: Int, title: String) -> LibraryEntry? {
         if let entry = current(appID) { return entry }
+        if CrystallCopy.current(appID) == .microsoft { return nil }
         guard let installed = SteamGamesModel.shared.games.first(where: { $0.id == appID }) else { return nil }
         return LibraryModel.shared.steamEntry(installed, title: title)
     }
@@ -616,7 +677,7 @@ struct CrystallControlsCard: View {
     @ObservedObject private var library = LibraryModel.shared
     @State private var editing = false
 
-    private var entry: LibraryEntry? { library.entries.first { $0.steamAppID == appID } }
+    private var entry: LibraryEntry? { _ = library.entries; return CrystallEntry.current(appID) }
 
     /// Everything stored marks the controls as chosen: the layout is written with them, so the start uses them as they are.
     private func change(_ edit: @escaping (inout LibraryEntry) -> Void) {
@@ -815,5 +876,439 @@ struct CrystallDeviceCard: View {
             Text(value).foregroundStyle(.secondary).multilineTextAlignment(.trailing)
         }
         .font(.subheadline)
+    }
+}
+
+
+// MARK: - Crystall Games: Minecraft Dungeons from Mojang, for a Microsoft account that owns it
+
+/// Which copy of a game Crystall's screen shows: Steam's or, for Minecraft Dungeons, the Minecraft Launcher's one that
+/// Mojang serves. Kept per game; nil until the player chooses.
+enum CrystallCopy: String {
+    case steam, microsoft
+
+    private static func key(_ appID: Int) -> String { "crystall.copy.\(appID)" }
+    static func chosen(_ appID: Int) -> CrystallCopy? {
+        UserDefaults.standard.string(forKey: key(appID)).flatMap(CrystallCopy.init(rawValue:))
+    }
+    static func choose(_ copy: CrystallCopy, for appID: Int) { UserDefaults.standard.set(copy.rawValue, forKey: key(appID)) }
+    static func current(_ appID: Int) -> CrystallCopy {
+        appID == CrystallGameLayouts.dungeons ? (chosen(appID) ?? .steam) : .steam
+    }
+}
+
+struct CrystallMojangError: LocalizedError {
+    let text: String
+    var errorDescription: String? { text }
+}
+
+/// Mojang's files for Minecraft Dungeons: the launcher edition, as the Minecraft Launcher downloads it (plain Windows files,
+/// each with its SHA-1, from piston-meta/piston-data.mojang.com). Nothing here checks or changes a license: the game itself
+/// asks for the Microsoft account that owns it when it starts.
+enum CrystallMojangFiles {
+    static let product = URL(string: "https://piston-meta.mojang.com/v1/products/dungeons/f4c685912beb55eb2d5c9e0713fe1195164bba27/windows-x64.json")!
+    static let program = "Dungeons/Binaries/Win64/Dungeons-Win64-Shipping.exe"
+    static let entryKey = "crystall.dungeons.microsoft.entry"
+    static var folder: URL { LibraryModel.drive.appendingPathComponent("Games/Minecraft Dungeons (Microsoft)", isDirectory: true) }
+    static var recordURL: URL { folder.appendingPathComponent(".crystall-files.json") }
+    static var entryID: UUID? { UserDefaults.standard.string(forKey: entryKey).flatMap(UUID.init(uuidString:)) }
+
+    struct Item: Sendable {
+        let path: String
+        let url: URL
+        let sha1: String
+        let size: Int64
+    }
+
+    struct Manifest: Sendable {
+        let files: [Item]
+        let folders: [String]
+        let version: String
+    }
+
+    static func readManifest() async throws -> Manifest {
+        let (data, _) = try await URLSession.shared.data(from: product)
+        guard let root = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let first = (root["dungeons"] as? [[String: Any]])?.first,
+              let manifest = first["manifest"] as? [String: Any],
+              let manifestURL = (manifest["url"] as? String).flatMap(URL.init(string:)) else {
+            throw CrystallMojangError(text: "Mojang's list of Minecraft Dungeons' files could not be read.")
+        }
+        let version = (first["version"] as? [String: Any])?["name"] as? String ?? "?"
+        let (listData, _) = try await URLSession.shared.data(from: manifestURL)
+        guard let list = (try JSONSerialization.jsonObject(with: listData) as? [String: Any])?["files"] as? [String: Any] else {
+            throw CrystallMojangError(text: "Mojang's list of Minecraft Dungeons' files could not be read.")
+        }
+        var files: [Item] = [], folders: [String] = []
+        for (path, value) in list {
+            // Only plain paths inside the game's folder
+            guard !path.isEmpty, !path.hasPrefix("/"), !path.contains(".."), !path.contains("\\"),
+                  let entry = value as? [String: Any], let type = entry["type"] as? String else { continue }
+            if type == "directory" { folders.append(path); continue }
+            guard type == "file", let raw = (entry["downloads"] as? [String: Any])?["raw"] as? [String: Any],
+                  let url = (raw["url"] as? String).flatMap(URL.init(string:)), url.scheme == "https",
+                  let sha1 = raw["sha1"] as? String, let size = (raw["size"] as? NSNumber)?.int64Value else { continue }
+            files.append(Item(path: path, url: url, sha1: sha1.lowercased(), size: size))
+        }
+        guard files.contains(where: { $0.path == program }) else {
+            throw CrystallMojangError(text: "Mojang's list of Minecraft Dungeons' files has no game program.")
+        }
+        return Manifest(files: files, folders: folders, version: version)
+    }
+
+    /// path → SHA-1 of the files already downloaded and checked
+    static func readRecord() -> [String: String] {
+        guard let data = try? Data(contentsOf: recordURL),
+              let record = try? JSONSerialization.jsonObject(with: data) as? [String: String] else { return [:] }
+        return record
+    }
+
+    static func writeRecord(_ record: [String: String]) {
+        if let data = try? JSONSerialization.data(withJSONObject: record) { try? data.write(to: recordURL, options: .atomic) }
+    }
+
+    static func size(_ url: URL) -> Int64? {
+        (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? NSNumber)?.int64Value
+    }
+
+    static func freeBytes() -> Int64? {
+        let probe = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        return (try? probe.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]))?.volumeAvailableCapacityForImportantUsage
+    }
+
+    static func sha1(_ url: URL) -> String? {
+        guard let handle = try? FileHandle(forReadingFrom: url) else { return nil }
+        defer { try? handle.close() }
+        var hasher = Insecure.SHA1()
+        while true {
+            let more: Bool = autoreleasepool {
+                guard let chunk = try? handle.read(upToCount: 4 << 20), !chunk.isEmpty else { return false }
+                hasher.update(data: chunk)
+                return true
+            }
+            if !more { break }
+        }
+        return hasher.finalize().map { String(format: "%02x", $0) }.joined()
+    }
+
+    /// One file: downloaded next to its place, checked against Mojang's SHA-1, then put in place.
+    static func fetch(_ item: Item, into base: URL, session: URLSession, transfers: CrystallTransfers) async throws {
+        let target = base.appendingPathComponent(item.path)
+        let staging = target.appendingPathExtension("crystall-part")
+        let fm = FileManager.default
+        try fm.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
+        var started: URLSessionDownloadTask?
+        do {
+            try await withCheckedThrowingContinuation { (done: CheckedContinuation<Void, Error>) in
+                let task = session.downloadTask(with: item.url) { temporary, response, error in
+                    if let error { done.resume(throwing: error); return }
+                    guard let temporary, (response as? HTTPURLResponse)?.statusCode == 200 else {
+                        done.resume(throwing: CrystallMojangError(text: "Mojang's server did not send \(item.path)."))
+                        return
+                    }
+                    do {
+                        try? fm.removeItem(at: staging)
+                        try fm.moveItem(at: temporary, to: staging)
+                        done.resume()
+                    } catch {
+                        done.resume(throwing: error)
+                    }
+                }
+                started = task
+                guard transfers.add(task) else { done.resume(throwing: CancellationError()); return }
+                task.resume()
+            }
+        } catch {
+            if let started { transfers.finish(started, bytes: 0) }
+            try? fm.removeItem(at: staging)
+            throw error
+        }
+        if let started { transfers.finish(started, bytes: item.size) }
+        guard sha1(staging) == item.sha1 else {
+            try? fm.removeItem(at: staging)
+            throw CrystallMojangError(text: "\(item.path) arrived damaged. Try again.")
+        }
+        try? fm.removeItem(at: target)
+        try fm.moveItem(at: staging, to: target)
+    }
+}
+
+/// The downloads under way, for the progress and for stopping them.
+final class CrystallTransfers: @unchecked Sendable {
+    private let lock = NSLock()
+    private var running: [Int: URLSessionDownloadTask] = [:]
+    private var finished: Int64 = 0
+    private var stopped = false
+
+    func add(_ task: URLSessionDownloadTask) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        if stopped { return false }
+        running[task.taskIdentifier] = task
+        return true
+    }
+
+    func finish(_ task: URLSessionDownloadTask, bytes: Int64) {
+        lock.lock(); defer { lock.unlock() }
+        running[task.taskIdentifier] = nil
+        finished += bytes
+    }
+
+    var bytes: Int64 {
+        lock.lock(); defer { lock.unlock() }
+        return finished + running.values.reduce(0) { $0 + max($1.countOfBytesReceived, 0) }
+    }
+
+    var isStopped: Bool { lock.lock(); defer { lock.unlock() }; return stopped }
+
+    func stop() {
+        lock.lock()
+        stopped = true
+        let all = Array(running.values)
+        lock.unlock()
+        all.forEach { $0.cancel() }
+    }
+}
+
+/// Downloading, checking and removing the Microsoft copy of Minecraft Dungeons, and its library entry.
+@MainActor final class CrystallMojangDungeons: ObservableObject {
+    static let shared = CrystallMojangDungeons()
+
+    enum Phase: Equatable { case none, reading, checking, downloading, paused, failed(String), ready }
+    @Published private(set) var phase: Phase = .none
+    @Published private(set) var done: Int64 = 0
+    @Published private(set) var total: Int64 = 0
+    @Published private(set) var speed: Double = 0
+    @Published private(set) var version: String?
+    @Published private(set) var checked = 0
+    @Published private(set) var toCheck = 0
+
+    private var work: Task<Void, Never>?
+    private var transfers: CrystallTransfers?
+    private var cancelling = false
+    private let session: URLSession = {
+        let configuration = URLSessionConfiguration.default
+        configuration.httpMaximumConnectionsPerHost = 4
+        configuration.timeoutIntervalForRequest = 60
+        configuration.waitsForConnectivity = true
+        return URLSession(configuration: configuration)
+    }()
+
+    private init() {
+        if Self.entry != nil { phase = .ready }
+        else if CrystallMojangFiles.size(CrystallMojangFiles.recordURL) != nil { phase = .paused }
+    }
+
+    /// The copy's library entry, once it is complete.
+    static var entry: LibraryEntry? {
+        CrystallMojangFiles.entryID.flatMap { id in LibraryModel.shared.entries.first { $0.id == id } }
+    }
+
+    var busy: Bool { work != nil }
+    var fraction: Double { total > 0 ? min(Double(done) / Double(total), 1) : 0 }
+
+    /// Downloads what is missing (also after a pause or a failure). `repair` checks every file again first.
+    func start(repair: Bool = false) {
+        guard work == nil else { return }
+        cancelling = false
+        phase = .reading
+        speed = 0
+        work = Task { [weak self] in
+            await self?.run(repair: repair)
+            self?.work = nil
+        }
+    }
+
+    func pause() {
+        transfers?.stop()
+    }
+
+    /// Stops and removes everything downloaded so far, and the game's entry.
+    func delete() {
+        cancelling = true
+        transfers?.stop()
+        if let id = CrystallMojangFiles.entryID { LibraryModel.shared.remove(id) }
+        UserDefaults.standard.removeObject(forKey: CrystallMojangFiles.entryKey)
+        let folder = CrystallMojangFiles.folder
+        Task.detached(priority: .utility) { try? FileManager.default.removeItem(at: folder) }
+        phase = .none
+        done = 0
+        total = 0
+    }
+
+    private func run(repair: Bool) async {
+        let base = CrystallMojangFiles.folder
+        let fm = FileManager.default
+        do {
+            let manifest = try await CrystallMojangFiles.readManifest()
+            version = manifest.version
+            try fm.createDirectory(at: base, withIntermediateDirectories: true)
+            for folder in manifest.folders {
+                try fm.createDirectory(at: base.appendingPathComponent(folder, isDirectory: true), withIntermediateDirectories: true)
+            }
+            var record = repair ? [:] : CrystallMojangFiles.readRecord()
+            total = manifest.files.reduce(0) { $0 + $1.size }
+
+            // Files already there in full and not yet checked (a repair, or from an earlier version): checked, not downloaded again
+            let unchecked = manifest.files.filter {
+                record[$0.path] != $0.sha1 && CrystallMojangFiles.size(base.appendingPathComponent($0.path)) == $0.size
+            }
+            if !unchecked.isEmpty {
+                phase = .checking
+                toCheck = unchecked.count
+                checked = 0
+                for item in unchecked {
+                    if cancelling { return }
+                    let url = base.appendingPathComponent(item.path)
+                    let sum = await Task.detached(priority: .userInitiated) { CrystallMojangFiles.sha1(url) }.value
+                    if sum == item.sha1 { record[item.path] = item.sha1 }
+                    checked += 1
+                }
+                CrystallMojangFiles.writeRecord(record)
+            }
+
+            let missing = manifest.files.filter {
+                !(record[$0.path] == $0.sha1 && CrystallMojangFiles.size(base.appendingPathComponent($0.path)) == $0.size)
+            }
+            let already = total - missing.reduce(0) { $0 + $1.size }
+            done = already
+            let need = total - already
+            if need > 0, let free = CrystallMojangFiles.freeBytes(), free < need + 1_000_000_000 {
+                throw CrystallMojangError(text: "Not enough free space: Minecraft Dungeons needs \(CrystallLook.bytes(need)) more, "
+                                               + "and this iPad has \(CrystallLook.bytes(free)) free.")
+            }
+
+            if !missing.isEmpty {
+                phase = .downloading
+                let transfers = CrystallTransfers()
+                self.transfers = transfers
+                let progress = Task { [weak self] in
+                    var last = already, lastTime = Date()
+                    while !Task.isCancelled {
+                        try? await Task.sleep(nanoseconds: 500_000_000)
+                        guard let self else { return }
+                        let now = already + transfers.bytes
+                        let seconds = Date().timeIntervalSince(lastTime)
+                        if seconds > 0 { self.speed = self.speed * 0.6 + Double(max(now - last, 0)) / seconds * 0.4 }
+                        self.done = min(now, self.total)
+                        last = now; lastTime = Date()
+                    }
+                }
+                defer { progress.cancel() }
+                let session = self.session
+                // The biggest first, four at a time
+                var queue = missing.sorted { $0.size > $1.size }[...]
+                try await withThrowingTaskGroup(of: CrystallMojangFiles.Item.self) { group in
+                    func next() {
+                        guard let item = queue.popFirst() else { return }
+                        group.addTask {
+                            try await CrystallMojangFiles.fetch(item, into: base, session: session, transfers: transfers)
+                            return item
+                        }
+                    }
+                    for _ in 0..<4 { next() }
+                    while let item = try await group.next() {
+                        record[item.path] = item.sha1
+                        CrystallMojangFiles.writeRecord(record)
+                        next()
+                    }
+                }
+                self.transfers = nil
+            }
+
+            try makeEntry(base: base)
+            done = total
+            phase = .ready
+            BCDContentLog.write("[crystall-dungeons] Microsoft copy ready, version \(manifest.version)")
+        } catch {
+            transfers = nil
+            if cancelling { return }
+            if error is CancellationError || (error as? URLError)?.code == .cancelled {
+                phase = .paused
+            } else {
+                phase = .failed(error.localizedDescription)
+                BCDContentLog.write("[crystall-dungeons] download stopped: \(error.localizedDescription)")
+            }
+        }
+    }
+
+    private func makeEntry(base: URL) throws {
+        let program = base.appendingPathComponent(CrystallMojangFiles.program)
+        var entry = try Self.entry ?? LibraryModel.inspect(program)
+        entry.title = "Minecraft Dungeons"
+        entry.folderBytes = total
+        LibraryModel.shared.save(entry)
+        UserDefaults.standard.set(entry.id.uuidString, forKey: CrystallMojangFiles.entryKey)
+    }
+}
+
+/// The Microsoft copy's part of the Dungeons screen: download, progress and Play.
+struct CrystallMicrosoftDungeons: View {
+    @ObservedObject var store: BCDStore
+    @ObservedObject private var mojang = CrystallMojangDungeons.shared
+    @State private var confirmCancel = false
+
+    private var game: BCDGame? {
+        CrystallMojangFiles.entryID.flatMap { id in store.games.first { $0.id == BCDLiveID.local(id) } }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            switch mojang.phase {
+            case .none:
+                Text("Minecraft Dungeons with your Microsoft account").font(.title3.weight(.bold))
+                Text("For Minecraft Dungeons bought from the Minecraft Launcher or minecraft.net. Crystall downloads the official game files from Mojang, as the Minecraft Launcher does.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+                Text("The first time it starts, the game asks you to sign in with the Microsoft account that owns it. Copies from the Microsoft Store or Game Pass may not count: the game decides.")
+                    .font(.footnote).foregroundStyle(.secondary)
+                Text("About 5.8 GB" + (CrystallMojangFiles.freeBytes().map { " · Free on this device: \(CrystallLook.bytes($0))" } ?? ""))
+                    .font(.footnote).foregroundStyle(.secondary)
+                CrystallBigButton(title: "Download", symbol: "arrow.down.circle.fill") { mojang.start() }
+            case .reading:
+                HStack(spacing: 10) { ProgressView(); Text("Getting Mojang's list of files…") }
+            case .checking:
+                Text("Checking files").font(.title3.weight(.bold))
+                ProgressView(value: mojang.toCheck > 0 ? Double(mojang.checked) / Double(mojang.toCheck) : 0)
+                Text("\(mojang.checked) of \(mojang.toCheck)").font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
+            case .downloading, .paused, .failed:
+                Text(mojang.phase == .downloading ? "Downloading Minecraft Dungeons" : "Download stopped").font(.title3.weight(.bold))
+                ProgressView(value: mojang.fraction)
+                HStack {
+                    Text("\(CrystallLook.bytes(mojang.done)) of \(CrystallLook.bytes(mojang.total))")
+                    Spacer()
+                    if mojang.phase == .downloading, mojang.speed > 0 { Text("\(CrystallLook.bytes(Int64(mojang.speed)))/s") }
+                }
+                .font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
+                if case .failed(let reason) = mojang.phase {
+                    Text(reason).font(.footnote).foregroundStyle(.red)
+                }
+                HStack(spacing: 12) {
+                    Button {
+                        if mojang.phase == .downloading { mojang.pause() } else { mojang.start() }
+                    } label: {
+                        Label(mojang.phase == .downloading ? "Pause" : (mojang.phase == .paused ? "Continue" : "Try again"),
+                              systemImage: mojang.phase == .downloading ? "pause.fill" : "play.fill").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    Button(role: .destructive) { confirmCancel = true } label: {
+                        Label("Cancel", systemImage: "xmark").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                }
+                Text("Keep Crystall open while it downloads. A stopped download goes on where it was.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            case .ready:
+                CrystallBigButton(title: "Play", symbol: "play.fill") { if let game { store.actions?.play(game) } }
+                    .disabled(game == nil)
+                Text("Ready to play · Microsoft copy" + (mojang.version.map { " · Mojang build \($0.prefix(8))" } ?? ""))
+                    .font(.footnote).foregroundStyle(.secondary)
+                Text("The first time, sign in with your Microsoft account in the game. Without Minecraft Dungeons on that account, the game says so.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .confirmationDialog("Stop and remove the download?", isPresented: $confirmCancel, titleVisibility: .visible) {
+            Button("Remove", role: .destructive) { mojang.delete() }
+        } message: {
+            Text("What has been downloaded so far is deleted.")
+        }
     }
 }
