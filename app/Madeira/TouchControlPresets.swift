@@ -905,7 +905,7 @@ enum CrystallGameLayouts {
     static func controls(appID: Int?, screen: ControlPresetScreen) -> [TouchControl]? {
         switch appID {
         case dungeons: return dungeonsLayout(screen)
-        case legends: return labelled(ControlPresetLayout.xbox(for: screen), legendsNames)
+        case legends: return systemButtonsOnTop(labelled(ControlPresetLayout.xbox(for: screen), legendsNames), screen)
         case dungeons2: return ControlPresetLayout.xbox(for: screen)
         default: return nil
         }
@@ -917,6 +917,27 @@ enum CrystallGameLayouts {
         "A": "Jump", "B": "Attack", "X": "Lure", "Y": "Command", "LB": "◀ Bar", "RB": "Bar ▶",
         "L3": "Sprint", "R3": "Songs", "D↑": "Gather", "D↓": "Fight", "D←": "Build", "D→": "Upgrade", "View": "Map",
     ]
+
+    /// Minecraft Legends shows its hotbar at the bottom centre, where the controller layout has View and Menu: they move to the
+    /// top, either side of the overlay's own buttons (ControlPresetLayout.topBarRect).
+    private static func systemButtonsOnTop(_ controls: [TouchControl], _ screen: ControlPresetScreen) -> [TouchControl] {
+        let s = screen.landscape
+        let W = s.width, H = s.height
+        guard W > 0, H > 0 else { return controls }
+        let k = min(max(H / 400, 1.0), 1.3)
+        let top = ControlPresetLayout.margins(s).top
+        let bar = ControlPresetLayout.topBarRect(s)
+        return controls.map { c in
+            var c = c
+            guard let pad = c.action.padName, pad == "View" || pad == "Menu" else { return c }
+            let size = c.action.controlSize(diameter: CGFloat(ControlPresetLayout.baseDiameter * c.scale))
+            let w = Double(size.width), h = Double(size.height)
+            let x = pad == "View" ? Double(bar.minX) - 14 * k - w / 2 : Double(bar.maxX) + 14 * k + w / 2
+            c.nx = x / W
+            c.ny = (top + 10 * k + h / 2) / H
+            return c
+        }
+    }
 
     private static func labelled(_ controls: [TouchControl], _ names: [String: String]) -> [TouchControl] {
         controls.map { c in
