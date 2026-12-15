@@ -227,8 +227,19 @@ struct BCDStartingScreen: View {
         .accessibilityElement(children: .contain)
     }
 
+    /// Crystall Games (2026-12-15): the game Crystall opened; its loading screen is Crystall's own.
+    private var crystallApp: Int? { CrystallGameContext.shared.appID }
+
     /// The hero art over the whole screen, darkened towards the words.
-    private func backdrop(_ info: BCDStartingInfo, wide: Bool) -> some View {
+    @ViewBuilder private func backdrop(_ info: BCDStartingInfo, wide: Bool) -> some View {
+        if let app = crystallApp {
+            CrystallLoadingBackdrop(appID: app)
+        } else {
+            bcdBackdrop(info, wide: wide)
+        }
+    }
+
+    private func bcdBackdrop(_ info: BCDStartingInfo, wide: Bool) -> some View {
         BCDGameArt(game: info.game, kind: .hero, showTitle: false)
             .overlay(LinearGradient(colors: [.black.opacity(0.25), .black.opacity(0.55), .black.opacity(0.92)],
                                     startPoint: .top, endPoint: .bottom))
@@ -239,7 +250,11 @@ struct BCDStartingScreen: View {
 
     private func column(_ info: BCDStartingInfo, pad: Bool) -> some View {
         VStack(alignment: .leading, spacing: pad ? 16 : 11) {
-            BCDGameLogo(game: info.game, titleSize: pad ? 40 : 30, maxWidth: pad ? 420 : 300, maxHeight: pad ? 120 : 84)
+            if let app = crystallApp {
+                CrystallLoadingLogo(appID: app, title: info.game.title, maxWidth: pad ? 420 : 300, maxHeight: pad ? 120 : 84)
+            } else {
+                BCDGameLogo(game: info.game, titleSize: pad ? 40 : 30, maxWidth: pad ? 420 : 300, maxHeight: pad ? 120 : 84)
+            }
             stepLine(info, pad: pad)
             if let failure = info.failure {
                 Text(failure)
@@ -326,6 +341,57 @@ struct BCDStartingScreen: View {
             .background(Color.black.opacity(0.7), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             .accessibilityLabel("Live log")
+    }
+}
+
+/// Crystall's loading screen behind the words: the game's Steam picture, slowly drifting, under Crystall's violet.
+struct CrystallLoadingBackdrop: View {
+    let appID: Int
+    @State private var drift = false
+    private static let violet = Color(red: 0x8b / 255.0, green: 0x46 / 255.0, blue: 0xc8 / 255.0)
+
+    var body: some View {
+        GeometryReader { geo in
+            Color.black
+                .overlay {
+                    AsyncImage(url: CrystallGameContext.steamArt(appID, "library_hero.jpg")) { image in
+                        image.resizable().scaledToFill()
+                            .scaleEffect(drift ? 1.08 : 1.0)
+                            .frame(width: geo.size.width, height: geo.size.height)
+                    } placeholder: {
+                        LinearGradient(colors: [Self.violet.opacity(0.45), .black], startPoint: .topTrailing, endPoint: .bottomLeading)
+                    }
+                }
+                .clipped()
+                .overlay(LinearGradient(colors: [Self.violet.opacity(0.35), .clear], startPoint: .topTrailing, endPoint: .center))
+                .overlay(LinearGradient(colors: [.black.opacity(0.2), .black.opacity(0.6), .black.opacity(0.95)],
+                                        startPoint: .top, endPoint: .bottom))
+                .overlay(LinearGradient(colors: [.black.opacity(0.6), .clear], startPoint: .leading, endPoint: .trailing))
+        }
+        .ignoresSafeArea()
+        .accessibilityHidden(true)
+        .onAppear { withAnimation(.easeInOut(duration: 18).repeatForever(autoreverses: true)) { drift = true } }
+    }
+}
+
+/// The game's Steam logo on Crystall's loading screen; its title until (or unless) the logo loads.
+struct CrystallLoadingLogo: View {
+    let appID: Int
+    let title: String
+    let maxWidth: CGFloat
+    let maxHeight: CGFloat
+
+    var body: some View {
+        AsyncImage(url: CrystallGameContext.steamArt(appID, "logo.png")) { phase in
+            if let image = phase.image {
+                image.resizable().scaledToFit()
+                    .frame(maxWidth: maxWidth, maxHeight: maxHeight, alignment: .leading)
+                    .shadow(color: .black.opacity(0.6), radius: 12)
+            } else {
+                Text(title).font(.system(size: 34, weight: .heavy, design: .rounded)).foregroundStyle(.white)
+            }
+        }
+        .accessibilityLabel(title)
     }
 }
 

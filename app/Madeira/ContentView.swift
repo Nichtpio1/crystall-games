@@ -3385,7 +3385,9 @@ struct TouchControlsOverlay: View {
                                 .opacity(m.editing ? 1.0 : m.opacity)
                         }
                     }
-                    if session && !m.editing { BCDSessionLiveLayer() } else { topBar }   // BCD's in-game layer (BCDSessionLive.swift)
+                    // Crystall Games (2026-12-15): inside Crystall the round buttons (for a program outside the library) stayed over
+                    // Crystall's game screen after a game ended; there only the editor remains
+                    if session && !m.editing { BCDSessionLiveLayer() } else if m.editing || CrystallGameContext.shared.appID == nil { topBar }   // BCD's in-game layer (BCDSessionLive.swift)
                     // BCD (2026-10-18): the selected control's panel is part of BCD's editor, in `topBar`.
                     if m.sessionPanel {
                         BCDDeskSessionMenu(onClose: { m.sessionPanel = false })   // BCD's in-game menu (BCDSessionLive.swift)

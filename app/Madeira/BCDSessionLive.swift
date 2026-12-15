@@ -203,7 +203,7 @@ struct BCDSessionLiveLayer: View {
         }
         // madeira-bcd (round 624, agent N S14; FWXFQ1): a start left for another app within seconds is paused by iOS and may be closed.
         if dock.failure == nil && info.seconds < BCDCrashRules.shortStart {
-            info.notes.append(BCDStartNote(id: "stay-in-front", text: "Stay in BCD until the game's picture shows. iOS pauses a game that is started and then left."))
+            info.notes.append(BCDStartNote(id: "stay-in-front", text: "Stay in \(CrystallGameContext.appName) until the game's picture shows. iOS pauses a game that is started and then left."))
         }
         info.canShowDesktop = dock.holding && dock.failure == nil
         info.canShowGame = model.launchSlow && !dock.holding

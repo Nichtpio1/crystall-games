@@ -142,18 +142,19 @@ struct BCDCrashOffer: Equatable {
         // madeira-bcd (round 624, agent N S14; FWXFQ1): a start that went to the background within 90 s was left while it started; iOS
         // pauses such a game and may close it. The memory story below is the wrong one for it.
         if background, let seconds, seconds < BCDCrashRules.shortStart {
-            return "BCD went to the background \(seconds) seconds after you pressed Play, while \(title) was still starting. iOS pauses a game that "
-                + "is started and left, and may close it. Stay in BCD until the game's picture shows. If something took you away (a sign-in, "
-                + "StikDebug for JIT), come back and press Play again.\n\nYou can still send the log. Before it leaves the device BCD takes out "
+            let app = CrystallGameContext.appName
+            return "\(app) went to the background \(seconds) seconds after you pressed Play, while \(title) was still starting. iOS pauses a game that "
+                + "is started and left, and may close it. Stay in \(app) until the game's picture shows. If something took you away (a sign-in, "
+                + "StikDebug for JIT), come back and press Play again.\n\nYou can still send the log. Before it leaves the device \(app) takes out "
                 + "folder paths, user names, e-mail and IP addresses."
         }
         let played = minutes < 1 ? "" : " after about \(minutes) minute\(minutes == 1 ? "" : "s")"
         // Night round 2026-11-11 (T2 S-BG1; Dying Light C1EWZY, WF4EHP, QKR2WP, J7AK88, T92QFA: about 40 of 49 logs end with the partial [session] line of
         // a game that was left): a game that has run for a while and then goes to the background is the case iOS closes most, so the words say what to do.
-        let stay = (seconds ?? minutes * 60) >= BCDCrashRules.shortStart ? " Stay in BCD while the game runs: iOS closes a large app that goes to the background." : ""
+        let stay = (seconds ?? minutes * 60) >= BCDCrashRules.shortStart ? " Stay in \(CrystallGameContext.appName) while the game runs: iOS closes a large app that goes to the background." : ""
         let what = background
-            ? "BCD was closed while it was in the background and \(title) was running\(played). iOS does this when the device runs short of memory; closing BCD from the app switcher looks the same.\(stay)"
-            : "BCD closed while \(title) was running\(played)."
+            ? "\(CrystallGameContext.appName) was closed while it was in the background and \(title) was running\(played). iOS does this when the device runs short of memory; closing BCD from the app switcher looks the same.\(stay)"
+            : "\(CrystallGameContext.appName) closed while \(title) was running\(played)."
         return what + "\n\nSending the log helps find out why. You can add a comment first. Before it leaves the device BCD takes out folder paths, user names, e-mail and IP addresses."
     }
 }
