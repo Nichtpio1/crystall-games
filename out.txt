@@ -1,0 +1,3561 @@
+sha256 71b391fe9f3e2006cbc81a5c75eef3eb4186012deabfdb2c8b7e8d4850ecf640
+CSteamClient has 81 slots
+engine slot 0 error 0x9428c0 is not the start of a function
+engine slot 1 0x941a90 returns field ['0x138', '0x30', '0x30'] 135
+engine slot 2 0x9423a0 returns field ['0x7f5ffc'] 68
+engine slot 3 0x941df0 returns field ['0x10', '0xf8', '0xf8', '0x7f6289', '0x7f60e3', '0x7f608d'] 365
+engine slot 4 0x9424c0 returns field [] 37
+engine slot 5 0x942890 returns field [] 10
+engine slot 6 0x945b60 returns field ['0x10', '0xf8', '0xf8', '0x30', '0x30', '0x7f2606', '0x7f25d1'] 179
+engine slot 7 0x945700 returns field [] 18
+engine slot 8 0x9450e0 returns field ['0xf8', '0x18'] 40
+engine slot 9 0x9436f0 returns field ['0xf8', '0x30'] 40
+engine slot 10 0x943790 returns field ['0xf8'] 40
+engine slot 11 0x945fe0 returns field [] 36
+engine slot 12 error 0x9454b0 is not the start of a function
+engine slot 13 0x943510 returns field ['0xf8', '0x20'] 40
+engine slot 14 0x945220 returns field ['0x138'] 59
+engine slot 15 0x9430b0 returns field ['0xf8', '0x28'] 40
+engine slot 16 0x943b50 returns field ['0xf8', '0x48'] 40
+engine slot 17 0x942f70 returns field ['0xf8', '0x50'] 40
+engine slot 18 0x943bf0 returns field ['0xf8'] 40
+engine slot 19 0x945e30 returns field ['0x7f255e', '0xf8', '0x7f24c1', '0x40', '0x40'] 97
+engine slot 20 error 0x9454a0 is not the start of a function
+engine slot 21 0x945180 returns field ['0xf8', '0x58'] 40
+engine slot 22 0x943830 returns field ['0xf8', '0xa0'] 40
+engine slot 23 0x943e20 returns field ['0xf8', '0x60'] 40
+engine slot 24 0x9445f0 returns field ['0xf8', '0x68'] 40
+engine slot 25 0x944690 returns field ['0xf8', '0x70'] 40
+engine slot 26 error 0x9461c0 is not the start of a function
+engine slot 27 0x9435b0 returns field ['0xf8', '0x78'] 40
+engine slot 28 0x946130 returns field [] 34
+engine slot 29 0x946090 returns field [] 39
+engine slot 30 0x9454c0 returns field [] 34
+engine slot 31 0x945680 returns field [] 32
+engine slot 32 0x945550 returns field [] 32
+engine slot 33 0x942d40 returns field [] 22
+engine slot 34 0x9443c0 returns field ['0xf8', '0x80'] 40
+engine slot 35 0x943470 returns field ['0xf8', '0x88'] 40
+engine slot 36 0x943d30 returns field ['0x138'] 59
+engine slot 37 0x944e10 returns field ['0x138'] 59
+engine slot 38 0x944d20 returns field ['0x138'] 59
+engine slot 39 0x944c30 returns field ['0x138'] 59
+engine slot 40 0x944a50 returns field ['0x138'] 59
+engine slot 41 0x944b40 returns field ['0x138'] 59
+engine slot 42 error 0x941de0 is not the start of a function
+engine slot 43 0x942ed0 returns field ['0xf8', '0x90'] 40
+engine slot 44 0x9431f0 returns field ['0xf8', '0x98'] 40
+engine slot 45 0x941a10 returns field [] 32
+engine slot 46 0x9438d0 returns field ['0xf8', '0xa8'] 40
+engine slot 47 0x943a10 returns field ['0xf8', '0xb0'] 40
+engine slot 48 0x942be0 returns field [] 50
+engine slot 49 0x941cc0 returns field [] 67
+engine slot 50 0x943010 returns field ['0xf8', '0xb8'] 40
+engine slot 51 0x943c90 returns field ['0xf8', '0xc0'] 40
+engine slot 52 0x945040 returns field ['0xf8', '0xc8'] 40
+engine slot 53 0x943290 returns field ['0x138'] 59
+engine slot 54 0x944280 returns field ['0xf8', '0x148'] 40
+engine slot 55 0x9449b0 returns field ['0xf8', '0xd0'] 40
+engine slot 56 0x944460 returns field ['0x138'] 59
+engine slot 57 0x944910 returns field ['0xf8', '0xe8'] 40
+engine slot 58 0x944870 returns field ['0xf8', '0xf0'] 40
+engine slot 59 0x944fa0 returns field ['0xf8', '0xd8'] 40
+engine slot 60 0x943ab0 returns field ['0xf8', '0xe0'] 40
+engine slot 61 0x945310 returns field ['0x138'] 59
+engine slot 62 0x943650 returns field ['0xf8', '0xf8'] 40
+engine slot 63 0x943970 returns field ['0xf8'] 40
+engine slot 64 0x944f00 returns field ['0xf8', '0x100'] 40
+engine slot 65 0x945400 returns field ['0xf8', '0x108'] 40
+engine slot 66 0x943380 returns field ['0x138'] 59
+engine slot 67 0x942e30 returns field ['0xf8', '0x110'] 40
+engine slot 68 error 0x9461d0 is not the start of a function
+engine slot 69 0x9447d0 returns field ['0xf8', '0x118'] 40
+engine slot 70 0x944730 returns field ['0xf8', '0x120'] 40
+engine slot 71 0x944000 returns field ['0xf8', '0x128'] 40
+engine slot 72 0x943150 returns field ['0xf8', '0x130'] 40
+engine slot 73 0x945fb0 returns field [] 14
+engine slot 74 0x944320 returns field ['0xf8', '0x138'] 40
+engine slot 75 0x943ec0 returns field ['0xf8'] 40
+engine slot 76 0x943f60 returns field ['0xf8'] 40
+engine slot 77 0x9440a0 returns field ['0x138'] 59
+engine slot 78 0x944190 returns field ['0x138'] 59
+engine slot 79 0x944550 returns field ['0xf8', '0x140'] 40
+engine slot 80 error 0x63e940 is not the start of a function
+IClientRemoteClientManagerMap at 0x12c5910
+table installed at 0x7298c6 in 0x729810
+  built from 0x94299b | call 0x138729810 ; mov edx, edi ; xor ecx, ecx ; mov r15, rax ; call 0x138729180 ; mov edx, edi ; xor ecx, ecx ; mov r12, rax ; call 0x13872a440 ; mov edx, edi ; xor ecx, ecx ; mov r13, rax ; call 0x13872a350 ; mov edx, edi ; mov qword ptr [rsp + 0x110], rax ; xor ecx, ecx ; call 0x13872a260 ; mov edx, edi ; mov qword ptr [rsp + 0x118], rax ; xor ecx, ecx
+methods 127
+slot   0 0x84f260 SetUIReadyForStream
+    ids ['0x10f31fe1', '0x14e5b54c']
+    mov qword ptr [rsp + 0x18], rbx ; mov qword ptr [rsp + 0x20], rsi ; push rdi ; sub rsp, 0x60 ; movzx ebx, dl ; mov rdi, rcx ; mov edx, 0x40 ; lea rcx, [rsp + 0x30] ; xor r9d, r9d ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rsp + 0x78] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], <IPC function> ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x1 ; mov byte ptr [rsp + 0x78], bl ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x70], <IPC fencepost> ; lea rdx, [rsp + 0x70] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea rsi, [rip:"SetUIReadyForStream"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rsi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x78] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L56 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; jmp L66 ; movzx r8d, byte ptr [rsp + 0x78] ; cmp r8b, 0xb ; je L63 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; jmp L66 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F7 ; negative? [rsp + 0x3c] -> L75 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L75 ; mov rax, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rax] ; mov rax, qword ptr [rcx] ; call qword ptr [rax + 0x38] ; lea r11, [rsp + 0x60] ; mov rbx, qword ptr [r11 + 0x20] ; mov rsi, qword ptr [r11 + 0x28] ; mov rsp, r11 ; pop rdi ; ret
+slot   1 0x856ad0 StreamingAudioPreparationComplete
+    ids ['0x72cb1468', '0x76bde8d4']
+    mov qword ptr [rsp + 0x18], rbx ; mov qword ptr [rsp + 0x20], rsi ; push rdi ; sub rsp, 0x60 ; movzx ebx, dl ; mov rdi, rcx ; mov edx, 0x40 ; lea rcx, [rsp + 0x30] ; xor r9d, r9d ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rsp + 0x78] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], <IPC function> ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x1 ; mov byte ptr [rsp + 0x78], bl ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x70], <IPC fencepost> ; lea rdx, [rsp + 0x70] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea rsi, [rip:"StreamingAudioPreparationComplete"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rsi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x78] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L56 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; jmp L66 ; movzx r8d, byte ptr [rsp + 0x78] ; cmp r8b, 0xb ; je L63 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; jmp L66 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F7 ; negative? [rsp + 0x3c] -> L75 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L75 ; mov rax, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rax] ; mov rax, qword ptr [rcx] ; call qword ptr [rax + 0x38] ; lea r11, [rsp + 0x60] ; mov rbx, qword ptr [r11 + 0x20] ; mov rsi, qword ptr [r11 + 0x28] ; mov rsp, r11 ; pop rdi ; ret
+slot   2 0x856980 StreamingAudioFinished
+    ids ['0xb0be3d35', '0xb4b150a2']
+    mov qword ptr [rsp + 0x18], rbx ; mov qword ptr [rsp + 0x20], rsi ; push rdi ; sub rsp, 0x60 ; mov rbx, rcx ; xor r9d, r9d ; lea rcx, [rsp + 0x30] ; mov edx, 0x40 ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rbx + 0x8] ; lea rdx, [rsp + 0x70] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x70], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x70], <IPC function> ; lea rdx, [rsp + 0x70] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], <IPC fencepost> ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rbx + 0xc] ; lea rsi, [rip:"StreamingAudioFinished"] ; mov rcx, qword ptr [rbx + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rsi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x70] ; mov rcx, rax ; mov rdi, rax ; call F4 ; test al, al ; jne L50 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; jmp L60 ; movzx r8d, byte ptr [rsp + 0x70] ; cmp r8b, 0xb ; je L57 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; jmp L60 ; mov rcx, qword ptr [rbx + 0x18] ; mov rdx, rdi ; call F7 ; negative? [rsp + 0x3c] -> L69 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L69 ; mov rax, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rax] ; mov rax, qword ptr [rcx] ; call qword ptr [rax + 0x38] ; lea r11, [rsp + 0x60] ; mov rbx, qword ptr [r11 + 0x20] ; mov rsi, qword ptr [r11 + 0x28] ; mov rsp, r11 ; pop rdi ; ret
+slot   3 0x823ea0 ProcessStreamAvailable
+    ids ['0xda1a7a64', '0xde0dccd2']
+    mov qword ptr [rsp + 0x8], rbx ; mov qword ptr [rsp + 0x20], rsi ; push rdi ; sub rsp, 0x60 ; mov edi, r8d ; mov ebx, edx ; mov rsi, rcx ; mov edx, 0x40 ; mov r8d, 0x20 ; lea rcx, [rsp + 0x30] ; xor r9d, r9d ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rsi + 0x8] ; lea rdx, [rsp + 0x78] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], <IPC function> ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], ebx ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], edi ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x80], <IPC fencepost> ; lea rdx, [rsp + 0x80] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rsi + 0xc] ; lea rdi, [rip:"ProcessStreamAvailable"] ; mov rcx, qword ptr [rsi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rdi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x78] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L62 ; mov rdx, rdi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; jmp L72 ; movzx r8d, byte ptr [rsp + 0x78] ; cmp r8b, 0xb ; je L69 ; mov rdx, rdi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; jmp L72 ; mov rcx, qword ptr [rsi + 0x18] ; mov rdx, rbx ; call F7 ; negative? [rsp + 0x3c] -> L81 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L81 ; mov rax, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rax] ; mov rax, qword ptr [rcx] ; call qword ptr [rax + 0x38] ; mov rbx, qword ptr [rsp + 0x70] ; mov rsi, qword ptr [rsp + 0x88] ; add rsp, 0x60 ; pop rdi ; ret
+slot   4 0x824350 ProcessStreamShutdown
+    ids ['0x3b8d6ea0', '0x3f81000f']
+    mov qword ptr [rsp + 0x18], rbx ; mov qword ptr [rsp + 0x20], rsi ; push rdi ; sub rsp, 0x60 ; mov ebx, edx ; mov rdi, rcx ; mov edx, 0x40 ; lea rcx, [rsp + 0x30] ; xor r9d, r9d ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rsp + 0x78] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], <IPC function> ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], ebx ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x70], <IPC fencepost> ; lea rdx, [rsp + 0x70] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea rsi, [rip:"ProcessStreamShutdown"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rsi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x78] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L56 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; jmp L66 ; movzx r8d, byte ptr [rsp + 0x78] ; cmp r8b, 0xb ; je L63 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; jmp L66 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F7 ; negative? [rsp + 0x3c] -> L75 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L75 ; mov rax, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rax] ; mov rax, qword ptr [rcx] ; call qword ptr [rax + 0x38] ; lea r11, [rsp + 0x60] ; mov rbx, qword ptr [r11 + 0x20] ; mov rsi, qword ptr [r11 + 0x28] ; mov rsp, r11 ; pop rdi ; ret
+slot   5 0x85fb10 UpdateStreamClientResolution
+    ids ['0x619c7d08', '0x65904d78']
+    mov qword ptr [rsp + 0x8], rbx ; mov qword ptr [rsp + 0x20], rsi ; push rbp ; push rdi ; push r14 ; mov rbp, rsp ; sub rsp, 0x60 ; mov esi, r9d ; mov edi, r8d ; mov ebx, edx ; mov r14, rcx ; xor r9d, r9d ; lea rcx, [rbp - 0x30] ; mov edx, 0x40 ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rbp - 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rbp - 0x30] ; call F1 ; mov eax, dword ptr [r14 + 0x8] ; lea rdx, [rbp + 0x28] ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x28], eax ; lea rcx, [rbp - 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x28], <IPC function> ; lea rdx, [rbp + 0x28] ; lea rcx, [rbp - 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x28], ebx ; lea rdx, [rbp + 0x28] ; lea rcx, [rbp - 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x28], edi ; lea rdx, [rbp + 0x28] ; lea rcx, [rbp - 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x28], esi ; lea rdx, [rbp + 0x28] ; lea rcx, [rbp - 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x30], <IPC fencepost> ; lea rdx, [rbp + 0x30] ; lea rcx, [rbp - 0x30] ; call F2 ; mov edx, dword ptr [r14 + 0xc] ; lea rdi, [rip:"UpdateStreamClientResolution"] ; mov rcx, qword ptr [r14 + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rbp - 0x30] ; mov qword ptr [rsp + 0x20], rdi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rbp + 0x28] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L71 ; mov rdx, rdi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; jmp L81 ; movzx r8d, byte ptr [rbp + 0x28] ; cmp r8b, 0xb ; je L78 ; mov rdx, rdi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; jmp L81 ; mov rcx, qword ptr [r14 + 0x18] ; mov rdx, rbx ; call F7 ; negative? [rbp - 0x24] -> L90 ; mov rdx, qword ptr [rbp - 0x30] ; test rdx, rdx ; je L90 ; mov rax, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rax] ; mov rax, qword ptr [rcx] ; call qword ptr [rax + 0x38] ; lea r11, [rsp + 0x60] ; mov rbx, qword ptr [r11 + 0x20] ; mov rsi, qword ptr [r11 + 0x38] ; mov rsp, r11 ; pop r14 ; pop rdi ; pop rbp ; ret
+slot   6 0x824030 ProcessStreamClientConnected
+    ids ['0xe230587e', '0xe62467ef']
+    mov qword ptr [rsp + 0x8], rbx ; mov qword ptr [rsp + 0x18], rsi ; push rbp ; push rdi ; push r14 ; lea rbp, [rsp - 0x47] ; sub rsp, 0x90 ; mov esi, r9d ; mov rdi, r8 ; mov ebx, edx ; mov r14, rcx ; xor r9d, r9d ; lea rcx, [rbp + 0x17] ; mov edx, 0x40 ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rbp + 0x17] ; call F1 ; mov dl, 0x1f ; lea rcx, [rbp + 0x17] ; call F1 ; mov eax, dword ptr [r14 + 0x8] ; lea rdx, [rbp + 0x6f] ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x6f], eax ; lea rcx, [rbp + 0x17] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x6f], <IPC function> ; lea rdx, [rbp + 0x6f] ; lea rcx, [rbp + 0x17] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x6f], ebx ; lea rdx, [rbp + 0x6f] ; lea rcx, [rbp + 0x17] ; call F2 ; movups xmm0, xmmword ptr [rdi] ; mov eax, dword ptr [rdi + 0x20] ; mov r8d, 0x24 ; movups xmm1, xmmword ptr [rdi + 0x10] ; lea rdx, [rbp - 0x19] ; mov dword ptr [rbp + 0x7], eax ; lea rcx, [rbp + 0x17] ; movaps xmmword ptr [rbp - 0x19], xmm0 ; movaps xmmword ptr [rbp - 0x9], xmm1 ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x6f], esi ; lea rdx, [rbp + 0x6f] ; lea rcx, [rbp + 0x17] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x7f], <IPC fencepost> ; lea rdx, [rbp + 0x7f] ; lea rcx, [rbp + 0x17] ; call F2 ; mov edx, dword ptr [r14 + 0xc] ; lea rdi, [rip:"ProcessStreamClientConnected"] ; mov rcx, qword ptr [r14 + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rbp + 0x17] ; mov qword ptr [rsp + 0x20], rdi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rbp + 0x6f] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L76 ; mov rdx, rdi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; jmp L86 ; movzx r8d, byte ptr [rbp + 0x6f] ; cmp r8b, 0xb ; je L83 ; mov rdx, rdi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; jmp L86 ; mov rcx, qword ptr [r14 + 0x18] ; mov rdx, rbx ; call F7 ; negative? [rbp + 0x23] -> L95 ; mov rdx, qword ptr [rbp + 0x17] ; test rdx, rdx ; je L95 ; mov rax, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rax] ; mov rax, qword ptr [rcx] ; call qword ptr [rax + 0x38] ; lea r11, [rsp + 0x90] ; mov rbx, qword ptr [r11 + 0x20] ; mov rsi, qword ptr [r11 + 0x30] ; mov rsp, r11 ; pop r14 ; pop rdi ; pop rbp ; ret
+slot   7 0x7743d0 GetStreamClientPlayer
+slot   8 0x774230 GetStreamClientFormFactor
+slot   9 0x85f970 UpdateStreamClientNetworkUtilization
+    ids ['0xd911a625', '0xdd067299']
+    mov qword ptr [rsp + 0x8], rbx ; push rbp ; push rsi ; push rdi ; mov rbp, rsp ; sub rsp, 0x80 ; movaps xmmword ptr [rsp + 0x70], xmm6 ; mov ebx, edx ; mov rdi, rcx ; movaps xmmword ptr [rsp + 0x60], xmm7 ; mov edx, 0x40 ; lea rcx, [rbp - 0x50] ; xor r9d, r9d ; mov r8d, 0x20 ; movaps xmm7, xmm3 ; movaps xmm6, xmm2 ; call F0 ; mov dl, 0x1 ; lea rcx, [rbp - 0x50] ; call F1 ; mov dl, 0x1f ; lea rcx, [rbp - 0x50] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rbp + 0x28] ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x28], eax ; lea rcx, [rbp - 0x50] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x28], <IPC function> ; lea rdx, [rbp + 0x28] ; lea rcx, [rbp - 0x50] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x28], ebx ; lea rdx, [rbp + 0x28] ; lea rcx, [rbp - 0x50] ; call F2 ; mov r8d, 0x4 ; movss dword ptr [rbp + 0x28], xmm6 ; lea rdx, [rbp + 0x28] ; lea rcx, [rbp - 0x50] ; call F2 ; mov r8d, 0x4 ; movss dword ptr [rbp + 0x28], xmm7 ; lea rdx, [rbp + 0x28] ; lea rcx, [rbp - 0x50] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x30], <IPC fencepost> ; lea rdx, [rbp + 0x30] ; lea rcx, [rbp - 0x50] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea rsi, [rip:"UpdateStreamClientNetworkUtilization"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rbp - 0x50] ; mov qword ptr [rsp + 0x20], rsi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rbp + 0x28] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L72 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; jmp L82 ; movzx r8d, byte ptr [rbp + 0x28] ; cmp r8b, 0xb ; je L79 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; jmp L82 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F7 ; negative? [rbp - 0x44] -> L91 ; mov rdx, qword ptr [rbp - 0x50] ; test rdx, rdx ; je L91 ; mov rax, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rax] ; mov rax, qword ptr [rcx] ; call qword ptr [rax + 0x38] ; mov rbx, qword ptr [rsp + 0xa0] ; movaps xmm6, xmmword ptr [rsp + 0x70] ; movaps xmm7, xmmword ptr [rsp + 0x60] ; add rsp, 0x80 ; pop rdi ; pop rsi ; pop rbp ; ret
+slot  10 0x8241e0 ProcessStreamClientDisconnected
+    ids ['0xdeff36fc', '0xe2f44271']
+    mov qword ptr [rsp + 0x18], rbx ; mov qword ptr [rsp + 0x20], rsi ; push rdi ; sub rsp, 0x60 ; mov ebx, edx ; mov rdi, rcx ; mov edx, 0x40 ; lea rcx, [rsp + 0x30] ; xor r9d, r9d ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rsp + 0x78] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], <IPC function> ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], ebx ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x70], <IPC fencepost> ; lea rdx, [rsp + 0x70] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea rsi, [rip:"ProcessStreamClientDisconnected"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rsi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x78] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L56 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; jmp L66 ; movzx r8d, byte ptr [rsp + 0x78] ; cmp r8b, 0xb ; je L63 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; jmp L66 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F7 ; negative? [rsp + 0x3c] -> L75 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L75 ; mov rax, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rax] ; mov rax, qword ptr [rcx] ; call qword ptr [rax + 0x38] ; lea r11, [rsp + 0x60] ; mov rbx, qword ptr [r11 + 0x20] ; mov rsi, qword ptr [r11 + 0x28] ; mov rsp, r11 ; pop rdi ; ret
+slot  11 0x711c00 BGetStreamTransportSignal
+    ids ['0x617ce432', '0x6572ebab']
+    mov qword ptr [rsp + 0x18], rbx ; push rbp ; push rsi ; push rdi ; sub rsp, 0x60 ; mov rbp, r8 ; mov ebx, edx ; mov rsi, rcx ; mov edx, 0x40 ; mov r8d, 0x20 ; lea rcx, [rsp + 0x30] ; xor r9d, r9d ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rsi + 0x8] ; lea rdx, [rsp + 0x98] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x98], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x98], <IPC function> ; lea rdx, [rsp + 0x98] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x98], ebx ; lea rdx, [rsp + 0x98] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x98], <IPC fencepost> ; lea rdx, [rsp + 0x98] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rsi + 0xc] ; lea rbx, [rip:"BGetStreamTransportSignal"] ; mov rcx, qword ptr [rsi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rbx ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x88] ; mov rcx, rax ; mov rdi, rax ; call F4 ; test al, al ; jne L59 ; mov rdx, rbx ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; xor bl, bl ; jmp L81 ; movzx r8d, byte ptr [rsp + 0x88] ; cmp r8b, 0xb ; je L67 ; mov rdx, rbx ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; xor bl, bl ; jmp L81 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x80] ; mov rcx, rdi ; call F7 ; mov rdx, rbp ; mov rcx, rdi ; movzx ebx, al ; call F8 ; test bl, al ; je L80 ; mov rcx, qword ptr [rsi + 0x18] ; mov rdx, rdi ; call F9 ; movzx ebx, byte ptr [rsp + 0x80] ; negative? [rsp + 0x3c] -> L90 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L90 ; mov rcx, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rcx] ; mov r9, qword ptr [rcx] ; call qword ptr [r9 + 0x38] ; movzx eax, bl ; mov rbx, qword ptr [rsp + 0x90] ; add rsp, 0x60 ; pop rdi ; pop rsi ; pop rbp ; ret
+slot  12 0x834300 SendStreamTransportSignal
+    ids ['0x6b8d5e39', '0x6f8422b5']
+    mov qword ptr [rsp + 0x18], rbx ; push rbp ; push rsi ; push rdi ; sub rsp, 0x60 ; mov rsi, r8 ; mov ebx, edx ; mov rdi, rcx ; mov edx, 0x40 ; mov r8d, 0x20 ; lea rcx, [rsp + 0x30] ; xor r9d, r9d ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rsp + 0x88] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x88], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x88], <IPC function> ; lea rdx, [rsp + 0x88] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x88], ebx ; lea rdx, [rsp + 0x88] ; lea rcx, [rsp + 0x30] ; call F2 ; cmp byte ptr [rdi + 0x10], 0x0 ; lea rbp, [rip:"SendStreamTransportSignal"] ; jne L41 ; mov rdx, rbp ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F3 ; mov r8d, 0x8 ; mov qword ptr [rsp + 0x80], rsi ; lea rdx, [rsp + 0x80] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x80], <IPC fencepost> ; lea rdx, [rsp + 0x80] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea r9, [rip:"IClientRemoteClientManager"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rbp ; call F4 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x88] ; mov rcx, rax ; mov rbx, rax ; call F5 ; test al, al ; jne L68 ; mov rdx, rbp ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; jmp L78 ; movzx r8d, byte ptr [rsp + 0x88] ; cmp r8b, 0xb ; je L75 ; mov rdx, rbp ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F7 ; jmp L78 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F8 ; negative? [rsp + 0x3c] -> L87 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L87 ; mov rax, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rax] ; mov rax, qword ptr [rcx] ; call qword ptr [rax + 0x38] ; mov rbx, qword ptr [rsp + 0x90] ; add rsp, 0x60 ; pop rdi ; pop rsi ; pop rbp ; ret
+slot  13 0x725a00 ConnectToRemote
+slot  14 0x725b70 ConnectToRemoteAddress
+slot  15 0x8263c0 RefreshRemoteClients
+slot  16 0x746f20 GetClientPlatformTypes
+slot  17 0x76cb00 GetRemoteClientCount
+    ids ['0xdd20f2db', '0xe118f25c']
+    push rbx ; push rsi ; push rdi ; sub rsp, 0x60 ; mov rdi, rcx ; xor r9d, r9d ; lea rcx, [rsp + 0x30] ; mov edx, 0x40 ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rsp + 0x88] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x88], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x88], <IPC function> ; lea rdx, [rsp + 0x88] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x88], <IPC fencepost> ; lea rdx, [rsp + 0x88] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea rsi, [rip:"GetRemoteClientCount"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rsi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x80] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L51 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; xor ebx, ebx ; jmp L69 ; movzx r8d, byte ptr [rsp + 0x80] ; cmp r8b, 0xb ; je L59 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; xor ebx, ebx ; jmp L69 ; mov r8d, 0x4 ; lea rdx, [rsp + 0x90] ; mov rcx, rbx ; call F7 ; test al, al ; je L68 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F8 ; mov ebx, dword ptr [rsp + 0x90] ; negative? [rsp + 0x3c] -> L78 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L78 ; mov rcx, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rcx] ; mov r9, qword ptr [rcx] ; call qword ptr [r9 + 0x38] ; mov eax, ebx ; add rsp, 0x60 ; pop rdi ; pop rsi ; pop rbx ; ret
+slot  18 0x76ce20 GetRemoteClientIDByIndex
+slot  19 0x76d160 GetRemoteClientNameByIndex
+slot  20 0x76c7e0 GetRemoteClientConnectStateByIndex
+slot  21 0x71bca0 BRemoteClientHasStreamingSupportedByIndex
+slot  22 0x71b960 BRemoteClientHasStreamingEnabledByIndex
+slot  23 0x76c4b0 GetRemoteClientAppStateByIndex
+slot  24 0x76c980 GetRemoteClientConnectedCount
+slot  25 0x76d4c0 GetRemoteClientStreamingEnabledCount
+slot  26 0x76cfc0 GetRemoteClientName
+    ids ['0xda91ff5f', '0xde8bb7e7']
+    push rbx ; push rsi ; push rdi ; sub rsp, 0x60 ; mov rbx, rdx ; mov rdi, rcx ; mov edx, 0x40 ; lea rcx, [rsp + 0x30] ; xor r9d, r9d ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rsp + 0x88] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x88], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x88], <IPC function> ; lea rdx, [rsp + 0x88] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x8 ; mov qword ptr [rsp + 0x88], rbx ; lea rdx, [rsp + 0x88] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x88], <IPC fencepost> ; lea rdx, [rsp + 0x88] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea rsi, [rip:"GetRemoteClientName"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rsi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x80] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L57 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; xor ebx, ebx ; jmp L74 ; movzx r8d, byte ptr [rsp + 0x80] ; cmp r8b, 0xb ; je L65 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; xor ebx, ebx ; jmp L74 ; lea rdx, [rsp + 0x90] ; mov rcx, rbx ; call F7 ; test al, al ; je L73 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F8 ; mov rbx, qword ptr [rsp + 0x90] ; negative? [rsp + 0x3c] -> L83 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L83 ; mov rcx, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rcx] ; mov r9, qword ptr [rcx] ; call qword ptr [r9 + 0x38] ; mov rax, rbx ; add rsp, 0x60 ; pop rdi ; pop rsi ; pop rbx ; ret
+slot  27 0x71bfe0 BRemoteClientStreaming
+slot  28 0x76d640 GetRemoteClientStreamingSession
+slot  29 0x76cc80 GetRemoteClientFormFactor
+slot  30 0x71b2e0 BRemoteClientCanSteamVR
+slot  31 0x70be70 BAnyRemoteClientCanSteamVR
+slot  32 0x76c640 GetRemoteClientConnectState
+slot  33 0x71b620 BRemoteClientHasLocalConnection
+slot  34 0x71bb00 BRemoteClientHasStreamingSupported
+slot  35 0x71b7c0 BRemoteClientHasStreamingEnabled
+slot  36 0x76c320 GetRemoteClientAppState
+slot  37 0x71be40 BRemoteClientIsSteamDeck
+slot  38 0x71b480 BRemoteClientConnectedToWifiAP
+slot  39 0x7493f0 GetConnectedWifiAPClientID
+slot  40 0x738da0 GetActiveVRStreamingInvitationClientID
+slot  41 0x77b1f0 GetWifiAPStateJSONString
+slot  42 0x70c4d0 BCanPairViaWifiAP
+slot  43 0x71b140 BRemoteClientCanPairViaWifiAP
+slot  44 0x71c180 BRemoteClientWifiAPUnpaired
+slot  45 0x821a90 PairViaWifiAP
+slot  46 0x85cc00 UnpairLocalWifiAP
+slot  47 0x76d7e0 GetRemoteDeviceCount
+slot  48 0x76db00 GetRemoteDeviceIDByIndex
+slot  49 0x76de40 GetRemoteDeviceNameByIndex
+slot  50 0x76dca0 GetRemoteDeviceName
+slot  51 0x71c320 BRemoteDeviceStreaming
+slot  52 0x76dfe0 GetRemoteDeviceStreamingSession
+slot  53 0x76d960 GetRemoteDeviceFormFactor
+slot  54 0x85cd50 UnpairRemoteClient
+slot  55 0x85cec0 UnpairRemoteDevice
+slot  56 0x85d030 UnpairRemoteDevices
+slot  57 0x719020 BIsStreamingSupported
+    ids ['0xafc9aee6', '0xb3c94f86']
+    push rbx ; push rsi ; push rdi ; sub rsp, 0x60 ; mov rdi, rcx ; xor r9d, r9d ; lea rcx, [rsp + 0x30] ; mov edx, 0x40 ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rsp + 0x90] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x90], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x90], <IPC function> ; lea rdx, [rsp + 0x90] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x90], <IPC fencepost> ; lea rdx, [rsp + 0x90] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea rsi, [rip:"BIsStreamingSupported"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rsi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x80] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L51 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; xor bl, bl ; jmp L69 ; movzx r8d, byte ptr [rsp + 0x80] ; cmp r8b, 0xb ; je L59 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; xor bl, bl ; jmp L69 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x88] ; mov rcx, rbx ; call F7 ; test al, al ; je L68 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F8 ; movzx ebx, byte ptr [rsp + 0x88] ; negative? [rsp + 0x3c] -> L78 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L78 ; mov rcx, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rcx] ; mov r9, qword ptr [rcx] ; call qword ptr [r9 + 0x38] ; movzx eax, bl ; add rsp, 0x60 ; pop rdi ; pop rsi ; pop rbx ; ret
+slot  58 0x718a00 BIsStreamingDisabledBySystemPolicy
+    ids ['0xe2cbbdab', '0xe6cb9d4c']
+    push rbx ; push rsi ; push rdi ; sub rsp, 0x60 ; mov rdi, rcx ; xor r9d, r9d ; lea rcx, [rsp + 0x30] ; mov edx, 0x40 ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rsp + 0x90] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x90], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x90], <IPC function> ; lea rdx, [rsp + 0x90] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x90], <IPC fencepost> ; lea rdx, [rsp + 0x90] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea rsi, [rip:"BIsStreamingDisabledBySystemPolicy"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rsi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x80] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L51 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; xor bl, bl ; jmp L69 ; movzx r8d, byte ptr [rsp + 0x80] ; cmp r8b, 0xb ; je L59 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; xor bl, bl ; jmp L69 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x88] ; mov rcx, rbx ; call F7 ; test al, al ; je L68 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F8 ; movzx ebx, byte ptr [rsp + 0x88] ; negative? [rsp + 0x3c] -> L78 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L78 ; mov rcx, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rcx] ; mov r9, qword ptr [rcx] ; call qword ptr [r9 + 0x38] ; movzx eax, bl ; add rsp, 0x60 ; pop rdi ; pop rsi ; pop rbx ; ret
+slot  59 0x718b80 BIsStreamingEnabled
+    ids ['0x5afa7431', '0x5efa92d3']
+    push rbx ; push rsi ; push rdi ; sub rsp, 0x60 ; mov rdi, rcx ; xor r9d, r9d ; lea rcx, [rsp + 0x30] ; mov edx, 0x40 ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rsp + 0x90] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x90], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x90], <IPC function> ; lea rdx, [rsp + 0x90] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x90], <IPC fencepost> ; lea rdx, [rsp + 0x90] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea rsi, [rip:"BIsStreamingEnabled"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rsi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x80] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L51 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; xor bl, bl ; jmp L69 ; movzx r8d, byte ptr [rsp + 0x80] ; cmp r8b, 0xb ; je L59 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; xor bl, bl ; jmp L69 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x88] ; mov rcx, rbx ; call F7 ; test al, al ; je L68 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F8 ; movzx ebx, byte ptr [rsp + 0x88] ; negative? [rsp + 0x3c] -> L78 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L78 ; mov rcx, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rcx] ; mov r9, qword ptr [rcx] ; call qword ptr [r9 + 0x38] ; movzx eax, bl ; add rsp, 0x60 ; pop rdi ; pop rsi ; pop rbx ; ret
+slot  60 0x84de30 SetStreamingEnabled
+    ids ['0xfeea6ca', '0x13ef046d']
+    mov qword ptr [rsp + 0x18], rbx ; mov qword ptr [rsp + 0x20], rsi ; push rdi ; sub rsp, 0x60 ; movzx ebx, dl ; mov rdi, rcx ; mov edx, 0x40 ; lea rcx, [rsp + 0x30] ; xor r9d, r9d ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rsp + 0x78] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], <IPC function> ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x1 ; mov byte ptr [rsp + 0x78], bl ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x70], <IPC fencepost> ; lea rdx, [rsp + 0x70] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea rsi, [rip:"SetStreamingEnabled"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rsi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x78] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L56 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; jmp L66 ; movzx r8d, byte ptr [rsp + 0x78] ; cmp r8b, 0xb ; je L63 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; jmp L66 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F7 ; negative? [rsp + 0x3c] -> L75 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L75 ; mov rax, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rax] ; mov rax, qword ptr [rcx] ; call qword ptr [rax + 0x38] ; lea r11, [rsp + 0x60] ; mov rbx, qword ptr [r11 + 0x20] ; mov rsi, qword ptr [r11 + 0x28] ; mov rsp, r11 ; pop rdi ; ret
+slot  61 0x854980 StartStream
+slot  62 0x7178e0 BIsRemoteLaunch
+    ids ['0x9b4dcfe5', '0x9f506491']
+    push rbx ; push rsi ; push rdi ; sub rsp, 0x60 ; mov rbx, rdx ; mov rdi, rcx ; mov edx, 0x40 ; lea rcx, [rsp + 0x30] ; xor r9d, r9d ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rsp + 0x90] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x90], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x90], <IPC function> ; lea rdx, [rsp + 0x90] ; lea rcx, [rsp + 0x30] ; call F2 ; mov rax, qword ptr [rbx] ; lea rdx, [rsp + 0x90] ; mov r8d, 0x8 ; mov qword ptr [rsp + 0x90], rax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x90], <IPC fencepost> ; lea rdx, [rsp + 0x90] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea rsi, [rip:"BIsRemoteLaunch"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rsi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x80] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L58 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; xor bl, bl ; jmp L76 ; movzx r8d, byte ptr [rsp + 0x80] ; cmp r8b, 0xb ; je L66 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; xor bl, bl ; jmp L76 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x88] ; mov rcx, rbx ; call F7 ; test al, al ; je L75 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F8 ; movzx ebx, byte ptr [rsp + 0x88] ; negative? [rsp + 0x3c] -> L85 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L85 ; mov rcx, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rcx] ; mov r9, qword ptr [rcx] ; call qword ptr [r9 + 0x38] ; movzx eax, bl ; add rsp, 0x60 ; pop rdi ; pop rsi ; pop rbx ; ret
+slot  63 0x714a40 BIsBigPictureActiveForStreaming
+slot  64 0x718d00 BIsStreamingSessionActive
+    ids ['0xb974f68c', '0xbd78093a']
+    push rbx ; push rsi ; push rdi ; sub rsp, 0x60 ; mov rdi, rcx ; xor r9d, r9d ; lea rcx, [rsp + 0x30] ; mov edx, 0x40 ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rsp + 0x90] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x90], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x90], <IPC function> ; lea rdx, [rsp + 0x90] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x90], <IPC fencepost> ; lea rdx, [rsp + 0x90] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea rsi, [rip:"BIsStreamingSessionActive"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rsi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x80] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L51 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; xor bl, bl ; jmp L69 ; movzx r8d, byte ptr [rsp + 0x80] ; cmp r8b, 0xb ; je L59 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; xor bl, bl ; jmp L69 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x88] ; mov rcx, rbx ; call F7 ; test al, al ; je L68 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F8 ; movzx ebx, byte ptr [rsp + 0x88] ; negative? [rsp + 0x3c] -> L78 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L78 ; mov rcx, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rcx] ; mov r9, qword ptr [rcx] ; call qword ptr [r9 + 0x38] ; movzx eax, bl ; add rsp, 0x60 ; pop rdi ; pop rsi ; pop rbx ; ret
+slot  65 0x718e80 BIsStreamingSessionActiveForGame
+    ids ['0x4f0c7fc', '0x8f419ab']
+    push rbx ; push rsi ; push rdi ; sub rsp, 0x60 ; mov rbx, rdx ; mov rdi, rcx ; mov edx, 0x40 ; lea rcx, [rsp + 0x30] ; xor r9d, r9d ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rsp + 0x90] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x90], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x90], <IPC function> ; lea rdx, [rsp + 0x90] ; lea rcx, [rsp + 0x30] ; call F2 ; mov rax, qword ptr [rbx] ; lea rdx, [rsp + 0x90] ; mov r8d, 0x8 ; mov qword ptr [rsp + 0x90], rax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x90], <IPC fencepost> ; lea rdx, [rsp + 0x90] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea rsi, [rip:"BIsStreamingSessionActiveForGame"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rsi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x80] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L58 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; xor bl, bl ; jmp L76 ; movzx r8d, byte ptr [rsp + 0x80] ; cmp r8b, 0xb ; je L66 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; xor bl, bl ; jmp L76 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x88] ; mov rcx, rbx ; call F7 ; test al, al ; je L75 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F8 ; movzx ebx, byte ptr [rsp + 0x88] ; negative? [rsp + 0x3c] -> L85 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L85 ; mov rcx, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rcx] ; mov r9, qword ptr [rcx] ; call qword ptr [r9 + 0x38] ; movzx eax, bl ; add rsp, 0x60 ; pop rdi ; pop rsi ; pop rbx ; ret
+slot  66 0x7186e0 BIsStreamingClientConnected
+slot  67 0x71d5f0 BStreamingClientWantsRecentGames
+slot  68 0x856370 StopStreamingSession
+    ids ['0x98d9dcac', '0x9cddeb5e']
+    mov qword ptr [rsp + 0x18], rbx ; mov qword ptr [rsp + 0x20], rsi ; push rdi ; sub rsp, 0x60 ; mov ebx, edx ; mov rdi, rcx ; mov edx, 0x40 ; lea rcx, [rsp + 0x30] ; xor r9d, r9d ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rsp + 0x78] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], <IPC function> ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], ebx ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x70], <IPC fencepost> ; lea rdx, [rsp + 0x70] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea rsi, [rip:"StopStreamingSession"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rsi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x78] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L56 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; jmp L66 ; movzx r8d, byte ptr [rsp + 0x78] ; cmp r8b, 0xb ; je L63 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; jmp L66 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F7 ; negative? [rsp + 0x3c] -> L75 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L75 ; mov rax, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rax] ; mov rax, qword ptr [rcx] ; call qword ptr [rax + 0x38] ; lea r11, [rsp + 0x60] ; mov rbx, qword ptr [r11 + 0x20] ; mov rsi, qword ptr [r11 + 0x28] ; mov rsp, r11 ; pop rdi ; ret
+slot  69 0x81b9f0 LaunchAppProgress
+    ids ['0x92286617', '0x962cb3ca']
+    mov qword ptr [rsp + 0x8], rbx ; mov qword ptr [rsp + 0x18], rsi ; push rbp ; push rdi ; push r14 ; mov rbp, rsp ; sub rsp, 0x60 ; mov rsi, r9 ; mov rdi, r8 ; mov ebx, edx ; mov r14, rcx ; xor r9d, r9d ; lea rcx, [rbp - 0x30] ; mov edx, 0x40 ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rbp - 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rbp - 0x30] ; call F1 ; mov eax, dword ptr [r14 + 0x8] ; lea rdx, [rbp + 0x28] ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x28], eax ; lea rcx, [rbp - 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x28], <IPC function> ; lea rdx, [rbp + 0x28] ; lea rcx, [rbp - 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x28], ebx ; lea rdx, [rbp + 0x28] ; lea rcx, [rbp - 0x30] ; call F2 ; mov rdx, rdi ; lea rcx, [rbp - 0x30] ; call F3 ; mov rdx, rsi ; lea rcx, [rbp - 0x30] ; call F3 ; mov eax, dword ptr [rbp + 0x40] ; lea rdx, [rbp + 0x40] ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x40], eax ; lea rcx, [rbp - 0x30] ; call F2 ; mov eax, dword ptr [rbp + 0x48] ; lea rdx, [rbp + 0x40] ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x40], eax ; lea rcx, [rbp - 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rbp + 0x48], <IPC fencepost> ; lea rdx, [rbp + 0x48] ; lea rcx, [rbp - 0x30] ; call F2 ; mov edx, dword ptr [r14 + 0xc] ; lea rdi, [rip:"LaunchAppProgress"] ; mov rcx, qword ptr [r14 + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rbp - 0x30] ; mov qword ptr [rsp + 0x20], rdi ; call F4 ; mov r8d, 0x1 ; lea rdx, [rbp + 0x40] ; mov rcx, rax ; mov rbx, rax ; call F5 ; test al, al ; jne L79 ; mov rdx, rdi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; jmp L89 ; movzx r8d, byte ptr [rbp + 0x40] ; cmp r8b, 0xb ; je L86 ; mov rdx, rdi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F7 ; jmp L89 ; mov rcx, qword ptr [r14 + 0x18] ; mov rdx, rbx ; call F8 ; negative? [rbp - 0x24] -> L98 ; mov rdx, qword ptr [rbp - 0x30] ; test rdx, rdx ; je L98 ; mov rax, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rax] ; mov rax, qword ptr [rcx] ; call qword ptr [rax + 0x38] ; lea r11, [rsp + 0x60] ; mov rbx, qword ptr [r11 + 0x20] ; mov rsi, qword ptr [r11 + 0x30] ; mov rsp, r11 ; pop r14 ; pop rdi ; pop rbp ; ret
+slot  70 0x81bba0 LaunchAppResult
+    ids ['0xf1a17d48', '0xf5a609fc']
+    mov qword ptr [rsp + 0x8], rbx ; mov qword ptr [rsp + 0x20], rsi ; push rdi ; sub rsp, 0x60 ; mov edi, r8d ; mov ebx, edx ; mov rsi, rcx ; mov edx, 0x40 ; mov r8d, 0x20 ; lea rcx, [rsp + 0x30] ; xor r9d, r9d ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rsi + 0x8] ; lea rdx, [rsp + 0x78] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], <IPC function> ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], ebx ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], edi ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x80], <IPC fencepost> ; lea rdx, [rsp + 0x80] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rsi + 0xc] ; lea rdi, [rip:"LaunchAppResult"] ; mov rcx, qword ptr [rsi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rdi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x78] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L62 ; mov rdx, rdi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; jmp L72 ; movzx r8d, byte ptr [rsp + 0x78] ; cmp r8b, 0xb ; je L69 ; mov rdx, rdi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; jmp L72 ; mov rcx, qword ptr [rsi + 0x18] ; mov rdx, rbx ; call F7 ; negative? [rsp + 0x3c] -> L81 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L81 ; mov rax, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rax] ; mov rax, qword ptr [rcx] ; call qword ptr [rax + 0x38] ; mov rbx, qword ptr [rsp + 0x70] ; mov rsi, qword ptr [rsp + 0x88] ; add rsp, 0x60 ; pop rdi ; ret
+slot  71 0x718550 BIsStreamStartInProgress
+slot  72 0x81bd30 LaunchAppResultRequestLaunchOption
+slot  73 0x7041f0 AcceptEULA
+slot  74 0x76d300 GetRemoteClientPlatformName
+slot  75 0x718240 BIsStreamClientRunning
+slot  76 0x7183c0 BIsStreamClientRunningConnectedToClient
+slot  77 0x7180c0 BIsStreamClientRemotePlayTogether
+slot  78 0x7745b0 GetStreamClientRemoteSteamVersion
+slot  79 0x711dc0 BGetStreamingClientConfig
+    ids ['0x272dff3a', '0x2b37b703']
+    mov qword ptr [rsp + 0x10], rbx ; push rbp ; push rsi ; push rdi ; sub rsp, 0x60 ; mov rbp, rdx ; mov rsi, rcx ; mov edx, 0x40 ; lea rcx, [rsp + 0x30] ; xor r9d, r9d ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rsi + 0x8] ; lea rdx, [rsp + 0x98] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x98], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x98], <IPC function> ; lea rdx, [rsp + 0x98] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x98], <IPC fencepost> ; lea rdx, [rsp + 0x98] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rsi + 0xc] ; lea rbx, [rip:"BGetStreamingClientConfig"] ; mov rcx, qword ptr [rsi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rbx ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x80] ; mov rcx, rax ; mov rdi, rax ; call F4 ; test al, al ; jne L53 ; mov rdx, rbx ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; xor bl, bl ; jmp L75 ; movzx r8d, byte ptr [rsp + 0x80] ; cmp r8b, 0xb ; je L61 ; mov rdx, rbx ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; xor bl, bl ; jmp L75 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x90] ; mov rcx, rdi ; call F7 ; mov rdx, rbp ; mov rcx, rdi ; movzx ebx, al ; call F8 ; test bl, al ; je L74 ; mov rcx, qword ptr [rsi + 0x18] ; mov rdx, rdi ; call F9 ; movzx ebx, byte ptr [rsp + 0x90] ; negative? [rsp + 0x3c] -> L84 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L84 ; mov rcx, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rcx] ; mov r9, qword ptr [rcx] ; call qword ptr [r9 + 0x38] ; movzx eax, bl ; mov rbx, qword ptr [rsp + 0x88] ; add rsp, 0x60 ; pop rdi ; pop rsi ; pop rbp ; ret
+slot  80 0x71d2e0 BSetStreamingClientConfig
+slot  81 0x71afb0 BQueueControllerConfigMessageForRemote
+slot  82 0x70f0d0 BGetControllerConfigMessageForLocal
+slot  83 0x82a580 RequestControllerConfig
+slot  84 0x823320 PostControllerConfig
+slot  85 0x7498b0 GetControllerConfig
+slot  86 0x84a8a0 SetRemoteDeviceAuthorized
+    ids ['0x85c2fb8a', '0x89d45472']
+    mov qword ptr [rsp + 0x18], rbx ; mov qword ptr [rsp + 0x20], rsi ; push rdi ; sub rsp, 0x60 ; mov rdi, r8 ; movzx ebx, dl ; mov rsi, rcx ; mov edx, 0x40 ; mov r8d, 0x20 ; lea rcx, [rsp + 0x30] ; xor r9d, r9d ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rsi + 0x8] ; lea rdx, [rsp + 0x78] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], <IPC function> ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x1 ; mov byte ptr [rsp + 0x78], bl ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov rdx, rdi ; lea rcx, [rsp + 0x30] ; call F3 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x70], <IPC fencepost> ; lea rdx, [rsp + 0x70] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rsi + 0xc] ; lea rdi, [rip:"SetRemoteDeviceAuthorized"] ; mov rcx, qword ptr [rsi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rdi ; call F4 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x78] ; mov rcx, rax ; mov rbx, rax ; call F5 ; test al, al ; jne L60 ; mov rdx, rdi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; jmp L70 ; movzx r8d, byte ptr [rsp + 0x78] ; cmp r8b, 0xb ; je L67 ; mov rdx, rdi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F7 ; jmp L70 ; mov rcx, qword ptr [rsi + 0x18] ; mov rdx, rbx ; call F8 ; negative? [rsp + 0x3c] -> L79 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L79 ; mov rax, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rax] ; mov rax, qword ptr [rcx] ; call qword ptr [rax + 0x38] ; lea r11, [rsp + 0x60] ; mov rbx, qword ptr [r11 + 0x20] ; mov rsi, qword ptr [r11 + 0x28] ; mov rsp, r11 ; pop rdi ; ret
+slot  87 0x84dcc0 SetStreamingDriversInstalled
+    ids ['0xd8c17c0', '0x119dafa9']
+    mov qword ptr [rsp + 0x18], rbx ; mov qword ptr [rsp + 0x20], rsi ; push rdi ; sub rsp, 0x60 ; movzx ebx, dl ; mov rdi, rcx ; mov edx, 0x40 ; lea rcx, [rsp + 0x30] ; xor r9d, r9d ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rsp + 0x78] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x78], <IPC function> ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x1 ; mov byte ptr [rsp + 0x78], bl ; lea rdx, [rsp + 0x78] ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x70], <IPC fencepost> ; lea rdx, [rsp + 0x70] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea rsi, [rip:"SetStreamingDriversInstalled"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rsi ; call F3 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x78] ; mov rcx, rax ; mov rbx, rax ; call F4 ; test al, al ; jne L56 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F5 ; jmp L66 ; movzx r8d, byte ptr [rsp + 0x78] ; cmp r8b, 0xb ; je L63 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; jmp L66 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F7 ; negative? [rsp + 0x3c] -> L75 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L75 ; mov rax, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rax] ; mov rax, qword ptr [rcx] ; call qword ptr [rax + 0x38] ; lea r11, [rsp + 0x60] ; mov rbx, qword ptr [r11 + 0x20] ; mov rsi, qword ptr [r11 + 0x28] ; mov rsp, r11 ; pop rdi ; ret
+slot  88 0x84dfa0 SetStreamingPIN
+    ids ['0x3cba169e', '0x40cbed88']
+    mov qword ptr [rsp + 0x10], rbx ; mov qword ptr [rsp + 0x20], rsi ; push rdi ; sub rsp, 0x60 ; mov rbx, rdx ; mov rdi, rcx ; mov edx, 0x40 ; lea rcx, [rsp + 0x30] ; xor r9d, r9d ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rsp + 0x70] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x70], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x70], <IPC function> ; lea rdx, [rsp + 0x70] ; lea rcx, [rsp + 0x30] ; call F2 ; mov rdx, rbx ; lea rcx, [rsp + 0x30] ; call F3 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x80], <IPC fencepost> ; lea rdx, [rsp + 0x80] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea rsi, [rip:"SetStreamingPIN"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rsi ; call F4 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x70] ; mov rcx, rax ; mov rbx, rax ; call F5 ; test al, al ; jne L54 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; jmp L64 ; movzx r8d, byte ptr [rsp + 0x70] ; cmp r8b, 0xb ; je L61 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F7 ; jmp L64 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F8 ; negative? [rsp + 0x3c] -> L73 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L73 ; mov rax, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rax] ; mov rax, qword ptr [rcx] ; call qword ptr [rax + 0x38] ; mov rbx, qword ptr [rsp + 0x78] ; mov rsi, qword ptr [rsp + 0x88] ; add rsp, 0x60 ; pop rdi ; ret
+slot  89 0x774730 GetStreamingPINSize
+slot  90 0x721280 CancelRemoteClientPairing
+slot  91 0x860cb0 UsedVideoX264
+slot  92 0x860a10 UsedVideoH264
+slot  93 0x860b60 UsedVideoHEVC
+slot  94 0x84ab90 SetRemotePlayTogetherQualityOverride
+slot  95 0x84aa20 SetRemotePlayTogetherBitrateOverride
+slot  96 0x713150 BHasRemotePlayInviteAndSession
+slot  97 0x70d4d0 BCreateRemotePlayGroup
+slot  98 0x760010 GetLocalRemotePlayTogetherGroupID
+slot  99 0x76e180 GetRemotePlayTogetherGroupIDForOverlayPID
+slot 100 0x73f640 GetAvailableRemotePlayTogetherGuestID
+slot 101 0x70d670 BCreateRemotePlayInviteAndSession
+slot 102 0x7213f0 CancelRemotePlayInviteAndSession
+slot 103 0x818cb0 JoinRemotePlaySession
+slot 104 0x71d770 BStreamingDesktopToRemotePlayTogetherEnabled
+slot 105 0x84db50 SetStreamingDesktopToRemotePlayTogetherEnabled
+slot 106 0x7748b0 GetStreamingSessionForRemotePlayer
+slot 107 0x847e20 SetPerUserKeyboardInputEnabled
+slot 108 0x847fb0 SetPerUserMouseInputEnabled
+slot 109 0x847c90 SetPerUserControllerInputEnabled
+slot 110 0x7686e0 GetPerUserInputSettings
+slot 111 0x81ff90 OnClientUsedInput
+slot 112 0x820460 OnPlaceholderStateChanged
+slot 113 0x820760 OnRemoteClientRemotePlayClearControllers
+slot 114 0x8208b0 OnRemoteClientRemotePlayControllerIndexSet
+slot 115 0x85f050 UpdateRemotePlayTogetherGroups
+slot 116 0x85eee0 UpdateRemotePlayTogetherGroup
+slot 117 0x72d190 DisbandRemotePlayTogetherGroup
+slot 118 0x820a60 OnRemotePlayUIMovedController
+slot 119 0x820d30 OnSendRemotePlayTogetherInvite
+slot 120 0x851e90 ShowRemotePlayTogetherUI
+slot 121 0x711460 BGetRemotePlayTogetherMouseCursor
+slot 122 0x747220 GetCloudGameTimeRemaining
+slot 123 0x855f10 StopRemoteClientStream
+slot 124 0x81e100 MarkTaskComplete
+slot 125 0x81f690 NotifySettingsChanged
+    ids ['0x751e9281', '0x793db3a1']
+    mov qword ptr [rsp + 0x10], rbx ; mov qword ptr [rsp + 0x20], rsi ; push rdi ; sub rsp, 0x60 ; mov rbx, rdx ; mov rdi, rcx ; mov edx, 0x40 ; lea rcx, [rsp + 0x30] ; xor r9d, r9d ; mov r8d, 0x20 ; call F0 ; mov dl, 0x1 ; lea rcx, [rsp + 0x30] ; call F1 ; mov dl, 0x1f ; lea rcx, [rsp + 0x30] ; call F1 ; mov eax, dword ptr [rdi + 0x8] ; lea rdx, [rsp + 0x70] ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x70], eax ; lea rcx, [rsp + 0x30] ; call F2 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x70], <IPC function> ; lea rdx, [rsp + 0x70] ; lea rcx, [rsp + 0x30] ; call F2 ; mov rdx, rbx ; lea rcx, [rsp + 0x30] ; call F3 ; mov r8d, 0x4 ; mov dword ptr [rsp + 0x80], <IPC fencepost> ; lea rdx, [rsp + 0x80] ; lea rcx, [rsp + 0x30] ; call F2 ; mov edx, dword ptr [rdi + 0xc] ; lea rsi, [rip:"NotifySettingsChanged"] ; mov rcx, qword ptr [rdi + 0x18] ; lea r9, [rip:"IClientRemoteClientManager"] ; lea r8, [rsp + 0x30] ; mov qword ptr [rsp + 0x20], rsi ; call F4 ; mov r8d, 0x1 ; lea rdx, [rsp + 0x70] ; mov rcx, rax ; mov rbx, rax ; call F5 ; test al, al ; jne L54 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F6 ; jmp L64 ; movzx r8d, byte ptr [rsp + 0x70] ; cmp r8b, 0xb ; je L61 ; mov rdx, rsi ; lea rcx, [rip:"IClientRemoteClientManager"] ; call F7 ; jmp L64 ; mov rcx, qword ptr [rdi + 0x18] ; mov rdx, rbx ; call F8 ; negative? [rsp + 0x3c] -> L73 ; mov rdx, qword ptr [rsp + 0x30] ; test rdx, rdx ; je L73 ; mov rax, qword ptr [rip:D0] ; xor r8d, r8d ; mov rcx, qword ptr [rax] ; mov rax, qword ptr [rcx] ; call qword ptr [rax + 0x38] ; mov rbx, qword ptr [rsp + 0x78] ; mov rsi, qword ptr [rsp + 0x88] ; add rsp, 0x60 ; pop rdi ; ret
+slot 126 0x852300 Shutdown
+code CRemoteDeviceJobAuthorizeDevice: unexpected authorization result %d 0x8c9730
+  8c9730 mov qword ptr [rsp + 0x10], rbx
+  8c9735 mov qword ptr [rsp + 0x18], rsi
+  8c973a mov qword ptr [rsp + 0x20], rdi
+  8c973f push rbp
+  8c9740 lea rbp, [rsp - 0x80]
+  8c9745 sub rsp, 0x180
+  8c974c mov rbx, rcx
+  8c974f xor esi, esi
+  8c9751 mov rcx, qword ptr [rdx]
+  8c9754 test rcx, rcx
+  8c9757 jne 0x1388c9764
+  8c9759 mov edx, esi
+  8c975b lea rcx, [rip + 0x8794d4] ; 0x1142c36
+  8c9762 jmp 0x1388c977b
+  8c9764 mov rax, -0x1
+  8c976b nop dword ptr [rax + rax]
+  8c9770 inc rax
+  8c9773 cmp byte ptr [rcx + rax], sil
+  8c9777 jne 0x1388c9770
+  8c9779 mov edx, eax
+  8c977b lea r8, [rsp + 0x30]
+  8c9780 call 0x138ded990
+  8c9785 lea rax, [rip + 0xa0e9a4] ; 0x12d8130
+  8c978c mov dword ptr [rsp + 0x58], 0x5
+  8c9794 lea rdi, [rip + 0xa0e9d5] ; 0x12d8170
+  8c979b mov qword ptr [rbp + 0x10], rax
+  8c979f lea rdx, [rbp + 0x10]
+  8c97a3 mov qword ptr [rsp + 0x60], rsi
+  8c97a8 lea rcx, [rsp + 0x50]
+  8c97ad mov dword ptr [rsp + 0x68], esi
+  8c97b1 mov qword ptr [rsp + 0x70], rsi
+  8c97b6 mov qword ptr [rsp + 0x50], rdi
+  8c97bb mov dword ptr [rbp + 0x18], 0x6
+  8c97c2 mov qword ptr [rbp + 0x20], rsi
+  8c97c6 mov dword ptr [rbp + 0x28], esi
+  8c97c9 mov qword ptr [rbp + 0x30], rsi
+  8c97cd call 0x138e08150
+  8c97d2 cmp dword ptr [rbx + 0x25c], 0x20
+  8c97d9 mov r9, qword ptr [rbx + 0x248]
+  8c97e0 je 0x1388c982d
+  8c97e2 mov rcx, qword ptr [rip + 0xe8bd5f] ; 0x1755548
+  8c97e9 lea rdx, [rip + 0xa10ae8] ; 'CRemoteDeviceJobAuthorizeDevice: invalid remote key size'
+  8c97f0 mov rcx, qword ptr [rcx + 0x1070]
+  8c97f7 call 0x1388e8710
+  8c97fc mov rdx, qword ptr [rbx + 0x1c0]
+  8c9803 lea r8, [rbx + 0x1e0]
+  8c980a mov rcx, qword ptr [rbx + 0x1d0]
+  8c9811 mov r9d, 0x7
+  8c9817 mov qword ptr [rsp + 0x28], rsi
+  8c981c mov qword ptr [rsp + 0x20], rsi
+  8c9821 call 0x1388f1900
+  8c9826 mov bl, 0x1
+  8c9828 jmp 0x1388c9bfa
+  8c982d lea rax, [r9 + 0x1f]
+  8c9831 mov r8d, esi
+  8c9834 lea rcx, [rbp - 0x30]
+  8c9838 cmp rcx, rax
+  8c983b ja 0x1388c9846
+  8c983d lea rax, [rbp - 0x11]
+  8c9841 cmp rax, r9
+  8c9844 jae 0x1388c989e
+  8c9846 lea rax, [rsp + 0x30]
+  8c984b mov rdx, r9
+  8c984e sub rdx, rax
+  8c9851 mov rcx, rsi
+  8c9854 nop dword ptr [rax]
+  8c9858 nop dword ptr [rax + rax]
+  8c9860 movdqu xmm1, xmmword ptr [r9 + rcx]
+  8c9866 lea rax, [rsp + 0x30]
+  8c986b add r8d, 0x20
+  8c986f movdqu xmm2, xmmword ptr [rsp + rcx + 0x40]
+  8c9875 add rax, rcx
+  8c9878 movdqu xmm0, xmmword ptr [rax]
+  8c987c xorps xmm1, xmm0
+  8c987f movdqu xmm0, xmmword ptr [rdx + rax + 0x10]
+  8c9885 movdqu xmmword ptr [rbp + rcx - 0x30], xmm1
+  8c988b xorps xmm2, xmm0
+  8c988e movdqu xmmword ptr [rbp + rcx - 0x20], xmm2
+  8c9894 add rcx, 0x20
+  8c9898 cmp r8d, 0x20
+  8c989c jb 0x1388c9860
+  8c989e movsxd rdx, r8d
+  8c98a1 cmp rdx, 0x20
+  8c98a5 jae 0x1388c98cf
+  8c98a7 lea rax, [rsp + 0x30]
+  8c98ac sub r9, rax
+  8c98af nop
+  8c98b0 lea rax, [rsp + 0x30]
+  8c98b5 inc r8d
+  8c98b8 add rax, rdx
+  8c98bb movzx ecx, byte ptr [rax + r9]
+  8c98c0 xor cl, byte ptr [rax]
+  8c98c2 mov byte ptr [rbp + rdx - 0x30], cl
+  8c98c6 inc rdx
+  8c98c9 cmp r8d, 0x20
+  8c98cd jb 0x1388c98b0
+  8c98cf mov r8d, 0x20
+  8c98d5 mov dword ptr [rbp - 0x50], 0x5
+  8c98dc lea rdx, [rbp - 0x30]
+  8c98e0 mov qword ptr [rbp - 0x48], rsi
+  8c98e4 lea rcx, [rbp - 0x58]
+  8c98e8 mov dword ptr [rbp - 0x40], esi
+  8c98eb mov qword ptr [rbp - 0x38], rsi
+  8c98ef mov qword ptr [rbp - 0x58], rdi
+  8c98f3 call 0x138e08f00
+  8c98f8 test al, al
+  8c98fa jne 0x1388c9905
+  8c98fc lea rdx, [rip + 0xa10a1d] ; "CRemoteDeviceJobAuthorizeDevice: couldn't use device public key"
+  8c9903 jmp 0x1388c9921
+  8c9905 lea r8, [rbp + 0x60]
+  8c9909 lea rdx, [rbp - 0x58]
+  8c990d lea rcx, [rbp + 0x10]
+  8c9911 call 0x138e09140
+  8c9916 test al, al
+  8c9918 jne 0x1388c9965
+  8c991a lea rdx, [rip + 0xa10a3f] ; 'CRemoteDeviceJobAuthorizeDevice: key exchange failed'
+  8c9921 mov rax, qword ptr [rip + 0xe8bc20] ; 0x1755548
+  8c9928 mov rcx, qword ptr [rax + 0x1070]
+  8c992f call 0x1388e8710
+  8c9934 mov rdx, qword ptr [rbx + 0x1c0]
+  8c993b lea r8, [rbx + 0x1e0]
+  8c9942 mov rcx, qword ptr [rbx + 0x1d0]
+  8c9949 mov r9d, 0x7
+  8c994f mov qword ptr [rsp + 0x28], rsi
+  8c9954 mov qword ptr [rsp + 0x20], rsi
+  8c9959 call 0x1388f1900
+  8c995e mov bl, 0x1
+  8c9960 jmp 0x1388c9bf1
+  8c9965 cmp dword ptr [rsp + 0x68], 0x20
+  8c996a mov rdi, qword ptr [rsp + 0x60]
+  8c996f je 0x1388c998f
+  8c9971 lea r8, [rip + 0xa10248] ; "Key size and digest size don't match"
+  8c9978 mov edx, 0x8a7
+  8c997d lea rcx, [rip + 0xa0fa4c] ; 'C:\\buildworker\\steam_rel_client_hotfix_win64\\build\\src\\clientdll\\remoteclientjobs.cpp'
+  8c9984 call qword ptr [rip + 0x86ea76] ; 0x1138400
+  8c998a test al, al
+  8c998c jne 0x1388c998f
+  8c998f lea rax, [rdi + 0x1f]
+  8c9993 mov r8d, esi
+  8c9996 lea rcx, [rbp - 0x10]
+  8c999a cmp rcx, rax
+  8c999d ja 0x1388c99a8
+  8c999f lea rax, [rbp + 0xf]
+  8c99a3 cmp rax, rdi
+  8c99a6 jae 0x1388c99fd
+  8c99a8 lea rax, [rsp + 0x30]
+  8c99ad mov rdx, rdi
+  8c99b0 sub rdx, rax
+  8c99b3 mov rcx, rsi
+  8c99b6 nop word ptr [rax + rax]
+  8c99c0 movdqu xmm1, xmmword ptr [rcx + rdi]
+  8c99c5 lea rax, [rsp + 0x30]
+  8c99ca add r8d, 0x20
+  8c99ce add rax, rcx
+  8c99d1 movdqu xmm0, xmmword ptr [rax]
+  8c99d5 movdqu xmm2, xmmword ptr [rax + rdx + 0x10]
+  8c99db xorps xmm1, xmm0
+  8c99de movdqu xmm0, xmmword ptr [rsp + rcx + 0x40]
+  8c99e4 movdqu xmmword ptr [rbp + rcx - 0x10], xmm1
+  8c99ea xorps xmm2, xmm0
+  8c99ed movdqu xmmword ptr [rbp + rcx], xmm2
+  8c99f3 add rcx, 0x20
+  8c99f7 cmp r8d, 0x20
+  8c99fb jb 0x1388c99c0
+  8c99fd movsxd rdx, r8d
+  8c9a00 cmp rdx, 0x20
+  8c9a04 jae 0x1388c9a2e
+  8c9a06 lea rax, [rsp + 0x30]
+  8c9a0b sub rdi, rax
+  8c9a0e nop
+  8c9a10 lea rax, [rsp + 0x30]
+  8c9a15 inc r8d
+  8c9a18 add rax, rdx
+  8c9a1b movzx ecx, byte ptr [rax + rdi]
+  8c9a1f xor cl, byte ptr [rax]
+  8c9a21 mov byte ptr [rbp + rdx - 0x10], cl
+  8c9a25 inc rdx
+  8c9a28 cmp r8d, 0x20
+  8c9a2c jb 0x1388c9a10
+  8c9a2e lea rcx, [rsp + 0x78]
+  8c9a33 call 0x138cb1150
+  8c9a38 mov ecx, 0x8
+  8c9a3d call 0x138ce65a0
+  8c9a42 mov edx, eax
+  8c9a44 lea rcx, [rsp + 0x78]
+  8c9a49 call 0x138cb1790
+  8c9a4e mov eax, dword ptr [rbp - 0x80]
+  8c9a51 lea rcx, [rbx + 0x208]
+  8c9a58 mov r8, qword ptr [rsp + 0x78]
+  8c9a5d lea r9, [rbp + 0x90]
+  8c9a64 mov dword ptr [rbp + 0x90], eax
+  8c9a6a mov edx, 0x8
+  8c9a6f lea rax, [rbp + 0x60]
+  8c9a73 mov dword ptr [rsp + 0x28], 0x20
+  8c9a7b mov qword ptr [rsp + 0x20], rax
+  8c9a80 call 0x138cc8090
+  8c9a85 test al, al
+  8c9a87 jne 0x1388c9ad2
+  8c9a89 mov rcx, qword ptr [rip + 0xe8bab8] ; 0x1755548
+  8c9a90 lea rdx, [rip + 0xa10909] ; 'CRemoteDeviceJobAuthorizeDevice: device token encryption failed'
+  8c9a97 mov rcx, qword ptr [rcx + 0x1070]
+  8c9a9e call 0x1388e8710
+  8c9aa3 mov rdx, qword ptr [rbx + 0x1c0]
+  8c9aaa lea r8, [rbx + 0x1e0]
+  8c9ab1 mov rcx, qword ptr [rbx + 0x1d0]
+  8c9ab8 mov r9d, 0x7
+  8c9abe mov qword ptr [rsp + 0x28], rsi
+  8c9ac3 mov qword ptr [rsp + 0x20], rsi
+  8c9ac8 call 0x1388f1900
+  8c9acd jmp 0x1388c9bc5
+  8c9ad2 mov r8d, dword ptr [rbp + 0x90]
+  8c9ad9 lea rcx, [rsp + 0x78]
+  8c9ade xor edx, edx
+  8c9ae0 call 0x138cb3e40
+  8c9ae5 mov edi, esi
+  8c9ae7 nop word ptr [rax + rax]
+  8c9af0 cmp byte ptr [rbx + 0x1d8], sil
+  8c9af7 jne 0x1388c9bc5
+  8c9afd mov rdx, qword ptr [rbx + 0x1c0]
+  8c9b04 lea rax, [rsp + 0x78]
+  8c9b09 mov rcx, qword ptr [rbx + 0x1d0]
+  8c9b10 lea r8, [rbx + 0x1e0]
+  8c9b17 mov qword ptr [rsp + 0x28], rax
+  8c9b1c xor r9d, r9d
+  8c9b1f lea rax, [rbp - 0x10]
+  8c9b23 mov qword ptr [rsp + 0x20], rax
+  8c9b28 call 0x1388f1900
+  8c9b2d mov rdx, qword ptr [rbx + 0x1c8]
+  8c9b34 test rdx, rdx
+  8c9b37 je 0x1388c9b53
+  8c9b39 mov rax, qword ptr [rip + 0x86e888] ; 0x11383c8
+  8c9b40 xor r8d, r8d
+  8c9b43 mov rcx, qword ptr [rax]
+  8c9b46 mov rax, qword ptr [rcx]
+  8c9b49 call qword ptr [rax + 0x38]
+  8c9b4c mov qword ptr [rbx + 0x1c8], rsi
+  8c9b53 mov rcx, qword ptr [rip + 0xe8b9ee] ; 0x1755548
+  8c9b5a mov r9d, 0x7d0
+  8c9b60 mov rdx, qword ptr [rbx + 0x20]
+  8c9b64 mov r8d, 0x7
+  8c9b6a mov rcx, qword ptr [rcx + 0x1070]
+  8c9b71 call 0x1388d8fc0
+  8c9b76 mov r9, -0x1
+  8c9b7d lea rdx, [rip + 0xa0f354] ; 'CBaseRemoteClientJob::BYieldingWaitforUI'
+  8c9b84 xor r8d, r8d
+  8c9b87 mov rcx, rbx
+  8c9b8a call 0x138ccfc30
+  8c9b8f test al, al
+  8c9b91 jne 0x1388c9c29
+  8c9b97 inc edi
+  8c9b99 cmp edi, 0xf
+  8c9b9c jl 0x1388c9af0
+  8c9ba2 cmp byte ptr [rbx + 0x1d8], sil
+  8c9ba9 jne 0x1388c9bc5
+  8c9bab mov rcx, qword ptr [rip + 0xe8b996] ; 0x1755548
+  8c9bb2 lea rdx, [rip + 0xa10877] ; 'CRemoteDeviceJobAuthorizeDevice: timed out waiting for device auth confirmation'
+  8c9bb9 mov rcx, qword ptr [rcx + 0x1070]
+  8c9bc0 call 0x1388e8710
+  8c9bc5 mov bl, 0x1
+  8c9bc7 cmp dword ptr [rbp - 0x7c], esi
+  8c9bca jl 0x1388c9bf1
+  8c9bcc mov rdx, qword ptr [rsp + 0x78]
+  8c9bd1 test rdx, rdx
+  8c9bd4 je 0x1388c9bee
+  8c9bd6 mov rax, qword ptr [rip + 0x86e7eb] ; 0x11383c8
+  8c9bdd xor r8d, r8d
+  8c9be0 mov rcx, qword ptr [rax]
+  8c9be3 mov rax, qword ptr [rcx]
+  8c9be6 call qword ptr [rax + 0x38]
+  8c9be9 mov qword ptr [rsp + 0x78], rsi
+  8c9bee mov dword ptr [rbp - 0x80], esi
+  8c9bf1 lea rcx, [rbp - 0x58]
+  8c9bf5 call 0x138e07930
+  8c9bfa lea rcx, [rbp + 0x10]
+  8c9bfe call 0x138e078f0
+  8c9c03 lea rcx, [rsp + 0x50]
+  8c9c08 call 0x138e07930
+  8c9c0d lea r11, [rsp + 0x180]
+  8c9c15 movzx eax, bl
+  8c9c18 mov rbx, qword ptr [r11 + 0x18]
+  8c9c1c mov rsi, qword ptr [r11 + 0x20]
+  8c9c20 mov rdi, qword ptr [r11 + 0x28]
+  8c9c24 mov rsp, r11
+  8c9c27 pop rbp
+  8c9c28 ret
+  8c9c29 mov rax, qword ptr [rbx + 0x1c8]
+  8c9c30 mov r8d, dword ptr [rax]
+  8c9c33 mov ecx, r8d
+  8c9c36 test r8d, r8d
+  8c9c39 je 0x1388c9c6b
+  8c9c3b sub ecx, 0x1
+  8c9c3e je 0x1388c9c64
+  8c9c40 cmp ecx, 0x7
+  8c9c43 je 0x1388c9bc5
+  8c9c45 mov rcx, qword ptr [rip + 0xe8b8fc] ; 0x1755548
+  8c9c4c lea rdx, [rip + 0xa1078d] ; 'CRemoteDeviceJobAuthorizeDevice: unexpected authorization result %d'
+  8c9c53 mov rcx, qword ptr [rcx + 0x1070]
+  8c9c5a call 0x1388e8710
+  8c9c5f jmp 0x1388c9bc5
+  8c9c64 xor bl, bl
+  8c9c66 jmp 0x1388c9bc7
+  8c9c6b mov r8, qword ptr [rbx + 0x208]
+  8c9c72 lea rax, [rbp + 0x60]
+  8c9c76 mov rdx, qword ptr [rbx + 0x1c0]
+  8c9c7d lea r9, [rbx + 0x278]
+  8c9c84 mov rcx, qword ptr [rbx + 0x1d0]
+  8c9c8b mov dword ptr [rsp + 0x28], 0x20
+  8c9c93 mov qword ptr [rsp + 0x20], rax
+  8c9c98 call 0x1388ec170
+  8c9c9d jmp 0x1388c9bc5
+code CRemoteClientJobStartStream timed out k_ERemoteClientWaitUILaunch 0x8cce60
+  8cce60 push rbp
+  8cce62 push rbx
+  8cce63 push rsi
+  8cce64 push rdi
+  8cce65 push r12
+  8cce67 push r14
+  8cce69 push r15
+  8cce6b lea rbp, [rsp - 0x130]
+  8cce73 sub rsp, 0x260
+  8cce7a mov rax, qword ptr [rip + 0xe886c7] ; 0x1755548
+  8cce81 mov rsi, rdx
+  8cce84 mov rdi, rcx
+  8cce87 xor r12d, r12d
+  8cce8a mov r14, -0x1
+  8cce91 mov word ptr [rbp + 0x188], r12w
+  8cce99 xor bl, bl
+  8cce9b mov qword ptr [rbp + 0x58], r14
+  8cce9f mov r15, qword ptr [rax + 0x1070]
+  8ccea6 lea rcx, [rbp + 0x70]
+  8cceaa xor edx, edx
+  8cceac mov qword ptr [rbp - 0x70], r15
+  8cceb0 mov byte ptr [rbp + 0x180], bl
+  8cceb6 call 0x138cd81c0
+  8ccebb lea rax, [rip + 0xa0c06e] ; 0x12d8f30
+  8ccec2 mov rdx, rsi
+  8ccec5 mov qword ptr [rbp + 0x70], rax
+  8ccec9 lea rcx, [rbp + 0x70]
+  8ccecd lea rax, [rip + 0xd9473c] ; 0x1661610
+  8cced4 mov qword ptr [rbp + 0x78], rax
+  8cced8 call 0x138cd94b0
+  8ccedd lea r8, [rbp + 0x70]
+  8ccee1 mov edx, 0x2520
+  8ccee6 lea rcx, [rbp]
+  8cceea call 0x138cd8200
+  8cceef lea rax, [rip + 0xa0c08a] ; 0x12d8f80
+  8ccef6 mov qword ptr [rbp], rax
+  8ccefa mov rax, qword ptr [rip + 0x86b4bf] ; 0x11383c0
+  8ccf01 mov ecx, dword ptr [rax]
+  8ccf03 test ecx, ecx
+  8ccf05 jne 0x1388ccf0c
+  8ccf07 mov eax, r12d
+  8ccf0a jmp 0x1388ccf22
+  8ccf0c lea r8, [rbp - 0x80]
+  8ccf10 mov edx, 0x10
+  8ccf15 lea rcx, [rip + 0x969abc] ; 'CProtoBufMsg::CProtoBufMsg( EMsg, IProtoBufMsg )'
+  8ccf1c call qword ptr [rip + 0x86b4ce] ; 0x11383f0
+  8ccf22 mov qword ptr [rbp - 0x80], rax
+  8ccf26 lea rcx, [rbp]
+  8ccf2a lea rax, [rip + 0xd9474f] ; 0x1661680
+  8ccf31 mov qword ptr [rbp + 0x8], rax
+  8ccf35 call 0x138cdae80
+  8ccf3a mov rcx, qword ptr [rbp - 0x80]
+  8ccf3e test rcx, rcx
+  8ccf41 je 0x1388ccf49
+  8ccf43 call qword ptr [rip + 0x86b49f] ; 0x11383e8
+  8ccf49 mov rcx, rdi
+  8ccf4c mov qword ptr [rsp + 0x2a0], r13
+  8ccf54 call 0x1388d1d60
+  8ccf59 test al, al
+  8ccf5b jne 0x1388ccf80
+  8ccf5d mov rax, qword ptr [rbp + 0x30]
+  8ccf61 mov rcx, r15
+  8ccf64 or dword ptr [rax + 0x10], 0x100
+  8ccf6b mov dword ptr [rax + 0x5c], 0x1d
+  8ccf72 mov eax, 0x1c0
+  8ccf77 mov r8, qword ptr [rdi + rax]
+  8ccf7b jmp 0x1388cd238
+  8ccf80 mov rcx, qword ptr [rip + 0xe885c1] ; 0x1755548
+  8ccf87 mov rcx, qword ptr [rcx + 0x1070]
+  8ccf8e call 0x1388e5260
+  8ccf93 mov qword ptr [rbp - 0x10], rax
+  8ccf97 mov r13, rax
+  8ccf9a test rax, rax
+  8ccf9d jne 0x1388ccfc2
+  8ccf9f mov rax, qword ptr [rbp + 0x30]
+  8ccfa3 mov rcx, r15
+  8ccfa6 or dword ptr [rax + 0x10], 0x100
+  8ccfad mov dword ptr [rax + 0x5c], 0x2
+  8ccfb4 mov eax, 0x1c0
+  8ccfb9 mov r8, qword ptr [rdi + rax]
+  8ccfbd jmp 0x1388cd238
+  8ccfc2 mov rcx, r15
+  8ccfc5 call 0x1388f9100
+  8ccfca cmp eax, 0x1
+  8ccfcd je 0x1388ccfec
+  8ccfcf mov rcx, qword ptr [rbp + 0x30]
+  8ccfd3 or dword ptr [rcx + 0x10], 0x100
+  8ccfda mov dword ptr [rcx + 0x5c], eax
+  8ccfdd mov rcx, r15
+  8ccfe0 mov r8, qword ptr [rdi + 0x1c0]
+  8ccfe7 jmp 0x1388cd238
+  8ccfec mov rdx, qword ptr [rbp + 0xa0]
+  8ccff3 mov r8d, dword ptr [rdx + 0x48]
+  8ccff7 test r8d, r8d
+  8ccffa je 0x1388cd01e
+  8ccffc lea rcx, [r13 + 0x5988]
+  8cd003 mov rax, qword ptr [rcx]
+  8cd006 lea rdx, [rbp + 0x60]
+  8cd00a call qword ptr [rax + 0x8]
+  8cd00d mov rdx, qword ptr [rbp + 0xa0]
+  8cd014 mov rax, qword ptr [rax]
+  8cd017 mov qword ptr [rdi + 0x208], rax
+  8cd01e mov eax, dword ptr [rdx + 0x4c]
+  8cd021 mov dword ptr [rdi + 0x214], eax
+  8cd027 mov eax, dword ptr [rdx + 0x58]
+  8cd02a mov dword ptr [rdi + 0x220], eax
+  8cd030 mov eax, dword ptr [rdx + 0x5c]
+  8cd033 mov dword ptr [rdi + 0x224], eax
+  8cd039 mov eax, dword ptr [rdx + 0x60]
+  8cd03c mov dword ptr [rdi + 0x210], eax
+  8cd042 mov eax, dword ptr [rdx + 0x64]
+  8cd045 mov dword ptr [rdi + 0x228], eax
+  8cd04b cmp byte ptr [rdi + 0x21b], bl
+  8cd051 je 0x1388cd104
+  8cd057 mov edx, dword ptr [rdx + 0x50]
+  8cd05a lea rcx, [rdi + 0x230]
+  8cd061 call 0x1388d35e0
+  8cd066 mov rax, qword ptr [rbp + 0xa0]
+  8cd06d mov ecx, dword ptr [rdi + 0x240]
+  8cd073 cmp dword ptr [rax + 0x20], ecx
+  8cd076 jne 0x1388cd0d5
+  8cd078 mov r9d, r12d
+  8cd07b test ecx, ecx
+  8cd07d jle 0x1388cd104
+  8cd083 mov r8, r12
+  8cd086 mov r10, r12
+  8cd089 nop dword ptr [rax]
+  8cd090 mov rax, qword ptr [rax + 0x28]
+  8cd094 lea r10, [r10 + 0x8]
+  8cd098 inc r9d
+  8cd09b lea r8, [r8 + 0x2]
+  8cd09f mov rdx, qword ptr [rax + r10]
+  8cd0a3 mov rax, qword ptr [rdi + 0x230]
+  8cd0aa movzx ecx, byte ptr [rdx + 0x18]
+  8cd0ae mov byte ptr [r8 + rax - 0x2], cl
+  8cd0b3 mov rax, qword ptr [rdi + 0x230]
+  8cd0ba movzx ecx, byte ptr [rdx + 0x1c]
+  8cd0be mov byte ptr [rax + r8 - 0x1], cl
+  8cd0c3 cmp r9d, dword ptr [rdi + 0x240]
+  8cd0ca jge 0x1388cd104
+  8cd0cc mov rax, qword ptr [rbp + 0xa0]
+  8cd0d3 jmp 0x1388cd090
+  8cd0d5 mov edx, r12d
+  8cd0d8 test ecx, ecx
+  8cd0da jle 0x1388cd104
+  8cd0dc mov rcx, r12
+  8cd0df nop
+  8cd0e0 mov rax, qword ptr [rdi + 0x230]
+  8cd0e7 lea rcx, [rcx + 0x2]
+  8cd0eb inc edx
+  8cd0ed mov byte ptr [rcx + rax - 0x2], bl
+  8cd0f1 mov rax, qword ptr [rdi + 0x230]
+  8cd0f8 mov byte ptr [rax + rcx - 0x1], bl
+  8cd0fc cmp edx, dword ptr [rdi + 0x240]
+  8cd102 jl 0x1388cd0e0
+  8cd104 lea rcx, [rdi + 0x208]
+  8cd10b call 0x1388d3080
+  8cd110 test al, al
+  8cd112 je 0x1388cd131
+  8cd114 mov rax, qword ptr [rdi + 0x208]
+  8cd11b lea rdx, [rbp - 0x80]
+  8cd11f xor r9d, r9d
+  8cd122 mov qword ptr [rbp - 0x80], rax
+  8cd126 xor r8d, r8d
+  8cd129 mov rcx, r13
+  8cd12c call 0x1389a81c0
+  8cd131 mov r15d, dword ptr [rdi + 0x208]
+  8cd138 and r15d, 0xffffff
+  8cd13f cmp r15d, 0x3d3c4
+  8cd146 jne 0x1388cd192
+  8cd148 xor esi, esi
+  8cd14a mov byte ptr [rdi + 0x21c], 0x1
+  8cd151 mov qword ptr [rbp - 0x80], rsi
+  8cd155 lea rdx, [rbp - 0x80]
+  8cd159 mov dword ptr [rbp - 0x80], 0x50942
+  8cd160 xor r9d, r9d
+  8cd163 mov rax, qword ptr [rbp - 0x80]
+  8cd167 xor r8d, r8d
+  8cd16a mov rcx, r13
+  8cd16d mov qword ptr [rbp - 0x80], rax
+  8cd171 call 0x1389a81c0
+  8cd176 cmp eax, r14d
+  8cd179 jne 0x1388cd18d
+  8cd17b call 0x138b4ccd0
+  8cd180 mov rcx, rax
+  8cd183 mov rdx, qword ptr [rax]
+  8cd186 call qword ptr [rdx + 0x50]
+  8cd189 test al, al
+  8cd18b je 0x1388cd207
+  8cd18d mov r12b, 0x1
+  8cd190 jmp 0x1388cd207
+  8cd192 cmp byte ptr [rdi + 0x20b], bl
+  8cd198 jne 0x1388cd205
+  8cd19a lea rcx, [rdi + 0x208]
+  8cd1a1 call 0x1388d3080
+  8cd1a6 test al, al
+  8cd1a8 je 0x1388cd205
+  8cd1aa lea rcx, [r13 + 0x3420]
+  8cd1b1 mov dword ptr [rsp + 0x20], 0x20
+  8cd1b9 mov rax, qword ptr [rcx]
+  8cd1bc lea r9, [rbp + 0xe8]
+  8cd1c3 lea r8, [rip + 0xa0bdee] ; 'extended/DisableStreaming'
+  8cd1ca mov edx, r15d
+  8cd1cd call qword ptr [rax]
+  8cd1cf test eax, eax
+  8cd1d1 jle 0x1388cd1f4
+  8cd1d3 xor edx, edx
+  8cd1d5 lea rcx, [rbp + 0xe8]
+  8cd1dc call qword ptr [rip + 0x86b606] ; 0x11387e8
+  8cd1e2 cmp eax, 0x1
+  8cd1e5 jne 0x1388cd1f4
+  8cd1e7 mov rax, qword ptr [rip + 0xe840f2] ; 0x17512e0
+  8cd1ee cmp dword ptr [rax + 0x7c], 0x0
+  8cd1f2 je 0x1388cd21b
+  8cd1f4 xor edx, edx
+  8cd1f6 lea rcx, [rbp + 0x70]
+  8cd1fa call 0x1388ca9e0
+  8cd1ff mov byte ptr [rdi + 0x21c], al
+  8cd205 xor esi, esi
+  8cd207 cmp byte ptr [rdi + 0x21c], bl
+  8cd20d je 0x1388cd264
+  8cd20f mov rax, qword ptr [rdi + 0x1c0]
+  8cd216 cmp byte ptr [rax + 0x7d], bl
+  8cd219 jne 0x1388cd288
+  8cd21b mov rax, qword ptr [rbp + 0x30]
+  8cd21f mov rcx, qword ptr [rbp - 0x70]
+  8cd223 or dword ptr [rax + 0x10], 0x100
+  8cd22a mov dword ptr [rax + 0x5c], 0x13
+  8cd231 mov r8, qword ptr [rdi + 0x1c0]
+  8cd238 lea rdx, [rbp]
+  8cd23c call 0x1388f0bb0
+  8cd241 lea rcx, [rbp]
+  8cd245 call 0x138cd85f0
+  8cd24a lea rcx, [rbp + 0x70]
+  8cd24e call 0x138cd85f0
+  8cd253 lea rcx, [rbp + 0x188]
+  8cd25a call 0x1388c8d70
+  8cd25f jmp 0x1388ce491
+  8cd264 cmp dword ptr [rdi + 0x214], 0x1
+  8cd26b jne 0x1388cd288
+  8cd26d mov rcx, qword ptr [rip + 0xe882d4] ; 0x1755548
+  8cd274 mov rcx, qword ptr [rcx + 0x1070]
+  8cd27b call 0x1388e6bc0
+  8cd280 mov bl, 0x1
+  8cd282 mov byte ptr [rbp + 0x180], bl
+  8cd288 call qword ptr [rip + 0x86b5ba] ; 0x1138848
+  8cd28e mov rdx, qword ptr [rip + 0xe8400b] ; 0x17512a0
+  8cd295 mov rcx, qword ptr [rax]
+  8cd298 mov r8, qword ptr [rcx + 0x40]
+  8cd29c mov rcx, rax
+  8cd29f call r8
+  8cd2a2 test eax, eax
+  8cd2a4 jne 0x1388cd3bb
+  8cd2aa movzx eax, byte ptr [rdi + 0x21b]
+  8cd2b1 lea r8, [rbp - 0x78]
+  8cd2b5 mov rcx, qword ptr [rip + 0xe8828c] ; 0x1755548
+  8cd2bc mov r9d, 0x2
+  8cd2c2 mov byte ptr [rbp - 0x78], al
+  8cd2c5 mov edx, 0x10c8f5
+  8cd2ca movzx eax, byte ptr [rdi + 0x21a]
+  8cd2d1 mov byte ptr [rbp - 0x77], al
+  8cd2d4 mov dword ptr [rsp + 0x20], esi
+  8cd2d8 call 0x138957f20
+  8cd2dd mov rdx, qword ptr [rdi + 0x1c8]
+  8cd2e4 test rdx, rdx
+  8cd2e7 je 0x1388cd303
+  8cd2e9 mov rax, qword ptr [rip + 0x86b0d8] ; 0x11383c8
+  8cd2f0 xor r8d, r8d
+  8cd2f3 mov rcx, qword ptr [rax]
+  8cd2f6 mov rax, qword ptr [rcx]
+  8cd2f9 call qword ptr [rax + 0x38]
+  8cd2fc mov qword ptr [rdi + 0x1c8], rsi
+  8cd303 mov rax, qword ptr [rip + 0xe8823e] ; 0x1755548
+  8cd30a mov r9d, 0x7530
+  8cd310 mov rdx, qword ptr [rdi + 0x20]
+  8cd314 mov r8d, 0x9
+  8cd31a mov rcx, qword ptr [rax + 0x1070]
+  8cd321 call 0x1388d8fc0
+  8cd326 mov r9, r14
+  8cd329 lea rdx, [rip + 0xa0bba8] ; 'CBaseRemoteClientJob::BYieldingWaitforUI'
+  8cd330 xor r8d, r8d
+  8cd333 mov rcx, rdi
+  8cd336 call 0x138ccfc30
+  8cd33b test al, al
+  8cd33d je 0x1388cd376
+  8cd33f mov rax, qword ptr [rdi + 0x1c8]
+  8cd346 cmp byte ptr [rax], 0x0
+  8cd349 jne 0x1388cd3bb
+  8cd34b mov rax, qword ptr [rbp + 0x30]
+  8cd34f lea rdx, [rbp]
+  8cd353 mov rcx, qword ptr [rbp - 0x70]
+  8cd357 or dword ptr [rax + 0x10], 0x100
+  8cd35e mov dword ptr [rax + 0x5c], 0x18
+  8cd365 mov r8, qword ptr [rdi + 0x1c0]
+  8cd36c call 0x1388f0bb0
+  8cd371 jmp 0x1388ce435
+  8cd376 mov rcx, qword ptr [rip + 0xe881cb] ; 0x1755548
+  8cd37d lea rdx, [rip + 0xa0bc5c] ; 'CRemoteClientJobStartStream timed out k_ERemoteClientWaitUIDriverInstallation'
+  8cd384 mov rcx, qword ptr [rcx + 0x1070]
+  8cd38b call 0x1388e8710
+  8cd390 mov rax, qword ptr [rbp + 0x30]
+  8cd394 lea rdx, [rbp]
+  8cd398 mov rcx, qword ptr [rbp - 0x70]
+  8cd39c or dword ptr [rax + 0x10], 0x100
+  8cd3a3 mov dword ptr [rax + 0x5c], 0x7
+  8cd3aa mov r8, qword ptr [rdi + 0x1c0]
+  8cd3b1 call 0x1388f0bb0
+  8cd3b6 jmp 0x1388ce435
+  8cd3bb mov rax, qword ptr [rbp + 0xa0]
+  8cd3c2 cmp byte ptr [rax + 0x54], 0x0
+  8cd3c6 je 0x1388cd4c2
+  8cd3cc lea rcx, [r13 + 0x1e40]
+  8cd3d3 call 0x138997960
+  8cd3d8 test al, al
+  8cd3da jne 0x1388cd3e8
+  8cd3dc lea rcx, [r13 + 0x1e40]
+  8cd3e3 call 0x1389aa480
+  8cd3e8 cmp byte ptr [rdi + 0x21c], 0x0
+  8cd3ef jne 0x1388cd593
+  8cd3f5 lea rcx, [rdi + 0x208]
+  8cd3fc call 0x1388d3080
+  8cd401 mov r15, qword ptr [rbp - 0x70]
+  8cd405 test al, al
+  8cd407 je 0x1388cd597
+  8cd40d mov rax, qword ptr [r15 + 0x8]
+  8cd411 lea rcx, [r15 + 0x8]
+  8cd415 call qword ptr [rax + 0x200]
+  8cd41b test al, al
+  8cd41d je 0x1388cd597
+  8cd423 mov rax, qword ptr [rip + 0xe8811e] ; 0x1755548
+  8cd42a xor edx, edx
+  8cd42c mov rcx, qword ptr [rax + 0x1070]
+  8cd433 mov rax, qword ptr [rcx + 0x8]
+  8cd437 add rcx, 0x8
+  8cd43b call qword ptr [rax + 0x220]
+  8cd441 mov rdx, qword ptr [rdi + 0x1c8]
+  8cd448 test rdx, rdx
+  8cd44b je 0x1388cd46b
+  8cd44d mov rax, qword ptr [rip + 0x86af74] ; 0x11383c8
+  8cd454 xor r8d, r8d
+  8cd457 mov rcx, qword ptr [rax]
+  8cd45a mov rax, qword ptr [rcx]
+  8cd45d call qword ptr [rax + 0x38]
+  8cd460 mov qword ptr [rdi + 0x1c8], 0x0
+  8cd46b mov rax, qword ptr [rip + 0xe880d6] ; 0x1755548
+  8cd472 mov r9d, 0x7530
+  8cd478 mov rdx, qword ptr [rdi + 0x20]
+  8cd47c mov r8d, 0x3
+  8cd482 mov rcx, qword ptr [rax + 0x1070]
+  8cd489 call 0x1388d8fc0
+  8cd48e mov r9, r14
+  8cd491 lea rdx, [rip + 0xa0ba40] ; 'CBaseRemoteClientJob::BYieldingWaitforUI'
+  8cd498 xor r8d, r8d
+  8cd49b mov rcx, rdi
+  8cd49e call 0x138ccfc30
+  8cd4a3 test al, al
+  8cd4a5 je 0x1388cd536
+  8cd4ab mov rax, qword ptr [r15 + 0x8]
+  8cd4af lea rcx, [r15 + 0x8]
+  8cd4b3 call qword ptr [rax + 0x200]
+  8cd4b9 test al, al
+  8cd4bb jne 0x1388cd441
+  8cd4bd jmp 0x1388cd597
+  8cd4c2 test byte ptr [rax + 0x10], 0x1
+  8cd4c6 je 0x1388cd3e8
+  8cd4cc lea rcx, [r13 + 0x1e40]
+  8cd4d3 call 0x138997960
+  8cd4d8 mov byte ptr [rdi + 0x218], al
+  8cd4de mov rax, qword ptr [rbp + 0xa0]
+  8cd4e5 mov rdx, qword ptr [rax + 0x40]
+  8cd4e9 and rdx, -0x2
+  8cd4ed cmp qword ptr [rdx + 0x18], 0xf
+  8cd4f2 jbe 0x1388cd4f7
+  8cd4f4 mov rdx, qword ptr [rdx]
+  8cd4f7 lea rcx, [r13 + 0x1e40]
+  8cd4fe call 0x1389bbc20
+  8cd503 test al, al
+  8cd505 jne 0x1388cd3e8
+  8cd50b mov rax, qword ptr [rbp + 0x30]
+  8cd50f lea rdx, [rbp]
+  8cd513 mov rcx, qword ptr [rbp - 0x70]
+  8cd517 or dword ptr [rax + 0x10], 0x100
+  8cd51e mov dword ptr [rax + 0x5c], 0x11
+  8cd525 mov r8, qword ptr [rdi + 0x1c0]
+  8cd52c call 0x1388f0bb0
+  8cd531 jmp 0x1388ce435
+  8cd536 mov rcx, qword ptr [rip + 0xe8800b] ; 0x1755548
+  8cd53d lea rdx, [rip + 0xa0baec] ; 'CRemoteClientJobStartStream timed out k_ERemoteClientWaitUIProcessStreamStop'
+  8cd544 mov rcx, qword ptr [rcx + 0x1070]
+  8cd54b call 0x1388e8710
+  8cd550 mov rax, qword ptr [rbp + 0x30]
+  8cd554 mov rcx, r15
+  8cd557 or dword ptr [rax + 0x10], 0x100
+  8cd55e mov dword ptr [rax + 0x5c], 0x7
+  8cd565 mov r8, qword ptr [rdi + 0x1c0]
+  8cd56c lea rdx, [rbp]
+  8cd570 call 0x1388f0bb0
+  8cd575 cmp byte ptr [rdi + 0x218], 0x0
+  8cd57c je 0x1388ce435
+  8cd582 lea rcx, [r13 + 0x1e40]
+  8cd589 call 0x1389aa480
+  8cd58e jmp 0x1388ce435
+  8cd593 mov r15, qword ptr [rbp - 0x70]
+  8cd597 test r12b, r12b
+  8cd59a jne 0x1388cda77
+  8cd5a0 lea rcx, [rdi + 0x208]
+  8cd5a7 call 0x1388d3080
+  8cd5ac lea r13, [rdi + 0x20]
+  8cd5b0 test al, al
+  8cd5b2 je 0x1388cd5d9
+  8cd5b4 mov rcx, qword ptr [r13]
+  8cd5b8 lea r8, [rdi + 0x230]
+  8cd5bf mov rax, qword ptr [rip + 0xe87f82] ; 0x1755548
+  8cd5c6 mov rdx, rcx
+  8cd5c9 mov qword ptr [rbp + 0x58], rcx
+  8cd5cd mov rcx, qword ptr [rax + 0x1070]
+  8cd5d4 call 0x1388d9140
+  8cd5d9 cmp byte ptr [rdi + 0x21a], 0x0
+  8cd5e0 je 0x1388cd6c0
+  8cd5e6 mov edx, dword ptr [rdi + 0x228]
+  8cd5ec lea rcx, [rbp + 0x188]
+  8cd5f3 call 0x1388d31d0
+  8cd5f8 mov rdx, qword ptr [rdi + 0x1c8]
+  8cd5ff test rdx, rdx
+  8cd602 je 0x1388cd626
+  8cd604 mov rax, qword ptr [rip + 0x86adbd] ; 0x11383c8
+  8cd60b xor r8d, r8d
+  8cd60e mov rcx, qword ptr [rax]
+  8cd611 mov rax, qword ptr [rcx]
+  8cd614 call qword ptr [rax + 0x38]
+  8cd617 mov qword ptr [rdi + 0x1c8], 0x0
+  8cd622 lea r13, [rdi + 0x20]
+  8cd626 mov rax, qword ptr [rip + 0xe87f1b] ; 0x1755548
+  8cd62d mov r9d, 0x7530
+  8cd633 mov rdx, qword ptr [r13]
+  8cd637 xor r8d, r8d
+  8cd63a mov rcx, qword ptr [rax + 0x1070]
+  8cd641 call 0x1388d8fc0
+  8cd646 mov r9, r14
+  8cd649 lea rdx, [rip + 0xa0b888] ; 'CBaseRemoteClientJob::BYieldingWaitforUI'
+  8cd650 xor r8d, r8d
+  8cd653 mov rcx, rdi
+  8cd656 call 0x138ccfc30
+  8cd65b test al, al
+  8cd65d jne 0x1388cd6c0
+  8cd65f mov rcx, qword ptr [rip + 0xe87ee2] ; 0x1755548
+  8cd666 lea rdx, [rip + 0xa0ba13] ; 'CRemoteClientJobStartStream timed out k_ERemoteClientWaitUIStreamingAudioPrepared'
+  8cd66d mov rcx, qword ptr [rcx + 0x1070]
+  8cd674 call 0x1388e8710
+  8cd679 mov rax, qword ptr [rbp + 0x30]
+  8cd67d lea rdx, [rbp]
+  8cd681 mov rcx, r15
+  8cd684 or dword ptr [rax + 0x10], 0x100
+  8cd68b mov dword ptr [rax + 0x5c], 0x7
+  8cd692 mov r8, qword ptr [rdi + 0x1c0]
+  8cd699 call 0x1388f0bb0
+  8cd69e cmp byte ptr [rdi + 0x218], 0x0
+  8cd6a5 je 0x1388ce435
+  8cd6ab mov rcx, qword ptr [rbp - 0x10]
+  8cd6af add rcx, 0x1e40
+  8cd6b6 call 0x1389aa480
+  8cd6bb jmp 0x1388ce435
+  8cd6c0 lea rcx, [rdi + 0x208]
+  8cd6c7 call 0x1388d3080
+  8cd6cc xor r12d, r12d
+  8cd6cf test al, al
+  8cd6d1 je 0x1388cda0c
+  8cd6d7 mov rax, qword ptr [rdi + 0x1c0]
+  8cd6de lea rdx, [rbp - 0x40]
+  8cd6e2 mov byte ptr [rbp - 0x2d], r12b
+  8cd6e6 xor r8d, r8d
+  8cd6e9 mov rcx, qword ptr [rax + 0x8]
+  8cd6ed mov rax, qword ptr [rdi + 0x208]
+  8cd6f4 mov qword ptr [rbp - 0x30], rax
+  8cd6f8 mov eax, dword ptr [rdi + 0x214]
+  8cd6fe mov dword ptr [rbp - 0x28], eax
+  8cd701 mov eax, dword ptr [rdi + 0x210]
+  8cd707 mov qword ptr [rbp - 0x40], rcx
+  8cd70b mov rcx, qword ptr [rip + 0xe87e36] ; 0x1755548
+  8cd712 mov dword ptr [rbp - 0x24], eax
+  8cd715 mov qword ptr [rbp - 0x38], r12
+  8cd719 call 0x1388c7d10
+  8cd71e mov rcx, rdi
+  8cd721 call 0x1388d2cf0
+  8cd726 mov rsi, qword ptr [rbp - 0x70]
+  8cd72a nop word ptr [rax + rax]
+  8cd730 mov rdx, qword ptr [rdi + 0x1c8]
+  8cd737 test rdx, rdx
+  8cd73a je 0x1388cd756
+  8cd73c mov rax, qword ptr [rip + 0x86ac85] ; 0x11383c8
+  8cd743 xor r8d, r8d
+  8cd746 mov rcx, qword ptr [rax]
+  8cd749 mov rax, qword ptr [rcx]
+  8cd74c call qword ptr [rax + 0x38]
+  8cd74f mov qword ptr [rdi + 0x1c8], r12
+  8cd756 mov rax, qword ptr [rip + 0xe87deb] ; 0x1755548
+  8cd75d mov r9d, 0xea60
+  8cd763 mov rdx, qword ptr [r13]
+  8cd767 mov r8d, 0x1
+  8cd76d mov rcx, qword ptr [rax + 0x1070]
+  8cd774 call 0x1388d8fc0
+  8cd779 mov r9, r14
+  8cd77c lea rdx, [rip + 0xa0b755] ; 'CBaseRemoteClientJob::BYieldingWaitforUI'
+  8cd783 xor r8d, r8d
+  8cd786 mov rcx, rdi
+  8cd789 call 0x138ccfc30
+  8cd78e test al, al
+  8cd790 je 0x1388cda12
+  8cd796 mov r15, qword ptr [rdi + 0x1c8]
+  8cd79d mov ecx, dword ptr [r15 + 0x4]
+  8cd7a1 cmp ecx, 0x1
+  8cd7a4 je 0x1388cda04
+  8cd7aa mov rax, qword ptr [rbp + 0x30]
+  8cd7ae or dword ptr [rax + 0x10], 0x100
+  8cd7b5 mov dword ptr [rax + 0x5c], ecx
+  8cd7b8 mov rcx, qword ptr [rbp + 0x30]
+  8cd7bc mov r8d, dword ptr [rcx + 0x5c]
+  8cd7c0 cmp r8d, 0x10
+  8cd7c4 jne 0x1388cd96e
+  8cd7ca or dword ptr [rcx + 0x10], 0x4
+  8cd7ce lea rdx, [r15 + 0x8]
+  8cd7d2 mov rsi, qword ptr [rcx + 0x8]
+  8cd7d6 lea r12, [rcx + 0x38]
+  8cd7da test sil, 0x3
+  8cd7de jne 0x1388cd7e6
+  8cd7e0 and rsi, -0x4
+  8cd7e4 jmp 0x1388cd7f9
+  8cd7e6 mov eax, esi
+  8cd7e8 shr eax
+  8cd7ea test al, 0x1
+  8cd7ec je 0x1388cd7f2
+  8cd7ee xor esi, esi
+  8cd7f0 jmp 0x1388cd7f9
+  8cd7f2 and rsi, -0x4
+  8cd7f6 mov rsi, qword ptr [rsi]
+  8cd7f9 xorps xmm0, xmm0
+  8cd7fc mov qword ptr [rbp - 0x58], 0x0
+  8cd804 movups xmmword ptr [rbp - 0x68], xmm0
+  8cd808 mov qword ptr [rbp - 0x50], 0x0
+  8cd810 mov r8, r14
+  8cd813 inc r8
+  8cd816 cmp byte ptr [rdx + r8], 0x0
+  8cd81b jne 0x1388cd813
+  8cd81d lea rcx, [rbp - 0x68]
+  8cd821 call 0x1380e7ce0
+  8cd826 mov r9, rsi
+  8cd829 lea r8, [rbp - 0x68]
+  8cd82d xor edx, edx
+  8cd82f mov rcx, r12
+  8cd832 call 0x138baae80
+  8cd837 mov rdx, qword ptr [rbp - 0x50]
+  8cd83b cmp rdx, 0xf
+  8cd83f jbe 0x1388cd872
+  8cd841 mov rcx, qword ptr [rbp - 0x68]
+  8cd845 inc rdx
+  8cd848 mov rax, rcx
+  8cd84b cmp rdx, 0x1000
+  8cd852 jb 0x1388cd86d
+  8cd854 mov rcx, qword ptr [rcx - 0x8]
+  8cd858 add rdx, 0x27
+  8cd85c sub rax, rcx
+  8cd85f add rax, -0x8
+  8cd863 cmp rax, 0x1f
+  8cd867 ja 0x1388ce4b3
+  8cd86d call 0x1388725b0
+  8cd872 mov rax, qword ptr [rbp + 0x30]
+  8cd876 lea rdx, [r15 + 0x88]
+  8cd87d xor ecx, ecx
+  8cd87f mov qword ptr [rbp - 0x50], 0xf
+  8cd887 mov qword ptr [rbp - 0x58], rcx
+  8cd88b mov byte ptr [rbp - 0x68], cl
+  8cd88e or dword ptr [rax + 0x10], 0x8
+  8cd892 lea r12, [rax + 0x40]
+  8cd896 mov rsi, qword ptr [rax + 0x8]
+  8cd89a test sil, 0x3
+  8cd89e jne 0x1388cd8a6
+  8cd8a0 and rsi, -0x4
+  8cd8a4 jmp 0x1388cd8ba
+  8cd8a6 mov eax, esi
+  8cd8a8 shr eax
+  8cd8aa test al, 0x1
+  8cd8ac je 0x1388cd8b3
+  8cd8ae mov rsi, rcx
+  8cd8b1 jmp 0x1388cd8ba
+  8cd8b3 and rsi, -0x4
+  8cd8b7 mov rsi, qword ptr [rsi]
+  8cd8ba xorps xmm0, xmm0
+  8cd8bd mov qword ptr [rbp - 0x58], rcx
+  8cd8c1 movups xmmword ptr [rbp - 0x68], xmm0
+  8cd8c5 mov qword ptr [rbp - 0x50], rcx
+  8cd8c9 mov r8, r14
+  8cd8cc nop dword ptr [rax]
+  8cd8d0 inc r8
+  8cd8d3 cmp byte ptr [rdx + r8], cl
+  8cd8d7 jne 0x1388cd8d0
+  8cd8d9 lea rcx, [rbp - 0x68]
+  8cd8dd call 0x1380e7ce0
+  8cd8e2 mov r9, rsi
+  8cd8e5 lea r8, [rbp - 0x68]
+  8cd8e9 xor edx, edx
+  8cd8eb mov rcx, r12
+  8cd8ee call 0x138baae80
+  8cd8f3 mov rdx, qword ptr [rbp - 0x50]
+  8cd8f7 cmp rdx, 0xf
+  8cd8fb jbe 0x1388cd92e
+  8cd8fd mov rcx, qword ptr [rbp - 0x68]
+  8cd901 inc rdx
+  8cd904 mov rax, rcx
+  8cd907 cmp rdx, 0x1000
+  8cd90e jb 0x1388cd929
+  8cd910 mov rcx, qword ptr [rcx - 0x8]
+  8cd914 add rdx, 0x27
+  8cd918 sub rax, rcx
+  8cd91b add rax, -0x8
+  8cd91f cmp rax, 0x1f
+  8cd923 ja 0x1388ce4b9
+  8cd929 call 0x1388725b0
+  8cd92e mov rcx, qword ptr [rbp + 0x30]
+  8cd932 xor r12d, r12d
+  8cd935 mov eax, dword ptr [r15 + 0x108]
+  8cd93c mov rsi, qword ptr [rbp - 0x70]
+  8cd940 mov qword ptr [rbp - 0x58], r12
+  8cd944 or dword ptr [rcx + 0x10], 0x40
+  8cd948 mov dword ptr [rcx + 0x54], eax
+  8cd94b mov rcx, qword ptr [rbp + 0x30]
+  8cd94f mov eax, dword ptr [r15 + 0x10c]
+  8cd956 mov qword ptr [rbp - 0x50], 0xf
+  8cd95e mov byte ptr [rbp - 0x68], r12b
+  8cd962 or dword ptr [rcx + 0x10], 0x80
+  8cd969 mov dword ptr [rcx + 0x58], eax
+  8cd96c jmp 0x1388cd9c3
+  8cd96e cmp r8d, 0x4
+  8cd972 jne 0x1388cd9e8
+  8cd974 cmp dword ptr [r15 + 0x150], 0x0
+  8cd97c mov r14d, r12d
+  8cd97f jle 0x1388cd9bc
+  8cd981 lea rsi, [r15 + 0x110]
+  8cd988 nop dword ptr [rax + rax]
+  8cd990 mov eax, dword ptr [rsi]
+  8cd992 lea rdx, [rbp - 0x78]
+  8cd996 add rcx, 0x18
+  8cd99a mov dword ptr [rbp - 0x78], eax
+  8cd99d call 0x138bb4110
+  8cd9a2 inc r14d
+  8cd9a5 lea rsi, [rsi + 0x4]
+  8cd9a9 cmp r14d, dword ptr [r15 + 0x150]
+  8cd9b0 jge 0x1388cd9b8
+  8cd9b2 mov rcx, qword ptr [rbp + 0x30]
+  8cd9b6 jmp 0x1388cd990
+  8cd9b8 mov rsi, qword ptr [rbp - 0x70]
+  8cd9bc mov r14, -0x1
+  8cd9c3 mov r8, qword ptr [rdi + 0x1c0]
+  8cd9ca lea rdx, [rbp]
+  8cd9ce mov rcx, rsi
+  8cd9d1 call 0x1388f0bb0
+  8cd9d6 test r15, r15
+  8cd9d9 je 0x1388cda51
+  8cd9db cmp dword ptr [r15 + 0x4], 0x10
+  8cd9e0 je 0x1388cd730
+  8cd9e6 jmp 0x1388cda51
+  8cd9e8 mov rcx, qword ptr [rip + 0xe87b59] ; 0x1755548
+  8cd9ef lea rdx, [rip + 0xa0b732] ; 'CRemoteClientJobStartStream returning launch result %d'
+  8cd9f6 mov rcx, qword ptr [rcx + 0x1070]
+  8cd9fd call 0x1388e8710
+  8cda02 jmp 0x1388cd9c3
+  8cda04 mov rcx, rdi
+  8cda07 call 0x1388d3270
+  8cda0c mov r13, qword ptr [rbp - 0x10]
+  8cda10 jmp 0x1388cda7a
+  8cda12 mov rcx, qword ptr [rip + 0xe87b2f] ; 0x1755548
+  8cda19 lea rdx, [rip + 0xa0b6c0] ; 'CRemoteClientJobStartStream timed out k_ERemoteClientWaitUILaunch'
+  8cda20 mov rcx, qword ptr [rcx + 0x1070]
+  8cda27 call 0x1388e8710
+  8cda2c mov rax, qword ptr [rbp + 0x30]
+  8cda30 lea rdx, [rbp]
+  8cda34 mov rcx, rsi
+  8cda37 or dword ptr [rax + 0x10], 0x100
+  8cda3e mov dword ptr [rax + 0x5c], 0x6
+  8cda45 mov r8, qword ptr [rdi + 0x1c0]
+  8cda4c call 0x1388f0bb0
+  8cda51 cmp byte ptr [rdi + 0x218], 0x0
+  8cda58 je 0x1388cda6a
+  8cda5a mov rcx, qword ptr [rbp - 0x10]
+  8cda5e add rcx, 0x1e40
+  8cda65 call 0x1389aa480
+  8cda6a mov rcx, rdi
+  8cda6d call 0x1388d3270
+  8cda72 jmp 0x1388ce435
+  8cda77 xor r12d, r12d
+  8cda7a cmp byte ptr [rdi + 0x21c], 0x0
+  8cda81 je 0x1388cdca0
+  8cda87 call 0x138b4ccd0
+  8cda8c mov rcx, rax
+  8cda8f mov rdx, qword ptr [rax]
+  8cda92 call qword ptr [rdx + 0xe0]
+  8cda98 mov rdx, rax
+  8cda9b lea rcx, [rdi + 0x248]
+  8cdaa2 call 0x138cbad90
+  8cdaa7 mov rax, qword ptr [rip + 0xea66ca] ; 0x1774178
+  8cdaae xor sil, sil
+  8cdab1 mov qword ptr [rbp - 0x80], rax
+  8cdab5 movabs rbx, 0x431bde82d7b634db
+  8cdabf nop
+  8cdac0 mov rax, qword ptr [rdi + 0x248]
+  8cdac7 test rax, rax
+  8cdaca je 0x1388cdad5
+  8cdacc cmp byte ptr [rax], 0x0
+  8cdacf jne 0x1388cdb9f
+  8cdad5 lea rcx, [rbp - 0x80]
+  8cdad9 call 0x138d1e440
+  8cdade mov rcx, rax
+  8cdae1 mov rax, rbx
+  8cdae4 imul rcx
+  8cdae7 mov ecx, 0x3c
+  8cdaec sar rdx, 0x12
+  8cdaf0 mov rax, rdx
+  8cdaf3 shr rax, 0x3f
+  8cdaf7 add rdx, rax
+  8cdafa mov eax, 0x1e
+  8cdaff test sil, sil
+  8cdb02 cmovne eax, ecx
+  8cdb05 cmp edx, eax
+  8cdb07 jge 0x1388cdb9f
+  8cdb0d mov rax, qword ptr [rdi + 0x208]
+  8cdb14 lea rdx, [rbp - 0x10]
+  8cdb18 xor r9d, r9d
+  8cdb1b mov qword ptr [rbp - 0x10], rax
+  8cdb1f xor r8d, r8d
+  8cdb22 mov rcx, r13
+  8cdb25 call 0x1389a81c0
+  8cdb2a cmp eax, -0x1
+  8cdb2d je 0x1388cdb34
+  8cdb2f mov sil, 0x1
+  8cdb32 jmp 0x1388cdb39
+  8cdb34 test sil, sil
+  8cdb37 jne 0x1388cdb9f
+  8cdb39 mov rdx, qword ptr [rdi + 0x1c8]
+  8cdb40 test rdx, rdx
+  8cdb43 je 0x1388cdb5f
+  8cdb45 mov rax, qword ptr [rip + 0x86a87c] ; 0x11383c8
+  8cdb4c xor r8d, r8d
+  8cdb4f mov rcx, qword ptr [rax]
+  8cdb52 mov rax, qword ptr [rcx]
+  8cdb55 call qword ptr [rax + 0x38]
+  8cdb58 mov qword ptr [rdi + 0x1c8], r12
+  8cdb5f mov rcx, qword ptr [rip + 0xe879e2] ; 0x1755548
+  8cdb66 mov r9d, 0x7d0
+  8cdb6c mov rdx, qword ptr [rdi + 0x20]
+  8cdb70 mov r8d, 0xb
+  8cdb76 mov rcx, qword ptr [rcx + 0x1070]
+  8cdb7d call 0x1388d8fc0
+  8cdb82 mov r9, r14
+  8cdb85 lea rdx, [rip + 0xa0b34c] ; 'CBaseRemoteClientJob::BYieldingWaitforUI'
+  8cdb8c xor r8d, r8d
+  8cdb8f mov rcx, rdi
+  8cdb92 call 0x138ccfc30
+  8cdb97 test al, al
+  8cdb99 je 0x1388cdac0
+  8cdb9f mov rdx, qword ptr [rdi + 0x248]
+  8cdba6 movzx ebx, byte ptr [rbp + 0x180]
+  8cdbad test rdx, rdx
+  8cdbb0 je 0x1388cdc6b
+  8cdbb6 cmp byte ptr [rdx], 0x0
+  8cdbb9 je 0x1388cdc6b
+  8cdbbf mov rax, qword ptr [rbp + 0x30]
+  8cdbc3 or dword ptr [rax + 0x10], 0x10
+  8cdbc7 lea r15, [rax + 0x48]
+  8cdbcb mov rsi, qword ptr [rax + 0x8]
+  8cdbcf test sil, 0x3
+  8cdbd3 jne 0x1388cdbdb
+  8cdbd5 and rsi, -0x4
+  8cdbd9 jmp 0x1388cdbef
+  8cdbdb mov eax, esi
+  8cdbdd shr eax
+  8cdbdf test al, 0x1
+  8cdbe1 je 0x1388cdbe8
+  8cdbe3 mov rsi, r12
+  8cdbe6 jmp 0x1388cdbef
+  8cdbe8 and rsi, -0x4
+  8cdbec mov rsi, qword ptr [rsi]
+  8cdbef xorps xmm0, xmm0
+  8cdbf2 mov qword ptr [rbp - 0x30], r12
+  8cdbf6 movups xmmword ptr [rbp - 0x40], xmm0
+  8cdbfa mov qword ptr [rbp - 0x28], r12
+  8cdbfe nop
+  8cdc00 inc r14
+  8cdc03 cmp byte ptr [rdx + r14], 0x0
+  8cdc08 jne 0x1388cdc00
+  8cdc0a mov r8, r14
+  8cdc0d lea rcx, [rbp - 0x40]
+  8cdc11 call 0x1380e7ce0
+  8cdc16 mov r9, rsi
+  8cdc19 lea r8, [rbp - 0x40]
+  8cdc1d xor edx, edx
+  8cdc1f mov rcx, r15
+  8cdc22 call 0x138baae80
+  8cdc27 mov rdx, qword ptr [rbp - 0x28]
+  8cdc2b cmp rdx, 0xf
+  8cdc2f jbe 0x1388ce33d
+  8cdc35 mov rcx, qword ptr [rbp - 0x40]
+  8cdc39 inc rdx
+  8cdc3c mov rax, rcx
+  8cdc3f cmp rdx, 0x1000
+  8cdc46 jb 0x1388cdc61
+  8cdc48 mov rcx, qword ptr [rcx - 0x8]
+  8cdc4c add rdx, 0x27
+  8cdc50 sub rax, rcx
+  8cdc53 add rax, -0x8
+  8cdc57 cmp rax, 0x1f
+  8cdc5b ja 0x1388ce4bf
+  8cdc61 call 0x1388725b0
+  8cdc66 jmp 0x1388ce33d
+  8cdc6b mov rcx, qword ptr [rip + 0xe878d6] ; 0x1755548
+  8cdc72 lea rdx, [rip + 0xa0b4e7] ; 'CRemoteClientJobStartStream timed out k_ERemoteClientWaitVRConnectionReady'
+  8cdc79 mov rcx, qword ptr [rcx + 0x1070]
+  8cdc80 call 0x1388e8710
+  8cdc85 mov rax, qword ptr [rbp + 0x30]
+  8cdc89 mov rcx, qword ptr [rbp - 0x70]
+  8cdc8d or dword ptr [rax + 0x10], 0x100
+  8cdc94 mov dword ptr [rax + 0x5c], 0x6
+  8cdc9b jmp 0x1388cd565
+  8cdca0 mov edx, 0x20
+  8cdca5 lea rcx, [rbp + 0xe8]
+  8cdcac call 0x138ce6440
+  8cdcb1 mov rcx, qword ptr [rdi + 0x1c0]
+  8cdcb8 xorps xmm0, xmm0
+  8cdcbb mov esi, 0x3
+  8cdcc0 mov dword ptr [rbp + 0xd4], r12d
+  8cdcc7 movups xmmword ptr [rbp + 0xc4], xmm0
+  8cdcce mov dword ptr [rbp + 0xd8], esi
+  8cdcd4 call 0x1388db270
+  8cdcd9 mov rcx, qword ptr [rdi + 0x1c0]
+  8cdce0 test al, al
+  8cdce2 je 0x1388cdd08
+  8cdce4 mov dword ptr [rbp + 0xc0], 0x1
+  8cdcee movups xmm0, xmmword ptr [rcx + 0x20]
+  8cdcf2 movups xmmword ptr [rbp + 0xc4], xmm0
+  8cdcf9 movsd xmm1, qword ptr [rcx + 0x30]
+  8cdcfe movsd qword ptr [rbp + 0xd4], xmm1
+  8cdd06 jmp 0x1388cdd19
+  8cdd08 mov rax, qword ptr [rcx + 0x8]
+  8cdd0c mov qword ptr [rbp + 0xe0], rax
+  8cdd13 mov dword ptr [rbp + 0xc0], esi
+  8cdd19 mov rcx, qword ptr [rbp + 0xa0]
+  8cdd20 mov r14d, r12d
+  8cdd23 add rcx, 0x30
+  8cdd27 mov qword ptr [rbp - 0x68], r12
+  8cdd2b mov qword ptr [rbp - 0x60], 0x0
+  8cdd33 mov dword ptr [rbp - 0x58], r12d
+  8cdd37 call 0x138bb5180
+  8cdd3c test eax, eax
+  8cdd3e jle 0x1388cddd8
+  8cdd44 nop dword ptr [rax]
+  8cdd48 nop dword ptr [rax + rax]
+  8cdd50 mov rcx, qword ptr [rbp + 0xa0]
+  8cdd57 mov edx, r14d
+  8cdd5a add rcx, 0x30
+  8cdd5e call 0x138bb4530
+  8cdd63 mov rcx, qword ptr [rbp - 0x68]
+  8cdd67 mov r15d, dword ptr [rax]
+  8cdd6a lea rax, [rbp + 0x50]
+  8cdd6e cmp rax, rcx
+  8cdd71 jb 0x1388cdda2
+  8cdd73 movsxd rax, dword ptr [rbp - 0x58]
+  8cdd77 lea rcx, [rcx + 4*rax]
+  8cdd7b lea rax, [rbp + 0x50]
+  8cdd7f cmp rax, rcx
+  8cdd82 jae 0x1388cdda2
+  8cdd84 lea r8, [rip + 0x874985] ; '(&src < m_Memory.Base()) || (&src >= (m_Memory.Base() + m_Size) )'
+  8cdd8b mov edx, 0x486
+  8cdd90 lea rcx, [rip + 0x8749c9] ; 'C:\\buildworker\\steam_rel_client_hotfix_win64\\build\\src\\public\\tier1\\utlvector.h'
+  8cdd97 call qword ptr [rip + 0x86a663] ; 0x1138400
+  8cdd9d test al, al
+  8cdd9f jne 0x1388cdda2
+  8cdda2 movsxd rsi, dword ptr [rbp - 0x58]
+  8cdda6 lea rcx, [rbp - 0x68]
+  8cddaa mov edx, 0x1
+  8cddaf call 0x1380e5f20
+  8cddb4 mov rax, qword ptr [rbp - 0x68]
+  8cddb8 inc r14d
+  8cddbb mov dword ptr [rax + 4*rsi], r15d
+  8cddbf mov rcx, qword ptr [rbp + 0xa0]
+  8cddc6 add rcx, 0x30
+  8cddca call 0x138bb5180
+  8cddcf cmp r14d, eax
+  8cddd2 jl 0x1388cdd50
+  8cddd8 cmp dword ptr [rbp - 0x58], 0x0
+  8cdddc jne 0x1388cdebe
+  8cdde2 mov ecx, dword ptr [rbp - 0x60]
+  8cdde5 cmp ecx, 0x1
+  8cdde8 jge 0x1388cdeb1
+  8cddee mov esi, 0x1
+  8cddf3 sub esi, ecx
+  8cddf5 test esi, esi
+  8cddf7 jg 0x1388cde1a
+  8cddf9 lea r8, [rip + 0x874058] ; 'num > 0'
+  8cde00 mov edx, 0x1e6
+  8cde05 lea rcx, [rip + 0x873fe4] ; 'C:\\buildworker\\steam_rel_client_hotfix_win64\\build\\src\\public\\tier1\\utlmemory.h'
+  8cde0c call qword ptr [rip + 0x86a5ee] ; 0x1138400
+  8cde12 test al, al
+  8cde14 jne 0x1388cde17
+  8cde17 mov ecx, dword ptr [rbp - 0x60]
+  8cde1a mov edx, dword ptr [rbp - 0x5c]
+  8cde1d test edx, edx
+  8cde1f jns 0x1388cde41
+  8cde21 lea r8, [rip + 0x873d58] ; 0x1141b80
+  8cde28 mov edx, 0x1eb
+  8cde2d lea rcx, [rip + 0x873fbc] ; 'C:\\buildworker\\steam_rel_client_hotfix_win64\\build\\src\\public\\tier1\\utlmemory.h'
+  8cde34 call qword ptr [rip + 0x86a5c6] ; 0x1138400
+  8cde3a test al, al
+  8cde3c jne 0x1388cdeb1
+  8cde3f jmp 0x1388cdeb1
+  8cde41 lea r8d, [rcx + rsi]
+  8cde45 mov r9d, 0x4
+  8cde4b call 0x138cb6a20
+  8cde50 mov r10, qword ptr [rbp - 0x68]
+  8cde54 mov dword ptr [rbp - 0x60], eax
+  8cde57 movsxd rdx, eax
+  8cde5a mov rax, qword ptr [rip + 0x86a567] ; 0x11383c8
+  8cde61 mov byte ptr [rsp + 0x28], 0x0
+  8cde66 mov rcx, qword ptr [rax]
+  8cde69 mov rax, qword ptr [rcx]
+  8cde6c test r10, r10
+  8cde6f je 0x1388cde90
+  8cde71 lea r8, [4*rdx]
+  8cde79 mov dword ptr [rsp + 0x20], 0x1fa
+  8cde81 mov rdx, r10
+  8cde84 lea r9, [rip + 0x873f65] ; 'C:\\buildworker\\steam_rel_client_hotfix_win64\\build\\src\\public\\tier1\\utlmemory.h'
+  8cde8b call qword ptr [rax + 0x20]
+  8cde8e jmp 0x1388cdead
+  8cde90 lea rdx, [4*rdx]
+  8cde98 mov byte ptr [rsp + 0x20], 0x0
+  8cde9d mov r9d, 0x1fe
+  8cdea3 lea r8, [rip + 0x873f46] ; 'C:\\buildworker\\steam_rel_client_hotfix_win64\\build\\src\\public\\tier1\\utlmemory.h'
+  8cdeaa call qword ptr [rax + 0x10]
+  8cdead mov qword ptr [rbp - 0x68], rax
+  8cdeb1 mov rax, qword ptr [rbp - 0x68]
+  8cdeb5 inc dword ptr [rbp - 0x58]
+  8cdeb8 mov dword ptr [rax], 0x1
+  8cdebe mov rax, qword ptr [rip + 0xe87683] ; 0x1755548
+  8cdec5 lea rcx, [rbp - 0x80]
+  8cdec9 mov qword ptr [rsp + 0x30], rcx
+  8cdece lea r9, [rbp + 0xe8]
+  8cded5 lea rcx, [rbp - 0x78]
+  8cded9 mov qword ptr [rbp - 0x80], r12
+  8cdedd mov qword ptr [rsp + 0x28], rcx
+  8cdee2 lea r8, [rbp - 0x68]
+  8cdee6 mov rcx, qword ptr [rax + 0x1070]
+  8cdeed lea rdx, [rbp + 0xc0]
+  8cdef4 mov dword ptr [rsp + 0x20], 0x20
+  8cdefc call 0x1388dd4c0
+  8cdf01 test al, al
+  8cdf03 jne 0x1388cdf49
+  8cdf05 mov rax, qword ptr [rbp + 0x30]
+  8cdf09 lea rdx, [rbp]
+  8cdf0d mov rcx, qword ptr [rbp - 0x70]
+  8cdf11 or dword ptr [rax + 0x10], 0x100
+  8cdf18 mov dword ptr [rax + 0x5c], 0x19
+  8cdf1f mov r8, qword ptr [rdi + 0x1c0]
+  8cdf26 call 0x1388f0bb0
+  8cdf2b cmp byte ptr [rdi + 0x218], 0x0
+  8cdf32 je 0x1388ce3cd
+  8cdf38 lea rcx, [r13 + 0x1e40]
+  8cdf3f call 0x1389aa480
+  8cdf44 jmp 0x1388ce3cd
+  8cdf49 mov rdx, qword ptr [rdi + 0x1c0]
+  8cdf50 lea rcx, [rip + 0x874cdf] ; 0x1142c36
+  8cdf57 mov rax, qword ptr [rbp - 0x80]
+  8cdf5b mov r13, rcx
+  8cdf5e mov r8d, dword ptr [rbp - 0x78]
+  8cdf62 test rax, rax
+  8cdf65 mov r9d, dword ptr [rdi + 0x240]
+  8cdf6c xorps xmm0, xmm0
+  8cdf6f movzx r15d, byte ptr [rdi + 0x21a]
+  8cdf77 cmovne r13, rax
+  8cdf7b mov rax, qword ptr [rdx + 0x38]
+  8cdf7f movzx r12d, byte ptr [rdi + 0x219]
+  8cdf87 test rax, rax
+  8cdf8a mov r10d, dword ptr [rdi + 0x228]
+  8cdf91 mov r11d, dword ptr [rdi + 0x224]
+  8cdf98 cmovne rcx, rax
+  8cdf9c and dword ptr [rbp - 0x3c], 0xff0fffff
+  8cdfa3 xor eax, eax
+  8cdfa5 mov esi, dword ptr [rdi + 0x220]
+  8cdfab movzx r14d, byte ptr [rdi + 0x21b]
+  8cdfb3 mov qword ptr [rsp + 0xa8], r13
+  8cdfbb mov dword ptr [rsp + 0xa0], r8d
+  8cdfc3 xor r8d, r8d
+  8cdfc6 mov dword ptr [rbp + 0x11c], eax
+  8cdfcc mov rax, qword ptr [rdi + 0x208]
+  8cdfd3 movups xmmword ptr [rbp + 0x10c], xmm0
+  8cdfda mov dword ptr [rbp + 0x120], 0x3
+  8cdfe4 mov dword ptr [rbp + 0x108], 0x1
+  8cdfee movups xmm0, xmmword ptr [rdx + 0x20]
+  8cdff2 movups xmmword ptr [rbp + 0x10c], xmm0
+  8cdff9 movsd xmm1, qword ptr [rdx + 0x30]
+  8cdffe mov qword ptr [rbp + 0x60], rax
+  8ce002 xor eax, eax
+  8ce004 mov byte ptr [rbp - 0x39], al
+  8ce007 and dword ptr [rbp - 0x3c], 0xfff00000
+  8ce00e mov dword ptr [rbp - 0x40], eax
+  8ce011 mov qword ptr [rbp - 0x38], rax
+  8ce015 movups xmm0, xmmword ptr [rbp - 0x40]
+  8ce019 mov dword ptr [rbp - 0x20], eax
+  8ce01c mov eax, 0x3
+  8ce021 mov dword ptr [rsp + 0x98], eax
+  8ce028 mov dword ptr [rsp + 0x90], r9d
+  8ce030 lea r9, [rbp - 0x40]
+  8ce034 mov dword ptr [rsp + 0x88], r10d
+  8ce03c mov dword ptr [rsp + 0x80], r11d
+  8ce044 mov dword ptr [rsp + 0x78], esi
+  8ce048 mov byte ptr [rsp + 0x70], r14b
+  8ce04d mov byte ptr [rsp + 0x68], r15b
+  8ce052 lea r15, [rip + 0x874bdd] ; 0x1142c36
+  8ce059 mov byte ptr [rsp + 0x60], r12b
+  8ce05e mov r12, qword ptr [rbp - 0x70]
+  8ce062 mov dword ptr [rsp + 0x58], eax
+  8ce066 lea rax, [rbp + 0xe8]
+  8ce06d mov qword ptr [rsp + 0x50], r15
+  8ce072 mov qword ptr [rsp + 0x48], rcx
+  8ce077 mov rcx, r12
+  8ce07a mov dword ptr [rsp + 0x40], 0x20
+  8ce082 mov qword ptr [rsp + 0x38], rax
+  8ce087 lea rax, [rbp + 0x108]
+  8ce08e mov qword ptr [rsp + 0x30], rax
+  8ce093 lea rax, [rbp + 0x60]
+  8ce097 movsd qword ptr [rbp + 0x11c], xmm1
+  8ce09f xorps xmm1, xmm1
+  8ce0a2 mov rdx, qword ptr [rdx + 0x8]
+  8ce0a6 mov byte ptr [rsp + 0x28], 0x0
+  8ce0ab mov qword ptr [rsp + 0x20], rax
+  8ce0b0 movaps xmmword ptr [rbp - 0x40], xmm0
+  8ce0b4 movaps xmmword ptr [rbp - 0x30], xmm1
+  8ce0b8 call 0x1388f44a0
+  8ce0bd movzx ebx, byte ptr [rbp + 0x180]
+  8ce0c4 mov r14d, eax
+  8ce0c7 mov rsi, -0x1
+  8ce0ce nop
+  8ce0d0 mov rdx, qword ptr [rdi + 0x1c8]
+  8ce0d7 test rdx, rdx
+  8ce0da je 0x1388ce0fc
+  8ce0dc mov rcx, qword ptr [rip + 0x86a2e5] ; 0x11383c8
+  8ce0e3 xor r8d, r8d
+  8ce0e6 mov rcx, qword ptr [rcx]
+  8ce0e9 mov r9, qword ptr [rcx]
+  8ce0ec call qword ptr [r9 + 0x38]
+  8ce0f0 xor r13d, r13d
+  8ce0f3 mov qword ptr [rdi + 0x1c8], r13
+  8ce0fa jmp 0x1388ce0ff
+  8ce0fc xor r13d, r13d
+  8ce0ff mov rcx, qword ptr [rip + 0xe87442] ; 0x1755548
+  8ce106 mov r9d, 0x7530
+  8ce10c mov rdx, qword ptr [rdi + 0x20]
+  8ce110 mov r8d, 0x2
+  8ce116 mov rcx, qword ptr [rcx + 0x1070]
+  8ce11d call 0x1388d8fc0
+  8ce122 mov r9, rsi
+  8ce125 lea rdx, [rip + 0xa0adac] ; 'CBaseRemoteClientJob::BYieldingWaitforUI'
+  8ce12c xor r8d, r8d
+  8ce12f mov rcx, rdi
+  8ce132 call 0x138ccfc30
+  8ce137 test al, al
+  8ce139 je 0x1388ce372
+  8ce13f mov rax, qword ptr [rdi + 0x1c8]
+  8ce146 cmp dword ptr [rax], r14d
+  8ce149 jne 0x1388ce0d0
+  8ce14b mov eax, dword ptr [rax + 0x4]
+  8ce14e mov rcx, qword ptr [rbp + 0x30]
+  8ce152 or dword ptr [rcx + 0x10], 0x20
+  8ce156 mov dword ptr [rcx + 0x50], eax
+  8ce159 mov rax, qword ptr [rbp + 0x30]
+  8ce15d or dword ptr [rax + 0x10], 0x1
+  8ce161 lea r12, [rax + 0x28]
+  8ce165 mov r14, qword ptr [rax + 0x8]
+  8ce169 test r14b, 0x3
+  8ce16d jne 0x1388ce175
+  8ce16f and r14, -0x4
+  8ce173 jmp 0x1388ce18a
+  8ce175 mov eax, r14d
+  8ce178 shr eax
+  8ce17a test al, 0x1
+  8ce17c je 0x1388ce183
+  8ce17e mov r14, r13
+  8ce181 jmp 0x1388ce18a
+  8ce183 and r14, -0x4
+  8ce187 mov r14, qword ptr [r14]
+  8ce18a mov ecx, 0x30
+  8ce18f mov qword ptr [rbp - 0x38], r13
+  8ce193 call 0x138872560
+  8ce198 movups xmm0, xmmword ptr [rbp + 0xe8]
+  8ce19f mov qword ptr [rbp - 0x40], rax
+  8ce1a3 lea r8, [rbp - 0x40]
+  8ce1a7 mov qword ptr [rbp - 0x30], 0x20
+  8ce1af mov r9, r14
+  8ce1b2 mov qword ptr [rbp - 0x28], 0x2f
+  8ce1ba xor edx, edx
+  8ce1bc movups xmmword ptr [rax], xmm0
+  8ce1bf mov rcx, r12
+  8ce1c2 movups xmm1, xmmword ptr [rbp + 0xf8]
+  8ce1c9 movups xmmword ptr [rax + 0x10], xmm1
+  8ce1cd mov byte ptr [rax + 0x20], 0x0
+  8ce1d1 call 0x138baae80
+  8ce1d6 mov rdx, qword ptr [rbp - 0x28]
+  8ce1da cmp rdx, 0xf
+  8ce1de jbe 0x1388ce211
+  8ce1e0 mov rcx, qword ptr [rbp - 0x40]
+  8ce1e4 inc rdx
+  8ce1e7 mov rax, rcx
+  8ce1ea cmp rdx, 0x1000
+  8ce1f1 jb 0x1388ce20c
+  8ce1f3 mov rcx, qword ptr [rcx - 0x8]
+  8ce1f7 add rdx, 0x27
+  8ce1fb sub rax, rcx
+  8ce1fe add rax, -0x8
+  8ce202 cmp rax, 0x1f
+  8ce206 ja 0x1388ce4c5
+  8ce20c call 0x1388725b0
+  8ce211 mov rcx, qword ptr [rbp + 0x30]
+  8ce215 mov eax, dword ptr [rbp - 0x78]
+  8ce218 or dword ptr [rcx + 0x10], 0x200
+  8ce21f mov dword ptr [rcx + 0x60], eax
+  8ce222 mov rax, qword ptr [rbp - 0x80]
+  8ce226 mov rcx, qword ptr [rbp + 0x30]
+  8ce22a test rax, rax
+  8ce22d cmovne r15, rax
+  8ce231 or dword ptr [rcx + 0x10], 0x2
+  8ce235 lea r12, [rcx + 0x30]
+  8ce239 mov r14, qword ptr [rcx + 0x8]
+  8ce23d test r14b, 0x3
+  8ce241 jne 0x1388ce249
+  8ce243 and r14, -0x4
+  8ce247 jmp 0x1388ce25e
+  8ce249 mov eax, r14d
+  8ce24c shr eax
+  8ce24e test al, 0x1
+  8ce250 je 0x1388ce257
+  8ce252 mov r14, r13
+  8ce255 jmp 0x1388ce25e
+  8ce257 and r14, -0x4
+  8ce25b mov r14, qword ptr [r14]
+  8ce25e xorps xmm0, xmm0
+  8ce261 mov qword ptr [rbp - 0x30], r13
+  8ce265 movups xmmword ptr [rbp - 0x40], xmm0
+  8ce269 mov qword ptr [rbp - 0x28], r13
+  8ce26d nop dword ptr [rax]
+  8ce270 inc rsi
+  8ce273 cmp byte ptr [r15 + rsi], 0x0
+  8ce278 jne 0x1388ce270
+  8ce27a mov r8, rsi
+  8ce27d lea rcx, [rbp - 0x40]
+  8ce281 mov rdx, r15
+  8ce284 call 0x1380e7ce0
+  8ce289 mov r9, r14
+  8ce28c lea r8, [rbp - 0x40]
+  8ce290 xor edx, edx
+  8ce292 mov rcx, r12
+  8ce295 call 0x138baae80
+  8ce29a mov rdx, qword ptr [rbp - 0x28]
+  8ce29e cmp rdx, 0xf
+  8ce2a2 jbe 0x1388ce2d5
+  8ce2a4 mov rcx, qword ptr [rbp - 0x40]
+  8ce2a8 inc rdx
+  8ce2ab mov rax, rcx
+  8ce2ae cmp rdx, 0x1000
+  8ce2b5 jb 0x1388ce2d0
+  8ce2b7 mov rcx, qword ptr [rcx - 0x8]
+  8ce2bb add rdx, 0x27
+  8ce2bf sub rax, rcx
+  8ce2c2 add rax, -0x8
+  8ce2c6 cmp rax, 0x1f
+  8ce2ca ja 0x1388ce4ad
+  8ce2d0 call 0x1388725b0
+  8ce2d5 mov rax, qword ptr [rip + 0x86a0ec] ; 0x11383c8
+  8ce2dc xor r8d, r8d
+  8ce2df mov rdx, qword ptr [rbp - 0x80]
+  8ce2e3 mov rcx, qword ptr [rax]
+  8ce2e6 mov rax, qword ptr [rcx]
+  8ce2e9 call qword ptr [rax + 0x38]
+  8ce2ec mov eax, dword ptr [rbp - 0x5c]
+  8ce2ef mov rdx, qword ptr [rbp - 0x68]
+  8ce2f3 mov dword ptr [rbp - 0x58], r13d
+  8ce2f7 test eax, eax
+  8ce2f9 js 0x1388ce33d
+  8ce2fb test rdx, rdx
+  8ce2fe je 0x1388ce31d
+  8ce300 mov rax, qword ptr [rip + 0x86a0c1] ; 0x11383c8
+  8ce307 xor r8d, r8d
+  8ce30a mov rcx, qword ptr [rax]
+  8ce30d mov rax, qword ptr [rcx]
+  8ce310 call qword ptr [rax + 0x38]
+  8ce313 mov eax, dword ptr [rbp - 0x5c]
+  8ce316 mov rdx, r13
+  8ce319 mov qword ptr [rbp - 0x68], rdx
+  8ce31d mov dword ptr [rbp - 0x60], r13d
+  8ce321 test eax, eax
+  8ce323 js 0x1388ce33d
+  8ce325 test rdx, rdx
+  8ce328 je 0x1388ce33d
+  8ce32a mov rax, qword ptr [rip + 0x86a097] ; 0x11383c8
+  8ce331 xor r8d, r8d
+  8ce334 mov rcx, qword ptr [rax]
+  8ce337 mov rax, qword ptr [rcx]
+  8ce33a call qword ptr [rax + 0x38]
+  8ce33d mov rax, qword ptr [rbp + 0x30]
+  8ce341 lea rdx, [rbp]
+  8ce345 mov rcx, qword ptr [rbp - 0x70]
+  8ce349 mov sil, 0x1
+  8ce34c mov byte ptr [rbp + 0x189], sil
+  8ce353 or dword ptr [rax + 0x10], 0x100
+  8ce35a mov dword ptr [rax + 0x5c], 0x1
+  8ce361 mov r8, qword ptr [rdi + 0x1c0]
+  8ce368 call 0x1388f0bb0
+  8ce36d jmp 0x1388ce438
+  8ce372 mov rcx, qword ptr [rip + 0xe871cf] ; 0x1755548
+  8ce379 lea rdx, [rip + 0xa0ae30] ; 'CRemoteClientJobStartStream timed out k_ERemoteClientWaitUIProcessStreamStart'
+  8ce380 mov rcx, qword ptr [rcx + 0x1070]
+  8ce387 call 0x1388e8710
+  8ce38c mov rax, qword ptr [rbp + 0x30]
+  8ce390 lea rdx, [rbp]
+  8ce394 mov rcx, r12
+  8ce397 or dword ptr [rax + 0x10], 0x100
+  8ce39e mov dword ptr [rax + 0x5c], 0x7
+  8ce3a5 mov r8, qword ptr [rdi + 0x1c0]
+  8ce3ac call 0x1388f0bb0
+  8ce3b1 cmp byte ptr [rdi + 0x218], 0x0
+  8ce3b8 je 0x1388ce3ca
+  8ce3ba mov rcx, qword ptr [rbp - 0x10]
+  8ce3be add rcx, 0x1e40
+  8ce3c5 call 0x1389aa480
+  8ce3ca xor r12d, r12d
+  8ce3cd mov rax, qword ptr [rip + 0x869ff4] ; 0x11383c8
+  8ce3d4 xor r8d, r8d
+  8ce3d7 mov rdx, qword ptr [rbp - 0x80]
+  8ce3db mov rcx, qword ptr [rax]
+  8ce3de mov rax, qword ptr [rcx]
+  8ce3e1 call qword ptr [rax + 0x38]
+  8ce3e4 mov eax, dword ptr [rbp - 0x5c]
+  8ce3e7 mov rdx, qword ptr [rbp - 0x68]
+  8ce3eb mov dword ptr [rbp - 0x58], r12d
+  8ce3ef test eax, eax
+  8ce3f1 js 0x1388ce435
+  8ce3f3 test rdx, rdx
+  8ce3f6 je 0x1388ce415
+  8ce3f8 mov rax, qword ptr [rip + 0x869fc9] ; 0x11383c8
+  8ce3ff xor r8d, r8d
+  8ce402 mov rcx, qword ptr [rax]
+  8ce405 mov rax, qword ptr [rcx]
+  8ce408 call qword ptr [rax + 0x38]
+  8ce40b mov eax, dword ptr [rbp - 0x5c]
+  8ce40e mov rdx, r12
+  8ce411 mov qword ptr [rbp - 0x68], rdx
+  8ce415 mov dword ptr [rbp - 0x60], r12d
+  8ce419 test eax, eax
+  8ce41b js 0x1388ce435
+  8ce41d test rdx, rdx
+  8ce420 je 0x1388ce435
+  8ce422 mov rax, qword ptr [rip + 0x869f9f] ; 0x11383c8
+  8ce429 xor r8d, r8d
+  8ce42c mov rcx, qword ptr [rax]
+  8ce42f mov rax, qword ptr [rcx]
+  8ce432 call qword ptr [rax + 0x38]
+  8ce435 xor sil, sil
+  8ce438 lea rcx, [rbp]
+  8ce43c call 0x138cd85f0
+  8ce441 lea rcx, [rbp + 0x70]
+  8ce445 call 0x138cd85f0
+  8ce44a test bl, bl
+  8ce44c je 0x1388ce461
+  8ce44e mov rcx, qword ptr [rip + 0xe870f3] ; 0x1755548
+  8ce455 mov rcx, qword ptr [rcx + 0x1070]
+  8ce45c call 0x1388e12e0
+  8ce461 lea rcx, [rbp + 0x188]
+  8ce468 call 0x1388c8d70
+  8ce46d mov rax, qword ptr [rbp + 0x58]
+  8ce471 cmp rax, -0x1
+  8ce475 je 0x1388ce491
+  8ce477 mov rcx, qword ptr [rip + 0xe870ca] ; 0x1755548
+  8ce47e movzx r8d, sil
+  8ce482 mov rdx, rax
+  8ce485 mov rcx, qword ptr [rcx + 0x1070]
+  8ce48c call 0x1388f01e0
+  8ce491 mov r13, qword ptr [rsp + 0x2a0]
+  8ce499 mov al, 0x1
+  8ce49b add rsp, 0x260
+  8ce4a2 pop r15
+  8ce4a4 pop r14
+  8ce4a6 pop r12
+  8ce4a8 pop rdi
+  8ce4a9 pop rsi
+  8ce4aa pop rbx
+  8ce4ab pop rbp
+  8ce4ac ret
+  8ce4ad call 0x138f6fd30
+  8ce4b3 call 0x138f6fd30
+  8ce4b9 call 0x138f6fd30
+  8ce4bf call 0x138f6fd30
+  8ce4c5 call 0x138f6fd30
+code authorization requested 0x8cef20
+  8cef20 mov qword ptr [rsp + 0x20], rbx
+  8cef25 push rbp
+  8cef26 push rsi
+  8cef27 push r14
+  8cef29 sub rsp, 0xb0
+  8cef30 xor ebp, ebp
+  8cef32 mov qword ptr [rsp + 0xd0], rdi
+  8cef3a mov esi, ebp
+  8cef3c lea r14, [rip + 0x89a7f5] ; 'char'
+  8cef43 mov rbx, rcx
+  8cef46 nop word ptr [rax + rax]
+  8cef50 cmp byte ptr [rbx + 0x1d8], bpl
+  8cef57 jne 0x1388cf106
+  8cef5d mov rax, qword ptr [rbx + 0x280]
+  8cef64 lea rdx, [rip + 0x873ccb] ; 0x1142c36
+  8cef6b test rax, rax
+  8cef6e mov qword ptr [rsp + 0xe0], rbp
+  8cef76 lea rcx, [rsp + 0xe0]
+  8cef7e cmovne rdx, rax
+  8cef82 call 0x138cbad90
+  8cef87 mov rax, qword ptr [rbx + 0x280]
+  8cef8e test rax, rax
+  8cef91 je 0x1388cef9c
+  8cef93 cmp byte ptr [rax], bpl
+  8cef96 jne 0x1388cf0b9
+  8cef9c mov rax, qword ptr [rbx + 0x278]
+  8cefa3 lea rdx, [rip + 0x873c8c] ; 0x1142c36
+  8cefaa test rax, rax
+  8cefad lea rcx, [rsp + 0x30]
+  8cefb2 mov r8d, 0x80
+  8cefb8 cmovne rdx, rax
+  8cefbc call qword ptr [rip + 0x86988e] ; 0x1138850
+  8cefc2 mov rcx, qword ptr [rip + 0xe8657f] ; 0x1755548
+  8cefc9 mov rcx, qword ptr [rcx + 0x1070]
+  8cefd0 call 0x1388e5260
+  8cefd5 mov edx, 0x10c8f3
+  8cefda lea rcx, [rip + 0xa08fb7] ; 'RemoteDeviceAuthorizationRequested_t'
+  8cefe1 mov rdi, rax
+  8cefe4 call 0x13894c470
+  8cefe9 test al, al
+  8cefeb je 0x1388cf013
+  8cefed mov dword ptr [rsp + 0x28], 0x80
+  8ceff5 lea r9, [rip + 0xa08f8c] ; 'm_szDeviceName'
+  8ceffc xor edx, edx
+  8ceffe mov qword ptr [rsp + 0x20], r14
+  8cf003 mov r8d, 0x1
+  8cf009 lea rcx, [rsp + 0x30]
+  8cf00e call 0x13894d290
+  8cf013 mov r9d, 0x80
+  8cf019 mov dword ptr [rsp + 0x20], ebp
+  8cf01d lea r8, [rsp + 0x30]
+  8cf022 mov edx, 0x10c8f3
+  8cf027 mov rcx, rdi
+  8cf02a call 0x1384d3cb0
+  8cf02f mov rdx, qword ptr [rbx + 0x1c8]
+  8cf036 test rdx, rdx
+  8cf039 je 0x1388cf055
+  8cf03b mov rax, qword ptr [rip + 0x869386] ; 0x11383c8
+  8cf042 xor r8d, r8d
+  8cf045 mov rcx, qword ptr [rax]
+  8cf048 mov rax, qword ptr [rcx]
+  8cf04b call qword ptr [rax + 0x38]
+  8cf04e mov qword ptr [rbx + 0x1c8], rbp
+  8cf055 mov rcx, qword ptr [rip + 0xe864ec] ; 0x1755548
+  8cf05c mov r9d, 0x493e0
+  8cf062 mov rdx, qword ptr [rbx + 0x20]
+  8cf066 mov r8d, 0x6
+  8cf06c mov rcx, qword ptr [rcx + 0x1070]
+  8cf073 call 0x1388d8fc0
+  8cf078 mov r9, -0x1
+  8cf07f lea rdx, [rip + 0xa09e52] ; 'CBaseRemoteClientJob::BYieldingWaitforUI'
+  8cf086 xor r8d, r8d
+  8cf089 mov rcx, rbx
+  8cf08c call 0x138ccfc30
+  8cf091 test al, al
+  8cf093 je 0x1388cf156
+  8cf099 mov rdx, qword ptr [rbx + 0x1c8]
+  8cf0a0 cmp byte ptr [rdx], bpl
+  8cf0a3 je 0x1388cf14e
+  8cf0a9 inc rdx
+  8cf0ac lea rcx, [rsp + 0xe0]
+  8cf0b4 call 0x138cbad90
+  8cf0b9 lea rdx, [rsp + 0xe0]
+  8cf0c1 mov rcx, rbx
+  8cf0c4 cmp dword ptr [rbx + 0x25c], ebp
+  8cf0ca jle 0x1388cf0d3
+  8cf0cc call 0x1388c9730
+  8cf0d1 jmp 0x1388cf0d8
+  8cf0d3 call 0x1388c9320
+  8cf0d8 test al, al
+  8cf0da jne 0x1388cf1cf
+  8cf0e0 mov rax, qword ptr [rip + 0x8692e1] ; 0x11383c8
+  8cf0e7 xor r8d, r8d
+  8cf0ea mov rdx, qword ptr [rsp + 0xe0]
+  8cf0f2 mov rcx, qword ptr [rax]
+  8cf0f5 mov rax, qword ptr [rcx]
+  8cf0f8 call qword ptr [rax + 0x38]
+  8cf0fb inc esi
+  8cf0fd cmp esi, 0x3
+  8cf100 jl 0x1388cef50
+  8cf106 mov rdx, qword ptr [rbx + 0x1c0]
+  8cf10d lea r8, [rbx + 0x1e0]
+  8cf114 mov rcx, qword ptr [rbx + 0x1d0]
+  8cf11b mov r9d, 0x1
+  8cf121 mov qword ptr [rsp + 0x28], rbp
+  8cf126 mov qword ptr [rsp + 0x20], rbp
+  8cf12b call 0x1388f1900
+  8cf130 mov rdi, qword ptr [rsp + 0xd0]
+  8cf138 mov al, 0x1
+  8cf13a mov rbx, qword ptr [rsp + 0xe8]
+  8cf142 add rsp, 0xb0
+  8cf149 pop r14
+  8cf14b pop rsi
+  8cf14c pop rbp
+  8cf14d ret
+  8cf14e mov r9d, 0x1
+  8cf154 jmp 0x1388cf1ab
+  8cf156 mov rcx, qword ptr [rip + 0xe863eb] ; 0x1755548
+  8cf15d mov rcx, qword ptr [rcx + 0x1070]
+  8cf164 call 0x1388e5260
+  8cf169 mov edx, 0x10c8f4
+  8cf16e lea rcx, [rip + 0xa08e4b] ; 'RemoteDeviceAuthorizationCancelled_t'
+  8cf175 mov rdi, rax
+  8cf178 call 0x13894c470
+  8cf17d mov r9d, 0x1
+  8cf183 mov dword ptr [rsp + 0x20], ebp
+  8cf187 lea r8, [rsp + 0xd8]
+  8cf18f mov edx, 0x10c8f4
+  8cf194 mov rcx, rdi
+  8cf197 call 0x1384d3cb0
+  8cf19c cmp byte ptr [rbx + 0x1d8], bpl
+  8cf1a3 jne 0x1388cf1cf
+  8cf1a5 mov r9d, 0x6
+  8cf1ab mov rdx, qword ptr [rbx + 0x1c0]
+  8cf1b2 lea r8, [rbx + 0x1e0]
+  8cf1b9 mov rcx, qword ptr [rbx + 0x1d0]
+  8cf1c0 mov qword ptr [rsp + 0x28], rbp
+  8cf1c5 mov qword ptr [rsp + 0x20], rbp
+  8cf1ca call 0x1388f1900
+  8cf1cf mov rax, qword ptr [rip + 0x8691f2] ; 0x11383c8
+  8cf1d6 xor r8d, r8d
+  8cf1d9 mov rdx, qword ptr [rsp + 0xe0]
+  8cf1e1 mov rcx, qword ptr [rax]
+  8cf1e4 mov rax, qword ptr [rcx]
+  8cf1e7 call qword ptr [rax + 0x38]
+  8cf1ea jmp 0x1388cf130
+code authorization requested 0x8cf22b
+  8cf22b mov qword ptr [rsp + 0x140], rsi
+  8cf233 lea rcx, [rsp + 0x78]
+  8cf238 call 0x1383ccac0
+  8cf23d lea rax, [rip + 0x91f554] ; 0x11ee798
+  8cf244 xor edx, edx
+  8cf246 lea rcx, [rsp + 0x30]
+  8cf24b mov qword ptr [rsp + 0x78], rax
+  8cf250 call 0x1383ccaa0
+  8cf255 or dword ptr [rsp + 0x40], 0x1
+  8cf25a lea rax, [rip + 0x91f497] ; 0x11ee6f8
+  8cf261 mov qword ptr [rsp + 0x30], rax
+  8cf266 lea rcx, [rbx + 0xcb0]
+  8cf26d mov eax, dword ptr [rdi + 0x1d0]
+  8cf273 lea r9, [rsp + 0x78]
+  8cf278 mov dword ptr [rsp + 0x48], eax
+  8cf27c lea r8, [rsp + 0x30]
+  8cf281 mov rax, qword ptr [rcx]
+  8cf284 lea rdx, [rip + 0xa08dd5] ; 'RemoteClient.GetPairingInfo#1'
+  8cf28b xor esi, esi
+  8cf28d mov qword ptr [rsp + 0x20], rsi
+  8cf292 call qword ptr [rax + 0x20]
+  8cf295 test al, al
+  8cf297 je 0x1388cf3a8
+  8cf29d xor edx, edx
+  8cf29f lea rcx, [rbp - 0x50]
+  8cf2a3 call 0x1383bbbe0
+  8cf2a8 mov rdx, qword ptr [rbp - 0x70]
+  8cf2ac lea rax, [rip + 0x91bf2d] ; 0x11eb1e0
+  8cf2b3 and rdx, -0x2
+  8cf2b7 mov qword ptr [rbp - 0x50], rax
+  8cf2bb cmp qword ptr [rdx + 0x18], 0xf
+  8cf2c0 mov r8d, dword ptr [rdx + 0x10]
+  8cf2c4 jbe 0x1388cf2c9
+  8cf2c6 mov rdx, qword ptr [rdx]
+  8cf2c9 lea rcx, [rbp - 0x50]
+  8cf2cd call 0x138bac380
+  8cf2d2 test al, al
+  8cf2d4 jne 0x1388cf2fe
+  8cf2d6 mov rcx, qword ptr [rip + 0xe8626b] ; 0x1755548
+  8cf2dd lea rdx, [rip + 0xa0b52c] ; "Couldn't parse CMsgRemoteDeviceAuthorizationRequest from pairing info"
+  8cf2e4 mov rcx, qword ptr [rcx + 0x1070]
+  8cf2eb call 0x1388e8710
+  8cf2f0 lea rcx, [rbp - 0x50]
+  8cf2f4 call 0x1383bc300
+  8cf2f9 jmp 0x1388cf431
+  8cf2fe mov r8d, dword ptr [rdi + 0x1d0]
+  8cf305 lea rdx, [rip + 0xa0a338] ; '%4.4u'
+  8cf30c lea rcx, [rbp + 0x48]
+  8cf310 mov qword ptr [rbp + 0x48], rsi
+  8cf314 call 0x138cb9a50
+  8cf319 mov rax, qword ptr [rip + 0xe86228] ; 0x1755548
+  8cf320 lea rdx, [rip + 0x87390f] ; 0x1142c36
+  8cf327 mov r9, qword ptr [rbp - 0x60]
+  8cf32b lea r8, [rsp + 0x50]
+  8cf330 xorps xmm0, xmm0
+  8cf333 mov rcx, qword ptr [rax + 0x1070]
+  8cf33a mov rax, qword ptr [rbp + 0x48]
+  8cf33e add rcx, 0xa38
+  8cf345 test rax, rax
+  8cf348 mov dword ptr [rsp + 0x64], esi
+  8cf34c movups xmmword ptr [rsp + 0x54], xmm0
+  8cf351 cmovne rdx, rax
+  8cf355 mov dword ptr [rsp + 0x68], 0x3
+  8cf35d mov rax, qword ptr [rbp - 0x68]
+  8cf361 mov qword ptr [rsp + 0x70], rax
+  8cf366 lea rax, [rbp - 0x50]
+  8cf36a mov qword ptr [rsp + 0x28], rax
+  8cf36f mov qword ptr [rsp + 0x20], rdx
+  8cf374 xor edx, edx
+  8cf376 mov dword ptr [rsp + 0x50], 0x2
+  8cf37e call 0x1388ee480
+  8cf383 mov rax, qword ptr [rip + 0x86903e] ; 0x11383c8
+  8cf38a xor r8d, r8d
+  8cf38d mov rdx, qword ptr [rbp + 0x48]
+  8cf391 mov rcx, qword ptr [rax]
+  8cf394 mov rax, qword ptr [rcx]
+  8cf397 call qword ptr [rax + 0x38]
+  8cf39a lea rcx, [rbp - 0x50]
+  8cf39e call 0x1383bc300
+  8cf3a3 jmp 0x1388cf431
+  8cf3a8 mov r8d, 0x80
+  8cf3ae lea rdx, [rip + 0xa0b4a3] ; 'Steam Link'
+  8cf3b5 lea rcx, [rbp - 0x50]
+  8cf3b9 call qword ptr [rip + 0x869491] ; 0x1138850
+  8cf3bf mov rcx, qword ptr [rip + 0xe86182] ; 0x1755548
+  8cf3c6 mov rcx, qword ptr [rcx + 0x1070]
+  8cf3cd call 0x1388e5260
+  8cf3d2 mov edx, 0x10c8f3
+  8cf3d7 lea rcx, [rip + 0xa08bba] ; 'RemoteDeviceAuthorizationRequested_t'
+  8cf3de mov rbx, rax
+  8cf3e1 call 0x13894c470
+  8cf3e6 test al, al
+  8cf3e8 je 0x1388cf416
+  8cf3ea lea rax, [rip + 0x89a347] ; 'char'
+  8cf3f1 mov dword ptr [rsp + 0x28], 0x80
+  8cf3f9 lea r9, [rip + 0xa08b88] ; 'm_szDeviceName'
+  8cf400 mov qword ptr [rsp + 0x20], rax
+  8cf405 xor edx, edx
+  8cf407 lea rcx, [rbp - 0x50]
+  8cf40b mov r8d, 0x1
+  8cf411 call 0x13894d290
+  8cf416 mov r9d, 0x80
+  8cf41c mov dword ptr [rsp + 0x20], esi
+  8cf420 lea r8, [rbp - 0x50]
+  8cf424 mov edx, 0x10c8f3
+  8cf429 mov rcx, rbx
+  8cf42c call 0x1384d3cb0
+  8cf431 lea rcx, [rsp + 0x30]
+  8cf436 call 0x1383cd490
+  8cf43b lea rcx, [rsp + 0x78]
+  8cf440 call 0x1383cd4d0
+  8cf445 mov rsi, qword ptr [rsp + 0x140]
+code CRemoteDeviceJobStartStreaming timed out k_ERemoteClientWaitUIAudioPrepared 0x8cf9c0
+  8cf9c0 mov qword ptr [rsp + 0x8], rcx
+  8cf9c5 push rbp
+  8cf9c6 push rbx
+  8cf9c7 push rsi
+  8cf9c8 push rdi
+  8cf9c9 push r12
+  8cf9cb push r13
+  8cf9cd push r14
+  8cf9cf push r15
+  8cf9d1 sub rsp, 0x158
+  8cf9d8 lea rbp, [rsp + 0xb0]
+  8cf9e0 mov r13, rcx
+  8cf9e3 movaps xmmword ptr [rbp + 0x90], xmm6
+  8cf9ea mov rcx, qword ptr [rip + 0xe85b57] ; 0x1755548
+  8cf9f1 mov rsi, -0x1
+  8cf9f8 mov qword ptr [rbp + 0x8], rsi
+  8cf9fc xor r12b, r12b
+  8cf9ff mov word ptr [rbp + 0xf8], 0x0
+  8cfa08 xor bl, bl
+  8cfa0a mov rcx, qword ptr [rcx + 0x1070]
+  8cfa11 call 0x1388f9100
+  8cfa16 cmp eax, 0x1
+  8cfa19 je 0x1388cfaa9
+  8cfa1f mov edx, eax
+  8cfa21 sub edx, 0x12
+  8cfa24 je 0x1388cfa6e
+  8cfa26 sub edx, 0x3
+  8cfa29 je 0x1388cfa67
+  8cfa2b sub edx, 0x1
+  8cfa2e je 0x1388cfa60
+  8cfa30 cmp edx, 0x1
+  8cfa33 je 0x1388cfa59
+  8cfa35 mov rcx, qword ptr [rip + 0xe85b0c] ; 0x1755548
+  8cfa3c lea rdx, [rip + 0xa0ab05] ; "Streaming launch isn't available, unexpected reason %d"
+  8cfa43 mov r8d, eax
+  8cfa46 mov rcx, qword ptr [rcx + 0x1070]
+  8cfa4d call 0x1388e8710
+  8cfa52 mov eax, 0x3
+  8cfa57 jmp 0x1388cfa73
+  8cfa59 mov eax, 0x4
+  8cfa5e jmp 0x1388cfa73
+  8cfa60 mov eax, 0x9
+  8cfa65 jmp 0x1388cfa73
+  8cfa67 mov eax, 0x8
+  8cfa6c jmp 0x1388cfa73
+  8cfa6e mov eax, 0x2
+  8cfa73 mov dword ptr [rsp + 0x20], eax
+  8cfa77 mov r9d, dword ptr [r13 + 0x2c8]
+  8cfa7e lea rdx, [r13 + 0x260]
+  8cfa85 mov r8, qword ptr [r13 + 0x288]
+  8cfa8c mov rcx, qword ptr [r13 + 0x250]
+  8cfa93 call 0x1388f1d00
+  8cfa98 lea rcx, [rbp + 0xf8]
+  8cfa9f call 0x1388c8d70
+  8cfaa4 jmp 0x1388d0856
+  8cfaa9 movzx eax, byte ptr [r13 + 0x20b]
+  8cfab1 xor r15d, r15d
+  8cfab4 test eax, eax
+  8cfab6 je 0x1388cfb35
+  8cfab8 sub eax, 0x1
+  8cfabb je 0x1388cfb16
+  8cfabd sub eax, 0x1
+  8cfac0 je 0x1388cfaea
+  8cfac2 cmp eax, 0x1
+  8cfac5 jne 0x1388cfbd3
+  8cfacb test dword ptr [r13 + 0x208], 0xffffff
+  8cfad6 jne 0x1388cfbd3
+  8cfadc cmp dword ptr [r13 + 0x20c], r15d
+  8cfae3 jl 0x1388cfb46
+  8cfae5 jmp 0x1388cfbd3
+  8cfaea test dword ptr [r13 + 0x208], 0xffffff
+  8cfaf5 jne 0x1388cfbd3
+  8cfafb mov eax, dword ptr [r13 + 0x20c]
+  8cfb02 test eax, eax
+  8cfb04 jns 0x1388cfbd3
+  8cfb0a cmp eax, 0x80001388
+  8cfb0f jae 0x1388cfb46
+  8cfb11 jmp 0x1388cfbd3
+  8cfb16 test dword ptr [r13 + 0x208], 0xffffff
+  8cfb21 je 0x1388cfbd3
+  8cfb27 cmp dword ptr [r13 + 0x20c], r15d
+  8cfb2e jl 0x1388cfb46
+  8cfb30 jmp 0x1388cfbd3
+  8cfb35 test dword ptr [r13 + 0x208], 0xffffff
+  8cfb40 je 0x1388cfbd3
+  8cfb46 mov dword ptr [r13 + 0x2cc], 0x1
+  8cfb51 mov rcx, qword ptr [rip + 0xe859f0] ; 0x1755548
+  8cfb58 mov rcx, qword ptr [rcx + 0x1070]
+  8cfb5f call 0x1388e5260
+  8cfb64 mov r10, rax
+  8cfb67 mov ecx, r15d
+  8cfb6a movsxd r9, dword ptr [rax + 0x24d8]
+  8cfb71 test r9d, r9d
+  8cfb74 jle 0x1388cfbd3
+  8cfb76 mov rdi, qword ptr [r13 + 0x208]
+  8cfb7d mov r8, r15
+  8cfb80 mov rdx, r15
+  8cfb83 cmp ecx, r9d
+  8cfb86 jae 0x1388cfb96
+  8cfb88 mov rax, qword ptr [r10 + 0x24c8]
+  8cfb8f mov rax, qword ptr [rax + rdx + 0x8]
+  8cfb94 jmp 0x1388cfbb4
+  8cfb96 mov byte ptr [rbp + 0x103], bl
+  8cfb9c and dword ptr [rbp + 0x100], 0xff000000
+  8cfba6 mov dword ptr [rbp + 0x104], r15d
+  8cfbad mov rax, qword ptr [rbp + 0x100]
+  8cfbb4 cmp rax, rdi
+  8cfbb7 je 0x1388cfbcc
+  8cfbb9 inc ecx
+  8cfbbb inc r8
+  8cfbbe add rdx, 0x330
+  8cfbc5 cmp r8, r9
+  8cfbc8 jl 0x1388cfb83
+  8cfbca jmp 0x1388cfbd3
+  8cfbcc mov dword ptr [r13 + 0x2cc], r15d
+  8cfbd3 call qword ptr [rip + 0x868c6f] ; 0x1138848
+  8cfbd9 mov rdx, qword ptr [rip + 0xe816c0] ; 0x17512a0
+  8cfbe0 mov rcx, qword ptr [rax]
+  8cfbe3 mov r8, qword ptr [rcx + 0x40]
+  8cfbe7 mov rcx, rax
+  8cfbea call r8
+  8cfbed test eax, eax
+  8cfbef jne 0x1388cfce2
+  8cfbf5 movzx eax, byte ptr [r13 + 0x21b]
+  8cfbfd lea r8, [rbp + 0x100]
+  8cfc04 mov rcx, qword ptr [rip + 0xe8593d] ; 0x1755548
+  8cfc0b mov r9d, 0x2
+  8cfc11 mov byte ptr [rbp + 0x100], al
+  8cfc17 mov edx, 0x10c8f5
+  8cfc1c movzx eax, byte ptr [r13 + 0x21a]
+  8cfc24 mov byte ptr [rbp + 0x101], al
+  8cfc2a mov dword ptr [rsp + 0x20], r15d
+  8cfc2f call 0x138957f20
+  8cfc34 mov rdx, qword ptr [r13 + 0x1c8]
+  8cfc3b test rdx, rdx
+  8cfc3e je 0x1388cfc5a
+  8cfc40 mov rax, qword ptr [rip + 0x868781] ; 0x11383c8
+  8cfc47 xor r8d, r8d
+  8cfc4a mov rcx, qword ptr [rax]
+  8cfc4d mov rax, qword ptr [rcx]
+  8cfc50 call qword ptr [rax + 0x38]
+  8cfc53 mov qword ptr [r13 + 0x1c8], r15
+  8cfc5a mov rcx, qword ptr [rip + 0xe858e7] ; 0x1755548
+  8cfc61 mov r9d, 0x7530
+  8cfc67 mov rdx, qword ptr [r13 + 0x20]
+  8cfc6b mov r8d, 0x9
+  8cfc71 mov rcx, qword ptr [rcx + 0x1070]
+  8cfc78 call 0x1388d8fc0
+  8cfc7d mov r9, rsi
+  8cfc80 lea rdx, [rip + 0xa09251] ; 'CBaseRemoteClientJob::BYieldingWaitforUI'
+  8cfc87 xor r8d, r8d
+  8cfc8a mov rcx, r13
+  8cfc8d call 0x138ccfc30
+  8cfc92 test al, al
+  8cfc94 je 0x1388cfcae
+  8cfc96 mov rax, qword ptr [r13 + 0x1c8]
+  8cfc9d cmp byte ptr [rax], bl
+  8cfc9f jne 0x1388cfce2
+  8cfca1 mov dword ptr [rsp + 0x20], 0x7
+  8cfca9 jmp 0x1388cfa77
+  8cfcae cmp byte ptr [r13 + 0x258], bl
+  8cfcb5 jne 0x1388d082a
+  8cfcbb mov rcx, qword ptr [rip + 0xe85886] ; 0x1755548
+  8cfcc2 lea rdx, [rip + 0xa0a8b7] ; 'CRemoteDeviceJobStartStreaming timed out k_ERemoteClientWaitUIDriverInstallation'
+  8cfcc9 mov rcx, qword ptr [rcx + 0x1070]
+  8cfcd0 call 0x1388e8710
+  8cfcd5 mov dword ptr [rsp + 0x20], 0x3
+  8cfcdd jmp 0x1388cfa77
+  8cfce2 cmp dword ptr [r13 + 0x214], 0x1
+  8cfcea jne 0x1388cfd01
+  8cfcec mov rcx, qword ptr [rip + 0xe85855] ; 0x1755548
+  8cfcf3 mov rcx, qword ptr [rcx + 0x1070]
+  8cfcfa call 0x1388e6bc0
+  8cfcff mov bl, 0x1
+  8cfd01 mov rax, qword ptr [rip + 0xe85840] ; 0x1755548
+  8cfd08 mov rdx, qword ptr [r13 + 0x288]
+  8cfd0f mov rcx, qword ptr [rax + 0x1070]
+  8cfd16 mov rax, qword ptr [rcx + 0x8]
+  8cfd1a add rcx, 0x8
+  8cfd1e call qword ptr [rax + 0x1a0]
+  8cfd24 mov r14d, 0x3
+  8cfd2a mov edi, eax
+  8cfd2c mov dword ptr [rbp + 0x100], r14d
+  8cfd33 test eax, eax
+  8cfd35 je 0x1388cfdce
+  8cfd3b mov rcx, qword ptr [rip + 0xe85806] ; 0x1755548
+  8cfd42 mov edx, eax
+  8cfd44 mov rcx, qword ptr [rcx + 0x1070]
+  8cfd4b add rcx, 0x8
+  8cfd4f mov r8, qword ptr [rcx]
+  8cfd52 call qword ptr [r8 + 0x220]
+  8cfd59 nop dword ptr [rax]
+  8cfd60 mov rdx, qword ptr [r13 + 0x1c8]
+  8cfd67 test rdx, rdx
+  8cfd6a je 0x1388cfd86
+  8cfd6c mov rax, qword ptr [rip + 0x868655] ; 0x11383c8
+  8cfd73 xor r8d, r8d
+  8cfd76 mov rcx, qword ptr [rax]
+  8cfd79 mov rax, qword ptr [rcx]
+  8cfd7c call qword ptr [rax + 0x38]
+  8cfd7f mov qword ptr [r13 + 0x1c8], r15
+  8cfd86 mov rcx, qword ptr [rip + 0xe857bb] ; 0x1755548
+  8cfd8d mov r9d, 0x7530
+  8cfd93 mov rdx, qword ptr [r13 + 0x20]
+  8cfd97 mov r8d, r14d
+  8cfd9a mov rcx, qword ptr [rcx + 0x1070]
+  8cfda1 call 0x1388d8fc0
+  8cfda6 mov r9, rsi
+  8cfda9 lea rdx, [rip + 0xa09128] ; 'CBaseRemoteClientJob::BYieldingWaitforUI'
+  8cfdb0 xor r8d, r8d
+  8cfdb3 mov rcx, r13
+  8cfdb6 call 0x138ccfc30
+  8cfdbb test al, al
+  8cfdbd je 0x1388cff15
+  8cfdc3 mov rax, qword ptr [r13 + 0x1c8]
+  8cfdca cmp dword ptr [rax], edi
+  8cfdcc jne 0x1388cfd60
+  8cfdce cmp byte ptr [r13 + 0x21a], r12b
+  8cfdd5 je 0x1388cff67
+  8cfddb mov r15, qword ptr [rip + 0xe85766] ; 0x1755548
+  8cfde2 lea r9, [rbp]
+  8cfde6 mov eax, dword ptr [r13 + 0x228]
+  8cfded mov rcx, r15
+  8cfdf0 mov dword ptr [rsp + 0x30], 0x0
+  8cfdf8 xor edx, edx
+  8cfdfa mov byte ptr [rsp + 0x28], 0x1
+  8cfdff mov r8d, 0x10c8f7
+  8cfe05 mov dword ptr [rbp], eax
+  8cfe08 mov dword ptr [rsp + 0x20], 0x4
+  8cfe10 call 0x138958300
+  8cfe15 xor esi, esi
+  8cfe17 cmp dword ptr [r15 + 0xcf0], esi
+  8cfe1e jle 0x1388cfe51
+  8cfe20 xor edi, edi
+  8cfe22 mov rcx, qword ptr [r15 + 0xce0]
+  8cfe29 lea r8, [rbp]
+  8cfe2d mov r9d, 0x4
+  8cfe33 mov edx, 0x10c8f7
+  8cfe38 mov rcx, qword ptr [rdi + rcx + 0x8]
+  8cfe3d call 0x1384d3730
+  8cfe42 inc esi
+  8cfe44 lea rdi, [rdi + 0x10]
+  8cfe48 cmp esi, dword ptr [r15 + 0xcf0]
+  8cfe4f jl 0x1388cfe22
+  8cfe51 mov rdx, qword ptr [r13 + 0x1c8]
+  8cfe58 mov byte ptr [rbp + 0xf8], 0x1
+  8cfe5f test rdx, rdx
+  8cfe62 je 0x1388cfe82
+  8cfe64 mov rax, qword ptr [rip + 0x86855d] ; 0x11383c8
+  8cfe6b xor r8d, r8d
+  8cfe6e mov rcx, qword ptr [rax]
+  8cfe71 mov rax, qword ptr [rcx]
+  8cfe74 call qword ptr [rax + 0x38]
+  8cfe77 mov qword ptr [r13 + 0x1c8], 0x0
+  8cfe82 mov rcx, qword ptr [rip + 0xe856bf] ; 0x1755548
+  8cfe89 mov r9d, 0x7530
+  8cfe8f mov rdx, qword ptr [r13 + 0x20]
+  8cfe93 xor r8d, r8d
+  8cfe96 mov rcx, qword ptr [rcx + 0x1070]
+  8cfe9d call 0x1388d8fc0
+  8cfea2 mov r9, -0x1
+  8cfea9 lea rdx, [rip + 0xa09028] ; 'CBaseRemoteClientJob::BYieldingWaitforUI'
+  8cfeb0 xor r8d, r8d
+  8cfeb3 mov rcx, r13
+  8cfeb6 call 0x138ccfc30
+  8cfebb test al, al
+  8cfebd jne 0x1388cff67
+  8cfec3 cmp byte ptr [r13 + 0x258], r12b
+  8cfeca jne 0x1388d080f
+  8cfed0 mov rcx, qword ptr [rip + 0xe85671] ; 0x1755548
+  8cfed7 lea rdx, [rip + 0xa0a752] ; 'CRemoteDeviceJobStartStreaming timed out k_ERemoteClientWaitUIAudioPrepared'
+  8cfede mov rcx, qword ptr [rcx + 0x1070]
+  8cfee5 call 0x1388e8710
+  8cfeea mov r9d, dword ptr [r13 + 0x2c8]
+  8cfef1 lea rdx, [r13 + 0x260]
+  8cfef8 mov r8, qword ptr [r13 + 0x288]
+  8cfeff mov rcx, qword ptr [r13 + 0x250]
+  8cff06 mov dword ptr [rsp + 0x20], r14d
+  8cff0b call 0x1388f1d00
+  8cff10 jmp 0x1388d080f
+  8cff15 cmp byte ptr [r13 + 0x258], r12b
+  8cff1c jne 0x1388d0813
+  8cff22 mov rcx, qword ptr [rip + 0xe8561f] ; 0x1755548
+  8cff29 lea rdx, [rip + 0xa0a6b0] ; 'CRemoteDeviceJobStartStreaming timed out k_ERemoteClientWaitUIProcessStreamStop'
+  8cff30 mov rcx, qword ptr [rcx + 0x1070]
+  8cff37 call 0x1388e8710
+  8cff3c mov dword ptr [rsp + 0x20], r14d
+  8cff41 mov r9d, dword ptr [r13 + 0x2c8]
+  8cff48 lea rdx, [r13 + 0x260]
+  8cff4f mov r8, qword ptr [r13 + 0x288]
+  8cff56 mov rcx, qword ptr [r13 + 0x250]
+  8cff5d call 0x1388f1d00
+  8cff62 jmp 0x1388d0813
+  8cff67 movzx eax, byte ptr [r13 + 0x20b]
+  8cff6f test eax, eax
+  8cff71 je 0x1388d009e
+  8cff77 sub eax, 0x1
+  8cff7a je 0x1388d0088
+  8cff80 sub eax, 0x1
+  8cff83 je 0x1388d005c
+  8cff89 cmp eax, 0x1
+  8cff8c jne 0x1388cffa9
+  8cff8e test dword ptr [r13 + 0x208], 0xffffff
+  8cff99 jne 0x1388cffa9
+  8cff9b cmp dword ptr [r13 + 0x20c], 0x0
+  8cffa3 jl 0x1388d00af
+  8cffa9 cmp byte ptr [r13 + 0x258], r12b
+  8cffb0 jne 0x1388d080f
+  8cffb6 mov edx, 0x10
+  8cffbb lea rcx, [rbp + 0x78]
+  8cffbf call 0x138ce6440
+  8cffc4 mov rax, qword ptr [rip + 0xe8557d] ; 0x1755548
+  8cffcb lea rcx, [rbp + 0x20]
+  8cffcf mov qword ptr [rsp + 0x30], rcx
+  8cffd4 lea rdi, [r13 + 0x260]
+  8cffdb lea rcx, [rbp + 0x108]
+  8cffe2 xor r14d, r14d
+  8cffe5 mov qword ptr [rsp + 0x28], rcx
+  8cffea lea r8, [r13 + 0x2a8]
+  8cfff1 mov qword ptr [rbp + 0x20], r14
+  8cfff5 lea r9, [rbp + 0x78]
+  8cfff9 mov rcx, qword ptr [rax + 0x1070]
+  8d0000 mov rdx, rdi
+  8d0003 mov dword ptr [rsp + 0x20], 0x10
+  8d000b call 0x1388dd4c0
+  8d0010 test al, al
+  8d0012 jne 0x1388d03d8
+  8d0018 mov rcx, qword ptr [rip + 0xe85529] ; 0x1755548
+  8d001f lea rdx, [rip + 0xa0a6da] ; "CRemoteDeviceJobStartStreaming couldn't get stream transport"
+  8d0026 mov rcx, qword ptr [rcx + 0x1070]
+  8d002d call 0x1388e8710
+  8d0032 mov r9d, dword ptr [r13 + 0x2c8]
+  8d0039 mov rdx, rdi
+  8d003c mov r8, qword ptr [r13 + 0x288]
+  8d0043 mov rcx, qword ptr [r13 + 0x250]
+  8d004a mov dword ptr [rsp + 0x20], 0xc
+  8d0052 call 0x1388f1d00
+  8d0057 jmp 0x1388d07f8
+  8d005c test dword ptr [r13 + 0x208], 0xffffff
+  8d0067 jne 0x1388cffa9
+  8d006d mov eax, dword ptr [r13 + 0x20c]
+  8d0074 test eax, eax
+  8d0076 jns 0x1388cffa9
+  8d007c cmp eax, 0x80001388
+  8d0081 jae 0x1388d00af
+  8d0083 jmp 0x1388cffa9
+  8d0088 test dword ptr [r13 + 0x208], 0xffffff
+  8d0093 je 0x1388cffa9
+  8d0099 jmp 0x1388cff9b
+  8d009e test dword ptr [r13 + 0x208], 0xffffff
+  8d00a9 je 0x1388cffa9
+  8d00af cmp dword ptr [r13 + 0x2cc], 0x0
+  8d00b7 je 0x1388cffa9
+  8d00bd mov rsi, qword ptr [r13 + 0x20]
+  8d00c1 lea r8, [r13 + 0x230]
+  8d00c8 mov rcx, qword ptr [rip + 0xe85479] ; 0x1755548
+  8d00cf mov rdx, rsi
+  8d00d2 mov qword ptr [rbp + 0x8], rsi
+  8d00d6 mov rcx, qword ptr [rcx + 0x1070]
+  8d00dd call 0x1388d9140
+  8d00e2 xor edi, edi
+  8d00e4 mov rcx, r13
+  8d00e7 mov r15d, edi
+  8d00ea call 0x1388d2cf0
+  8d00ef mov ecx, dword ptr [r13 + 0x2cc]
+  8d00f6 test ecx, ecx
+  8d00f8 je 0x1388d03a8
+  8d00fe movss xmm6, dword ptr [rip + 0x872992] ; 0x1142a98
+  8d0106 cmp ecx, 0x4
+  8d0109 je 0x1388d03a4
+  8d010f cmp byte ptr [r13 + 0x258], r12b
+  8d0116 jne 0x1388d03a4
+  8d011c sub ecx, 0x1
+  8d011f je 0x1388d0201
+  8d0125 sub ecx, 0x1
+  8d0128 je 0x1388d02a4
+  8d012e cmp ecx, 0x1
+  8d0131 jne 0x1388d0395
+  8d0137 mov rdx, qword ptr [r13 + 0x1c8]
+  8d013e test rdx, rdx
+  8d0141 je 0x1388d015d
+  8d0143 mov rax, qword ptr [rip + 0x86827e] ; 0x11383c8
+  8d014a xor r8d, r8d
+  8d014d mov rcx, qword ptr [rax]
+  8d0150 mov rax, qword ptr [rcx]
+  8d0153 call qword ptr [rax + 0x38]
+  8d0156 mov qword ptr [r13 + 0x1c8], rdi
+  8d015d mov rcx, qword ptr [rip + 0xe853e4] ; 0x1755548
+  8d0164 mov r9d, 0x3e8
+  8d016a mov rdx, qword ptr [r13 + 0x20]
+  8d016e mov r8d, 0xa
+  8d0174 mov rcx, qword ptr [rcx + 0x1070]
+  8d017b call 0x1388d8fc0
+  8d0180 mov r9, -0x1
+  8d0187 lea rdx, [rip + 0xa08d4a] ; 'CBaseRemoteClientJob::BYieldingWaitforUI'
+  8d018e xor r8d, r8d
+  8d0191 mov rcx, r13
+  8d0194 call 0x138ccfc30
+  8d0199 test al, al
+  8d019b je 0x1388d0395
+  8d01a1 mov rax, qword ptr [r13 + 0x1c8]
+  8d01a8 mov r8d, dword ptr [rax]
+  8d01ab test r8d, r8d
+  8d01ae jne 0x1388d01e7
+  8d01b0 mov r9d, dword ptr [r13 + 0x2c8]
+  8d01b7 lea rdx, [r13 + 0x260]
+  8d01be mov r8, qword ptr [r13 + 0x288]
+  8d01c5 mov rcx, qword ptr [r13 + 0x250]
+  8d01cc movss dword ptr [rsp + 0x20], xmm6
+  8d01d2 call 0x1388f1e70
+  8d01d7 mov dword ptr [r13 + 0x2cc], 0x1
+  8d01e2 jmp 0x1388d0395
+  8d01e7 mov rcx, qword ptr [rip + 0xe8535a] ; 0x1755548
+  8d01ee lea rdx, [rip + 0xa0a4cb] ; 'CRemoteDeviceJobStartStreaming application update failed: %d'
+  8d01f5 mov rcx, qword ptr [rcx + 0x1070]
+  8d01fc jmp 0x1388d0385
+  8d0201 mov rax, qword ptr [r13 + 0x288]
+  8d0208 lea r9, [rbp + 0x30]
+  8d020c mov r14, qword ptr [rip + 0xe85335] ; 0x1755548
+  8d0213 xor edx, edx
+  8d0215 mov qword ptr [rbp + 0x38], rax
+  8d0219 mov r8d, 0x10c8e5
+  8d021f mov rax, qword ptr [r13 + 0x208]
+  8d0226 mov rcx, r14
+  8d0229 mov qword ptr [rbp + 0x40], rax
+  8d022d mov eax, dword ptr [r13 + 0x214]
+  8d0234 mov dword ptr [rsp + 0x30], edi
+  8d0238 mov byte ptr [rsp + 0x28], 0x1
+  8d023d mov dword ptr [rbp + 0x48], eax
+  8d0240 mov qword ptr [rbp + 0x30], rdi
+  8d0244 mov dword ptr [rbp + 0x4c], r15d
+  8d0248 mov dword ptr [rsp + 0x20], 0x20
+  8d0250 call 0x138958300
+  8d0255 cmp dword ptr [r14 + 0xcf0], 0x0
+  8d025d mov esi, edi
+  8d025f jle 0x1388d0292
+  8d0261 mov rcx, qword ptr [r14 + 0xce0]
+  8d0268 lea r8, [rbp + 0x30]
+  8d026c mov r9d, 0x20
+  8d0272 mov edx, 0x10c8e5
+  8d0277 mov rcx, qword ptr [rcx + rdi + 0x8]
+  8d027c call 0x1384d3730
+  8d0281 inc esi
+  8d0283 lea rdi, [rdi + 0x10]
+  8d0287 cmp esi, dword ptr [r14 + 0xcf0]
+  8d028e jl 0x1388d0261
+  8d0290 xor edi, edi
+  8d0292 mov r14d, dword ptr [rbp + 0x100]
+  8d0299 mov dword ptr [r13 + 0x2cc], 0x2
+  8d02a4 mov rdx, qword ptr [r13 + 0x1c8]
+  8d02ab test rdx, rdx
+  8d02ae je 0x1388d02ca
+  8d02b0 mov rax, qword ptr [rip + 0x868111] ; 0x11383c8
+  8d02b7 xor r8d, r8d
+  8d02ba mov rcx, qword ptr [rax]
+  8d02bd mov rax, qword ptr [rcx]
+  8d02c0 call qword ptr [rax + 0x38]
+  8d02c3 mov qword ptr [r13 + 0x1c8], rdi
+  8d02ca mov rcx, qword ptr [rip + 0xe85277] ; 0x1755548
+  8d02d1 mov r9d, 0xea60
+  8d02d7 mov rdx, qword ptr [r13 + 0x20]
+  8d02db mov r8d, 0x1
+  8d02e1 mov rcx, qword ptr [rcx + 0x1070]
+  8d02e8 call 0x1388d8fc0
+  8d02ed mov r9, -0x1
+  8d02f4 lea rdx, [rip + 0xa08bdd] ; 'CBaseRemoteClientJob::BYieldingWaitforUI'
+  8d02fb xor r8d, r8d
+  8d02fe mov rcx, r13
+  8d0301 call 0x138ccfc30
+  8d0306 test al, al
+  8d0308 je 0x1388d0367
+  8d030a mov rcx, qword ptr [r13 + 0x1c8]
+  8d0311 mov eax, dword ptr [rcx + 0x4]
+  8d0314 cmp eax, 0xa
+  8d0317 jne 0x1388d0322
+  8d0319 mov dword ptr [r13 + 0x2cc], r14d
+  8d0320 jmp 0x1388d0395
+  8d0322 cmp eax, 0x1
+  8d0325 jne 0x1388d0330
+  8d0327 mov dword ptr [r13 + 0x2cc], edi
+  8d032e jmp 0x1388d0395
+  8d0330 cmp eax, 0x4
+  8d0333 jne 0x1388d0349
+  8d0335 mov r15d, dword ptr [rcx + 0x110]
+  8d033c mov dword ptr [r13 + 0x2cc], 0x1
+  8d0347 jmp 0x1388d0395
+  8d0349 cmp eax, 0x10
+  8d034c je 0x1388d0395
+  8d034e mov rax, qword ptr [rip + 0xe851f3] ; 0x1755548
+  8d0355 mov r9, qword ptr [rax + 0x1070]
+  8d035c test rcx, rcx
+  8d035f je 0x1388d0375
+  8d0361 mov r8d, dword ptr [rcx + 0x4]
+  8d0365 jmp 0x1388d037b
+  8d0367 mov rax, qword ptr [rip + 0xe851da] ; 0x1755548
+  8d036e mov r9, qword ptr [rax + 0x1070]
+  8d0375 mov r8d, 0xffffffff
+  8d037b lea rdx, [rip + 0xa0a2fe] ; 'CRemoteDeviceJobStartStreaming application launch failed: %d'
+  8d0382 mov rcx, r9
+  8d0385 call 0x1388e8710
+  8d038a mov dword ptr [r13 + 0x2cc], 0x4
+  8d0395 mov ecx, dword ptr [r13 + 0x2cc]
+  8d039c test ecx, ecx
+  8d039e jne 0x1388d0106
+  8d03a4 mov rsi, qword ptr [rbp + 0x8]
+  8d03a8 mov rcx, r13
+  8d03ab call 0x1388d3270
+  8d03b0 cmp dword ptr [r13 + 0x2cc], 0x4
+  8d03b8 jne 0x1388cffa9
+  8d03be cmp byte ptr [r13 + 0x258], r12b
+  8d03c5 jne 0x1388d0813
+  8d03cb mov dword ptr [rsp + 0x20], 0xe
+  8d03d3 jmp 0x1388cff41
+  8d03d8 cmp dword ptr [rbp + 0x108], 0x4
+  8d03df mov qword ptr [rbp + 0x18], r14
+  8d03e3 jne 0x1388d0436
+  8d03e5 mov rax, qword ptr [rip + 0xe8515c] ; 0x1755548
+  8d03ec lea rdx, [rbp + 0x18]
+  8d03f0 mov rcx, qword ptr [rax + 0x1070]
+  8d03f7 call 0x1388dcec0
+  8d03fc test al, al
+  8d03fe jne 0x1388d0436
+  8d0400 mov rax, qword ptr [rip + 0xe85141] ; 0x1755548
+  8d0407 lea r8, [rip + 0x872828] ; 0x1142c36
+  8d040e lea rdx, [rip + 0xa09183] ; 'Failed to get SDR cert (%s)'
+  8d0415 mov rcx, qword ptr [rax + 0x1070]
+  8d041c mov rax, qword ptr [rbp + 0x18]
+  8d0420 test rax, rax
+  8d0423 cmovne r8, rax
+  8d0427 call 0x1388e8710
+  8d042c mov eax, 0xc
+  8d0431 jmp 0x1388d0692
+  8d0436 mov r10d, dword ptr [r13 + 0x240]
+  8d043d lea rdx, [rip + 0x8727f2] ; 0x1142c36
+  8d0444 mov r11d, dword ptr [r13 + 0x228]
+  8d044b mov rcx, rdx
+  8d044e mov edi, dword ptr [r13 + 0x224]
+  8d0455 mov r9, rdx
+  8d0458 mov esi, dword ptr [r13 + 0x220]
+  8d045f xorps xmm1, xmm1
+  8d0462 movzx r14d, byte ptr [r13 + 0x21b]
+  8d046a movzx r15d, byte ptr [r13 + 0x21a]
+  8d0472 movzx r12d, byte ptr [r13 + 0x219]
+  8d047a mov rax, qword ptr [rip + 0xe850c7] ; 0x1755548
+  8d0481 movaps xmmword ptr [rbp + 0x40], xmm1
+  8d0485 mov rax, qword ptr [rax + 0x1070]
+  8d048c mov qword ptr [rbp + 0x70], rax
+  8d0490 mov rax, qword ptr [rbp + 0x20]
+  8d0494 test rax, rax
+  8d0497 cmovne rcx, rax
+  8d049b mov qword ptr [rbp + 0x60], rcx
+  8d049f mov ecx, dword ptr [r13 + 0x2c0]
+  8d04a6 mov r13d, dword ptr [r13 + 0x2a0]
+  8d04ad mov dword ptr [rbp], ecx
+  8d04b0 mov rcx, qword ptr [rbp + 0xf0]
+  8d04b7 mov rax, qword ptr [rcx + 0x298]
+  8d04be movzx r8d, byte ptr [rcx + 0x2c4]
+  8d04c6 test rax, rax
+  8d04c9 cmovne r9, rax
+  8d04cd mov rax, qword ptr [rcx + 0x290]
+  8d04d4 test rax, rax
+  8d04d7 cmovne rdx, rax
+  8d04db mov rax, qword ptr [rcx + 0x208]
+  8d04e2 and dword ptr [rbp + 0x34], 0xff0fffff
+  8d04e9 mov qword ptr [rbp + 0x68], rax
+  8d04ed xor eax, eax
+  8d04ef mov byte ptr [rbp + 0x37], al
+  8d04f2 and dword ptr [rbp + 0x34], 0xfff00000
+  8d04f9 mov dword ptr [rbp + 0x30], eax
+  8d04fc mov qword ptr [rbp + 0x38], rax
+  8d0500 movups xmm0, xmmword ptr [rbp + 0x30]
+  8d0504 mov dword ptr [rbp + 0x50], eax
+  8d0507 lea rax, [rcx + 0x260]
+  8d050e mov rcx, qword ptr [rbp + 0x60]
+  8d0512 mov qword ptr [rsp + 0xa8], rcx
+  8d051a mov ecx, dword ptr [rbp + 0x108]
+  8d0520 mov dword ptr [rsp + 0xa0], ecx
+  8d0527 mov ecx, dword ptr [rbp]
+  8d052a mov dword ptr [rsp + 0x98], ecx
+  8d0531 lea rcx, [rbp + 0x78]
+  8d0535 mov dword ptr [rsp + 0x90], r10d
+  8d053d mov dword ptr [rsp + 0x88], r11d
+  8d0545 mov dword ptr [rsp + 0x80], edi
+  8d054c mov dword ptr [rsp + 0x78], esi
+  8d0550 mov byte ptr [rsp + 0x70], r14b
+  8d0555 mov byte ptr [rsp + 0x68], r15b
+  8d055a mov byte ptr [rsp + 0x60], r12b
+  8d055f mov dword ptr [rsp + 0x58], r13d
+  8d0564 mov r13, qword ptr [rbp + 0xf0]
+  8d056b mov qword ptr [rsp + 0x50], r9
+  8d0570 lea r9, [rbp + 0x30]
+  8d0574 mov qword ptr [rsp + 0x48], rdx
+  8d0579 xor edx, edx
+  8d057b mov dword ptr [rsp + 0x40], 0x10
+  8d0583 mov qword ptr [rsp + 0x38], rcx
+  8d0588 mov rcx, qword ptr [rbp + 0x70]
+  8d058c mov qword ptr [rsp + 0x30], rax
+  8d0591 lea rax, [rbp + 0x68]
+  8d0595 mov byte ptr [rsp + 0x28], r8b
+  8d059a mov r8, qword ptr [r13 + 0x288]
+  8d05a1 mov qword ptr [rsp + 0x20], rax
+  8d05a6 movaps xmmword ptr [rbp + 0x30], xmm0
+  8d05aa call 0x1388f44a0
+  8d05af mov esi, eax
+  8d05b1 xor r14d, r14d
+  8d05b4 mov rdx, qword ptr [r13 + 0x1c8]
+  8d05bb test rdx, rdx
+  8d05be je 0x1388d05db
+  8d05c0 mov rcx, qword ptr [rip + 0x867e01] ; 0x11383c8
+  8d05c7 xor r8d, r8d
+  8d05ca mov rcx, qword ptr [rcx]
+  8d05cd mov r9, qword ptr [rcx]
+  8d05d0 call qword ptr [r9 + 0x38]
+  8d05d4 mov qword ptr [r13 + 0x1c8], r14
+  8d05db mov rcx, qword ptr [rip + 0xe84f66] ; 0x1755548
+  8d05e2 mov r9d, 0x7530
+  8d05e8 mov rdx, qword ptr [r13 + 0x20]
+  8d05ec mov r8d, 0x2
+  8d05f2 mov rdi, r14
+  8d05f5 mov rcx, qword ptr [rcx + 0x1070]
+  8d05fc call 0x1388d8fc0
+  8d0601 mov r9, -0x1
+  8d0608 lea rdx, [rip + 0xa088c9] ; 'CBaseRemoteClientJob::BYieldingWaitforUI'
+  8d060f xor r8d, r8d
+  8d0612 mov rcx, r13
+  8d0615 call 0x138ccfc30
+  8d061a test al, al
+  8d061c je 0x1388d065f
+  8d061e mov rdi, qword ptr [r13 + 0x1c8]
+  8d0625 cmp dword ptr [rdi], esi
+  8d0627 jne 0x1388d05b4
+  8d0629 cmp byte ptr [r13 + 0x258], r14b
+  8d0630 je 0x1388d06b8
+  8d0636 mov rcx, qword ptr [rip + 0xe84f0b] ; 0x1755548
+  8d063d mov rcx, qword ptr [rcx + 0x1070]
+  8d0644 call 0x1388e5260
+  8d0649 mov edx, esi
+  8d064b lea rcx, [rax + 0x1e40]
+  8d0652 call 0x1389babf0
+  8d0657 xor r12b, r12b
+  8d065a jmp 0x1388d07e1
+  8d065f cmp byte ptr [r13 + 0x258], dil
+  8d0666 jne 0x1388d0629
+  8d0668 mov rcx, qword ptr [rip + 0xe84ed9] ; 0x1755548
+  8d066f lea rdx, [rip + 0xa0a0ca] ; 'CRemoteDeviceJobStartStreaming timed out k_ERemoteClientWaitUIProcessStreamStart'
+  8d0676 mov rcx, qword ptr [rcx + 0x1070]
+  8d067d call 0x1388e8710
+  8d0682 mov eax, dword ptr [rbp + 0x100]
+  8d0688 lea rdi, [r13 + 0x260]
+  8d068f xor r12b, r12b
+  8d0692 mov r9d, dword ptr [r13 + 0x2c8]
+  8d0699 mov rdx, rdi
+  8d069c mov r8, qword ptr [r13 + 0x288]
+  8d06a3 mov rcx, qword ptr [r13 + 0x250]
+  8d06aa mov dword ptr [rsp + 0x20], eax
+  8d06ae call 0x1388f1d00
+  8d06b3 jmp 0x1388d07e1
+  8d06b8 mov ecx, 0x10
+  8d06bd call 0x138ce65a0
+  8d06c2 mov eax, eax
+  8d06c4 mov dword ptr [rbp + 0x10], eax
+  8d06c7 lea rcx, [rax + 0xf]
+  8d06cb cmp rcx, rax
+  8d06ce ja 0x1388d06da
+  8d06d0 movabs rcx, 0xffffffffffffff0
+  8d06da and rcx, -0x10
+  8d06de mov rax, rcx
+  8d06e1 call 0x138f5eb40
+  8d06e6 mov rdx, qword ptr [r13 + 0x288]
+  8d06ed lea rax, [rbp + 0x10]
+  8d06f1 sub rsp, rcx
+  8d06f4 lea r8, [rbp + 0x78]
+  8d06f8 mov rcx, qword ptr [r13 + 0x250]
+  8d06ff mov r9d, 0x10
+  8d0705 mov qword ptr [rsp + 0x28], rax
+  8d070a lea r14, [rsp + 0xb0]
+  8d0712 mov qword ptr [rsp + 0x20], r14
+  8d0717 call 0x1388da940
+  8d071c test al, al
+  8d071e jne 0x1388d076f
+  8d0720 mov rcx, qword ptr [rip + 0xe84e21] ; 0x1755548
+  8d0727 mov rcx, qword ptr [rcx + 0x1070]
+  8d072e call 0x1388e5260
+  8d0733 mov edx, esi
+  8d0735 lea rcx, [rax + 0x1e40]
+  8d073c call 0x1389babf0
+  8d0741 mov r9d, dword ptr [r13 + 0x2c8]
+  8d0748 lea rdx, [r13 + 0x260]
+  8d074f mov r8, qword ptr [r13 + 0x288]
+  8d0756 mov rcx, qword ptr [r13 + 0x250]
+  8d075d mov dword ptr [rsp + 0x20], 0x3
+  8d0765 call 0x1388f1d00
+  8d076a xor r12b, r12b
+  8d076d jmp 0x1388d07e1
+  8d076f mov rax, qword ptr [rbp + 0x18]
+  8d0773 lea r9, [rip + 0x8724bc] ; 0x1142c36
+  8d077a mov rcx, qword ptr [r13 + 0x250]
+  8d0781 lea rdx, [r13 + 0x260]
+  8d0788 test rax, rax
+  8d078b mov r8, r9
+  8d078e mov r12b, 0x1
+  8d0791 cmovne r8, rax
+  8d0795 mov byte ptr [rbp + 0xf9], r12b
+  8d079c mov rax, qword ptr [rbp + 0x20]
+  8d07a0 mov qword ptr [rsp + 0x48], r8
+  8d07a5 test rax, rax
+  8d07a8 mov r8, qword ptr [r13 + 0x288]
+  8d07af cmovne r9, rax
+  8d07b3 mov eax, dword ptr [rbp + 0x108]
+  8d07b9 mov qword ptr [rsp + 0x40], r9
+  8d07be mov r9d, dword ptr [r13 + 0x2c8]
+  8d07c5 mov dword ptr [rsp + 0x38], eax
+  8d07c9 mov eax, dword ptr [rbp + 0x10]
+  8d07cc mov dword ptr [rsp + 0x30], eax
+  8d07d0 mov eax, dword ptr [rdi + 0x4]
+  8d07d3 mov qword ptr [rsp + 0x28], r14
+  8d07d8 mov dword ptr [rsp + 0x20], eax
+  8d07dc call 0x1388f2020
+  8d07e1 mov rax, qword ptr [rip + 0x867be0] ; 0x11383c8
+  8d07e8 xor r8d, r8d
+  8d07eb mov rdx, qword ptr [rbp + 0x18]
+  8d07ef mov rcx, qword ptr [rax]
+  8d07f2 mov rax, qword ptr [rcx]
+  8d07f5 call qword ptr [rax + 0x38]
+  8d07f8 mov rax, qword ptr [rip + 0x867bc9] ; 0x11383c8
+  8d07ff xor r8d, r8d
+  8d0802 mov rdx, qword ptr [rbp + 0x20]
+  8d0806 mov rcx, qword ptr [rax]
+  8d0809 mov rax, qword ptr [rcx]
+  8d080c call qword ptr [rax + 0x38]
+  8d080f mov rsi, qword ptr [rbp + 0x8]
+  8d0813 test bl, bl
+  8d0815 je 0x1388d082a
+  8d0817 mov rcx, qword ptr [rip + 0xe84d2a] ; 0x1755548
+  8d081e mov rcx, qword ptr [rcx + 0x1070]
+  8d0825 call 0x1388e12e0
+  8d082a lea rcx, [rbp + 0xf8]
+  8d0831 call 0x1388c8d70
+  8d0836 cmp rsi, -0x1
+  8d083a je 0x1388d0856
+  8d083c mov rcx, qword ptr [rip + 0xe84d05] ; 0x1755548
+  8d0843 movzx r8d, r12b
+  8d0847 mov rdx, rsi
+  8d084a mov rcx, qword ptr [rcx + 0x1070]
+  8d0851 call 0x1388f01e0
+  8d0856 movaps xmm6, xmmword ptr [rbp + 0x90]
+  8d085d mov al, 0x1
+  8d085f lea rsp, [rbp + 0xa8]
+  8d0866 pop r15
+  8d0868 pop r14
+  8d086a pop r13
+  8d086c pop r12
+  8d086e pop rdi
+  8d086f pop rsi
+  8d0870 pop rbx
+  8d0871 pop rbp
+  8d0872 ret
+code authorization cancelled 0x8d2040
+  8d2040 mov qword ptr [rsp + 0x8], rbx
+  8d2045 mov qword ptr [rsp + 0x18], rsi
+  8d204a push rdi
+  8d204b sub rsp, 0x30
+  8d204f mov rsi, rcx
+  8d2052 mov byte ptr [rcx + 0x1d8], 0x1
+  8d2059 mov rcx, qword ptr [rip + 0xe834e8] ; 0x1755548
+  8d2060 movzx edi, dl
+  8d2063 mov rcx, qword ptr [rcx + 0x1070]
+  8d206a call 0x1388e5260
+  8d206f mov edx, 0x10c8f4
+  8d2074 lea rcx, [rip + 0xa05f45] ; 'RemoteDeviceAuthorizationCancelled_t'
+  8d207b mov rbx, rax
+  8d207e call 0x13894c470
+  8d2083 mov r9d, 0x1
+  8d2089 mov dword ptr [rsp + 0x20], 0x0
+  8d2091 lea r8, [rsp + 0x48]
+  8d2096 mov edx, 0x10c8f4
+  8d209b mov rcx, rbx
+  8d209e call 0x1384d3cb0
+  8d20a3 test dil, dil
+  8d20a6 je 0x1388d20da
+  8d20a8 mov rdx, qword ptr [rsi + 0x1c0]
+  8d20af lea r8, [rsi + 0x1e0]
+  8d20b6 mov rcx, qword ptr [rsi + 0x1d0]
+  8d20bd mov r9d, 0x8
+  8d20c3 mov qword ptr [rsp + 0x28], 0x0
+  8d20cc mov qword ptr [rsp + 0x20], 0x0
+  8d20d5 call 0x1388f1900
+  8d20da mov rcx, qword ptr [rip + 0xe83467] ; 0x1755548
+  8d20e1 mov rdx, qword ptr [rsi + 0x20]
+  8d20e5 mov rcx, qword ptr [rcx + 0x1070]
+  8d20ec call 0x1388df570
+  8d20f1 mov rbx, qword ptr [rsp + 0x40]
+  8d20f6 mov rsi, qword ptr [rsp + 0x50]
+  8d20fb add rsp, 0x30
+  8d20ff pop rdi
+  8d2100 ret
+code CRemoteClientJobStartRemoteApp starting authorization flow with %llu (%s) 0x8d3700
+  8d3700 push rbp
+  8d3702 push rbx
+  8d3703 push rsi
+  8d3704 push rdi
+  8d3705 push r12
+  8d3707 push r14
+  8d3709 lea rbp, [rsp - 0x78]
+  8d370e sub rsp, 0x178
+  8d3715 mov rax, qword ptr [rip + 0xe81e2c] ; 0x1755548
+  8d371c lea rbx, [rip + 0x86f513] ; 0x1142c36
+  8d3723 mov rdi, rcx
+  8d3726 lea rdx, [rip + 0xa06573] ; 'CRemoteClientJobStartRemoteApp starting authorization flow with %llu (%s)'
+  8d372d mov r9, rbx
+  8d3730 mov rcx, qword ptr [rax + 0x1070]
+  8d3737 mov r8, qword ptr [rdi + 0x1c0]
+  8d373e mov qword ptr [rbp + 0xc0], rcx
+  8d3745 mov rax, qword ptr [r8 + 0x38]
+  8d3749 mov r8, qword ptr [r8 + 0x8]
+  8d374d test rax, rax
+  8d3750 cmovne r9, rax
+  8d3754 call 0x1388e8710
+  8d3759 mov rcx, qword ptr [rdi + 0x1c0]
+  8d3760 mov rax, qword ptr [rdi + 0x20]
+  8d3764 mov qword ptr [rcx + 0x1c0], rax
+  8d376b nop dword ptr [rax + rax]
+  8d3770 mov edx, 0x4
+  8d3775 lea rcx, [rbp + 0xb0]
+  8d377c call 0x138ce6440
+  8d3781 mov r8d, dword ptr [rbp + 0xb0]
+  8d3788 mov eax, 0xd1b71759
+  8d378d mul r8d
+  8d3790 shr edx, 0xd
+  8d3793 imul eax, edx, 0xffffd8f0
+  8d3799 add r8d, eax
+  8d379c mov dword ptr [rbp + 0xb0], r8d
+  8d37a3 je 0x1388d3770
+  8d37a5 lea rdx, [rip + 0xa05e98] ; '%4.4u'
+  8d37ac lea rcx, [rdi + 0x1d0]
+  8d37b3 call 0x138cb9a50
+  8d37b8 lea r12, [rdi + 0x248]
+  8d37bf xor r14d, r14d
+  8d37c2 mov rcx, r12
+  8d37c5 mov qword ptr [r12 + 0x10], r14
+  8d37ca mov byte ptr [r12 + 0x1e], r14b
+  8d37cf mov dword ptr [r12 + 0x18], 0xffffffff
+  8d37d8 call 0x138cb1390
+  8d37dd mov edx, 0x20
+  8d37e2 mov rcx, r12
+  8d37e5 call 0x138cb1790
+  8d37ea xor edx, edx
+  8d37ec mov r8d, 0x20
+  8d37f2 mov rcx, r12
+  8d37f5 call 0x138cb3e40
+  8d37fa mov rax, qword ptr [r12]
+  8d37fe nop
+  8d3800 mov edx, 0x20
+  8d3805 mov rcx, rax
+  8d3808 call 0x138ce6440
+  8d380d mov rax, qword ptr [r12]
+  8d3811 cmp byte ptr [rax], r14b
+  8d3814 je 0x1388d3800
+  8d3816 lea rdx, [rdi + 0x200]
+  8d381d lea rcx, [rdi + 0x1d8]
+  8d3824 call 0x138e08150
+  8d3829 xor r8d, r8d
+  8d382c lea rcx, [rbp - 0x70]
+  8d3830 mov edx, 0x252d
+  8d3835 call 0x138cd8350
+  8d383a lea rax, [rip + 0xa05a47] ; 0x12d9288
+  8d3841 mov qword ptr [rbp - 0x70], rax
+  8d3845 mov rax, qword ptr [rip + 0x864b74] ; 0x11383c0
+  8d384c mov ecx, dword ptr [rax]
+  8d384e test ecx, ecx
+  8d3850 jne 0x1388d3857
+  8d3852 mov rax, r14
+  8d3855 jmp 0x1388d3870
+  8d3857 lea r8, [rbp + 0xb0]
+  8d385e mov edx, 0x10
+  8d3863 lea rcx, [rip + 0x89252e] ; 'CProtoBufMsg::CProtoBufMsg( EMsg )'
+  8d386a call qword ptr [rip + 0x864b80] ; 0x11383f0
+  8d3870 mov qword ptr [rbp + 0xb0], rax
+  8d3877 lea rcx, [rbp - 0x70]
+  8d387b lea rax, [rip + 0xd8e12e] ; 0x16619b0
+  8d3882 mov qword ptr [rbp - 0x68], rax
+  8d3886 call 0x138cdae80
+  8d388b mov rcx, qword ptr [rbp + 0xb0]
+  8d3892 test rcx, rcx
+  8d3895 je 0x1388d389d
+  8d3897 call qword ptr [rip + 0x864b4b] ; 0x11383e8
+  8d389d mov rdx, qword ptr [rbp - 0x40]
+  8d38a1 mov rcx, rdi
+code start stream 0x8f44a0
+  8f44a0 mov qword ptr [rsp + 0x10], rbx
+  8f44a5 mov qword ptr [rsp + 0x18], rsi
+  8f44aa mov qword ptr [rsp + 0x20], rdi
+  8f44af push rbp
+  8f44b0 push r12
+  8f44b2 push r13
+  8f44b4 push r14
+  8f44b6 push r15
+  8f44b8 lea rbp, [rsp - 0x180]
+  8f44c0 sub rsp, 0x280
+  8f44c7 mov rax, qword ptr [rcx + 0x8]
+  8f44cb mov r15, rcx
+  8f44ce add rcx, 0x8
+  8f44d2 mov r13, r9
+  8f44d5 mov r14, r8
+  8f44d8 mov r12, rdx
+  8f44db call qword ptr [rax + 0x200]
+  8f44e1 xor ebx, ebx
+  8f44e3 test al, al
+  8f44e5 jne 0x1388f451b
+  8f44e7 mov rcx, qword ptr [rip + 0xe6105a] ; 0x1755548
+  8f44ee call 0x13895f580
+  8f44f3 mov rcx, qword ptr [rip + 0xe6104e] ; 0x1755548
+  8f44fa lea r8, [rbp + 0x1b0]
+  8f4501 mov r9d, 0x1
+  8f4507 mov byte ptr [rbp + 0x1b0], bl
+  8f450d mov edx, 0xf90a4
+  8f4512 mov dword ptr [rsp + 0x20], ebx
+  8f4516 call 0x138957f20
+  8f451b mov rcx, qword ptr [rip + 0xe61026] ; 0x1755548
+  8f4522 add rcx, 0xc40
+  8f4529 call 0x138956500
+  8f452e test al, al
+  8f4530 mov esi, 0x3
+  8f4535 mov ecx, 0x100
+  8f453a cmove esi, dword ptr [rbp + 0x248]
+  8f4541 call 0x138872560
+  8f4546 mov rdi, rax
+  8f4549 test rax, rax
+  8f454c je 0x1388f45d6
+  8f4552 xorps xmm0, xmm0
+  8f4555 lea rcx, [rdi + 0xa0]
+  8f455c movups xmmword ptr [rax + 0x1c], xmm0
+  8f4560 mov dword ptr [rax + 0x2c], ebx
+  8f4563 mov dword ptr [rax + 0x30], 0x3
+  8f456a mov dword ptr [rax + 0x18], ebx
+  8f456d and dword ptr [rax + 0x58], 0xff0fffff
+  8f4574 mov byte ptr [rax + 0x5b], bl
+  8f4577 and dword ptr [rax + 0x58], 0xfff00000
+  8f457e mov qword ptr [rax + 0x40], rbx
+  8f4582 mov qword ptr [rax + 0x48], rbx
+  8f4586 mov dword ptr [rax + 0x54], ebx
+  8f4589 mov qword ptr [rax + 0x5c], rbx
+  8f458d xor eax, eax
+  8f458f movups xmmword ptr [rdi + 0x64], xmm0
+  8f4593 mov dword ptr [rdi + 0x74], eax
+  8f4596 mov byte ptr [rdi + 0x7b], al
+  8f4599 and dword ptr [rdi + 0x78], 0xff000000
+  8f45a0 mov dword ptr [rdi + 0x7c], ebx
+  8f45a3 call 0x138cb1150
+  8f45a8 mov edx, 0x8
+  8f45ad lea rcx, [rdi + 0xd0]
+  8f45b4 call 0x138cb6ae0
+  8f45b9 mov qword ptr [rdi + 0xe0], rbx
+  8f45c0 mov qword ptr [rdi + 0xe8], rbx
+  8f45c7 mov qword ptr [rdi + 0xf0], rbx
+  8f45ce mov dword ptr [rdi + 0xf8], ebx
+  8f45d4 jmp 0x1388f45d9
+  8f45d6 mov rdi, rbx
+  8f45d9 mov ecx, dword ptr [r15 + 0x80c]
+  8f45e0 mov rdx, qword ptr [rbp + 0x1f8]
+  8f45e7 mov qword ptr [rbp + 0x1b0], rdi
+  8f45ee lea eax, [rcx + 0x1]
+  8f45f1 mov dword ptr [r15 + 0x80c], eax
+  8f45f8 mov dword ptr [rdi], ecx
+  8f45fa lea rcx, [rdi + 0x48]
+  8f45fe mov qword ptr [rdi + 0x8], r12
+  8f4602 mov qword ptr [rdi + 0x10], r14
+  8f4606 mov r14, qword ptr [rbp + 0x1e0]
+  8f460d movups xmm0, xmmword ptr [r14]
+  8f4611 movups xmmword ptr [rdi + 0x18], xmm0
+  8f4615 movups xmm1, xmmword ptr [r14 + 0x10]
+  8f461a movups xmmword ptr [rdi + 0x28], xmm1
+  8f461e movsd xmm0, qword ptr [r14 + 0x20]
+  8f4624 movsd qword ptr [rdi + 0x38], xmm0
+  8f4629 call 0x138cbad90
+  8f462e movups xmm0, xmmword ptr [r13]
+  8f4633 mov eax, dword ptr [rbp + 0x208]
+  8f4639 lea rcx, [rdi + 0xa0]
+  8f4640 movups xmm1, xmmword ptr [r13 + 0x10]
+  8f4645 mov r12, qword ptr [rbp + 0x1d0]
+  8f464c mov rdx, qword ptr [rbp + 0x1e8]
+  8f4653 mov dword ptr [rdi + 0x50], eax
+  8f4656 mov eax, dword ptr [r13 + 0x20]
+  8f465a movups xmmword ptr [rdi + 0x54], xmm0
+  8f465e movups xmmword ptr [rdi + 0x64], xmm1
+  8f4662 mov dword ptr [rdi + 0x74], eax
+  8f4665 mov rax, qword ptr [r12]
+  8f4669 mov qword ptr [rdi + 0x78], rax
+  8f466d mov eax, dword ptr [r13 + 0xc]
+  8f4671 movzx r13d, byte ptr [rbp + 0x210]
+  8f4679 mov dword ptr [rdi + 0x80], eax
+  8f467f movzx eax, byte ptr [rbp + 0x218]
+  8f4686 mov byte ptr [rdi + 0x84], r13b
+  8f468d mov byte ptr [rdi + 0x85], al
+  8f4693 movzx eax, byte ptr [rbp + 0x220]
+  8f469a mov byte ptr [rdi + 0x86], al
+  8f46a0 mov eax, dword ptr [rbp + 0x228]
+  8f46a6 mov dword ptr [rdi + 0x88], eax
+  8f46ac mov eax, dword ptr [rbp + 0x230]
+  8f46b2 mov dword ptr [rdi + 0x8c], eax
+  8f46b8 mov eax, dword ptr [rbp + 0x238]
+  8f46be mov dword ptr [rdi + 0x90], eax
+  8f46c4 mov dword ptr [rdi + 0x94], esi
+  8f46ca mov esi, dword ptr [rbp + 0x1f0]
+  8f46d0 mov r8d, esi
+  8f46d3 mov dword ptr [rdi + 0x98], 0x0
+  8f46dd call 0x138cb2b60
+  8f46e2 lea rcx, [r15 + 0x810]
+  8f46e9 lea rdx, [rbp + 0x1b0]
+  8f46f0 call 0x1380cf710
+  8f46f5 cmp dword ptr [rdi + 0x80], 0x0
+  8f46fc je 0x1388f4708
+  8f46fe mov ebx, dword ptr [r12]
+  8f4702 and ebx, 0xffffff
+  8f4708 mov rcx, qword ptr [rip + 0xe60e39] ; 0x1755548
+  8f470f call 0x1389542a0
+  8f4714 mov edx, dword ptr [rdi]
+  8f4716 mov r8d, ebx
+  8f4719 mov rcx, rax
+  8f471c mov r9, qword ptr [rax]
+  8f471f call qword ptr [r9 + 0x2f0]
+  8f4726 and dword ptr [rsp + 0x48], 0xff0fffff
+  8f472e xor eax, eax
+  8f4730 mov dword ptr [rsp + 0x64], eax
+  8f4734 xor ebx, ebx
+  8f4736 mov byte ptr [rsp + 0x6b], al
+  8f473a xorps xmm0, xmm0
+  8f473d mov byte ptr [rsp + 0x4b], bl
+  8f4741 and dword ptr [rsp + 0x48], 0xfff00000
+  8f4749 cmp dword ptr [r14], 0x1
+  8f474d movups xmmword ptr [rsp + 0x54], xmm0
+  8f4752 mov dword ptr [rsp + 0x44], ebx
+  8f4756 mov qword ptr [rsp + 0x4c], rbx
+  8f475b mov eax, dword ptr [rdi]
+  8f475d mov dword ptr [rsp + 0x40], eax
+  8f4761 movups xmm0, xmmword ptr [rdi + 0x54]
+  8f4765 movups xmmword ptr [rsp + 0x44], xmm0
+  8f476a movups xmm1, xmmword ptr [rdi + 0x64]
+  8f476e movups xmmword ptr [rsp + 0x54], xmm1
+  8f4773 mov eax, dword ptr [rdi + 0x74]
+  8f4776 mov dword ptr [rsp + 0x64], eax
+  8f477a mov rax, qword ptr [r12]
+  8f477e mov qword ptr [rsp + 0x68], rax
+  8f4783 mov eax, dword ptr [rdi + 0x80]
+  8f4789 mov dword ptr [rsp + 0x70], eax
+  8f478d movzx eax, byte ptr [rbp + 0x218]
+  8f4794 mov byte ptr [rsp + 0x75], al
+  8f4798 movzx eax, byte ptr [rbp + 0x220]
+  8f479f mov byte ptr [rsp + 0x76], al
+  8f47a3 movzx eax, byte ptr [rbp + 0x1d8]
+  8f47aa mov byte ptr [rsp + 0x77], al
+  8f47ae mov eax, dword ptr [rbp + 0x250]
+  8f47b4 mov dword ptr [rbp + 0xf0], eax
+  8f47ba mov byte ptr [rsp + 0x74], r13b
+  8f47bf jne 0x1388f47da
+  8f47c1 lea rcx, [r14 + 0x4]
+  8f47c5 mov r9b, 0x1
+  8f47c8 mov r8d, 0x40
+  8f47ce lea rdx, [rsp + 0x78]
+  8f47d3 call 0x138cc7460
+  8f47d8 jmp 0x1388f47de
+  8f47da mov byte ptr [rsp + 0x78], bl
+  8f47de mov rdx, qword ptr [rbp + 0x258]
+  8f47e5 test rdx, rdx
+  8f47e8 je 0x1388f47ff
+  8f47ea mov r8d, 0x80
+  8f47f0 lea rcx, [rbp + 0xf4]
+  8f47f7 call qword ptr [rip + 0x844053] ; 0x1138850
+  8f47fd jmp 0x1388f4805
+  8f47ff mov byte ptr [rbp + 0xf4], bl
+  8f4805 cmp esi, 0x20
+  8f4808 jbe 0x1388f4828
+  8f480a lea r8, [rip + 0x9e84ef] ; 'cubAuthToken <= sizeof( callback.m_rgubAuthToken )'
+  8f4811 mov edx, 0xecc
+  8f4816 lea rcx, [rip + 0x9e75f3] ; 'C:\\buildworker\\steam_rel_client_hotfix_win64\\build\\src\\clientdll\\remoteclientmanager.cpp'
+  8f481d call qword ptr [rip + 0x843bdd] ; 0x1138400
+  8f4823 test al, al
+  8f4825 jne 0x1388f4828
+  8f4828 mov rdx, qword ptr [rbp + 0x1e8]
+  8f482f lea rcx, [rbp - 0x48]
+  8f4833 mov r8, rsi
+  8f4836 call 0x1391145c0
+  8f483b mov rdx, qword ptr [rbp + 0x1f8]
+  8f4842 lea rcx, [rbp - 0x24]
+  8f4846 mov r8d, 0x80
+  8f484c mov dword ptr [rbp - 0x28], esi
+  8f484f call qword ptr [rip + 0x843ffb] ; 0x1138850
+  8f4855 mov rdx, qword ptr [rbp + 0x200]
+  8f485c lea rcx, [rbp + 0x5c]
+  8f4860 mov r8d, 0x80
+  8f4866 call qword ptr [rip + 0x843fe4] ; 0x1138850
+  8f486c mov eax, dword ptr [rbp + 0x208]
+  8f4872 lea r9, [rsp + 0x40]
+  8f4877 mov r14, qword ptr [rip + 0xe60cca] ; 0x1755548
+  8f487e xor edx, edx
+  8f4880 mov dword ptr [rbp + 0xdc], eax
+  8f4886 mov r8d, 0x10c8eb
+  8f488c mov eax, dword ptr [rbp + 0x238]
+  8f4892 mov rcx, r14
+  8f4895 mov dword ptr [rbp + 0xe0], eax
+  8f489b mov eax, dword ptr [rbp + 0x240]
+  8f48a1 mov dword ptr [rbp + 0xe4], eax
+  8f48a7 mov eax, dword ptr [rbp + 0x228]
+  8f48ad mov dword ptr [rbp + 0xe8], eax
+  8f48b3 mov eax, dword ptr [rbp + 0x230]
+  8f48b9 mov dword ptr [rsp + 0x30], ebx
+  8f48bd mov byte ptr [rsp + 0x28], 0x1
+  8f48c2 mov dword ptr [rbp + 0xec], eax
+  8f48c8 mov dword ptr [rsp + 0x20], 0x234
+  8f48d0 call 0x138958300
+  8f48d5 mov esi, ebx
+  8f48d7 cmp dword ptr [r14 + 0xcf0], ebx
+  8f48de jle 0x1388f4912
+  8f48e0 mov rcx, qword ptr [r14 + 0xce0]
+  8f48e7 lea r8, [rsp + 0x40]
+  8f48ec mov r9d, 0x234
+  8f48f2 mov edx, 0x10c8eb
+  8f48f7 mov rcx, qword ptr [rcx + rbx + 0x8]
+  8f48fc call 0x1384d3730
+  8f4901 inc esi
+  8f4903 lea rbx, [rbx + 0x10]
+  8f4907 cmp esi, dword ptr [r14 + 0xcf0]
+  8f490e jl 0x1388f48e0
+  8f4910 xor ebx, ebx
+  8f4912 cmp dword ptr [rdi + 0x94], 0x3
+  8f4919 je 0x1388f4923
+  8f491b mov rcx, r15
+  8f491e call 0x1388e6bc0
+  8f4923 cmp dword ptr [rdi + 0x94], 0x1
+  8f492a jne 0x1388f4971
+  8f492c inc dword ptr [r15 + 0x950]
+  8f4933 cmp dword ptr [r15 + 0x950], 0x1
+  8f493b jne 0x1388f4971
+  8f493d call 0x138b4ccd0
+  8f4942 mov rcx, rax
+  8f4945 mov rdx, qword ptr [rax]
+  8f4948 call qword ptr [rdx + 0x50]
+  8f494b test al, al
+  8f494d jne 0x1388f4971
+  8f494f mov rcx, qword ptr [rip + 0xe60bf2] ; 0x1755548
+  8f4956 lea r8, [rbp + 0x218]
+  8f495d mov r9d, 0x1
+  8f4963 mov dword ptr [rsp + 0x20], ebx
+  8f4967 mov edx, 0xf90c0
+  8f496c call 0x138957f20
+  8f4971 mov eax, dword ptr [rdi]
+  8f4973 lea r11, [rsp + 0x280]
+  8f497b mov rbx, qword ptr [r11 + 0x38]
+  8f497f mov rsi, qword ptr [r11 + 0x40]
+  8f4983 mov rdi, qword ptr [r11 + 0x48]
+  8f4987 mov rsp, r11
+  8f498a pop r15
+  8f498c pop r14
+  8f498e pop r13
+  8f4990 pop r12
+  8f4992 pop rbp
+  8f4993 ret
+code stop stream 0x8f4c44
+  8f4c44 mov qword ptr [rsp + 0x168], rbx
+  8f4c4c movsxd rax, r12d
+  8f4c4f shl rcx, 0x3
+  8f4c53 mov qword ptr [rsp + 0x160], rsi
+  8f4c5b mov qword ptr [rsp + 0x148], r14
+  8f4c63 lea rax, [8*rax]
+  8f4c6b mov qword ptr [rsp + 0x40], rcx
+  8f4c70 mov qword ptr [rsp + 0x48], rax
+  8f4c75 nop word ptr [rax + rax]
+  8f4c80 mov rbx, qword ptr [r15 + 0x808]
+  8f4c87 mov rbx, qword ptr [rax + rbx]
+  8f4c8b test edi, edi
+  8f4c8d je 0x1388f4c97
+  8f4c8f cmp edi, dword ptr [rbx]
+  8f4c91 jne 0x1388f50ce
+  8f4c97 cmp dword ptr [rbx + 0x94], 0x3
+  8f4c9e je 0x1388f4ca8
+  8f4ca0 mov rcx, rdx
+  8f4ca3 call 0x1388e12e0
+  8f4ca8 cmp dword ptr [rbx + 0x94], 0x1
+  8f4caf jne 0x1388f4d1b
+  8f4cb1 cmp dword ptr [r15 + 0x948], 0x0
+  8f4cb9 jg 0x1388f4cd9
+  8f4cbb lea r8, [rip + 0x9e80f6] ; 'm_nStreamingRecentGamesRefCount > 0'
+  8f4cc2 mov edx, 0xfb5
+  8f4cc7 lea rcx, [rip + 0x9e7142] ; 'C:\\buildworker\\steam_rel_client_hotfix_win64\\build\\src\\clientdll\\remoteclientmanager.cpp'
+  8f4cce call qword ptr [rip + 0x84372c] ; 0x1138400
+  8f4cd4 test al, al
+  8f4cd6 jne 0x1388f4cd9
+  8f4cd9 sub dword ptr [r15 + 0x948], 0x1
+  8f4ce1 jne 0x1388f4d1b
+  8f4ce3 call 0x138b4ccd0
+  8f4ce8 mov rcx, rax
+  8f4ceb mov rdx, qword ptr [rax]
+  8f4cee call qword ptr [rdx + 0x50]
+  8f4cf1 xor edi, edi
+  8f4cf3 test al, al
+  8f4cf5 jne 0x1388f4d1d
+  8f4cf7 mov rcx, qword ptr [rip + 0xe6084a] ; 0x1755548
+  8f4cfe lea r8, [rbp + 0xa0]
+  8f4d05 mov r9d, 0x1
+  8f4d0b mov dword ptr [rsp + 0x20], edi
+  8f4d0f mov edx, 0xf90c1
+  8f4d14 call 0x138957f20
+  8f4d19 jmp 0x1388f4d1d
+  8f4d1b xor edi, edi
+  8f4d1d mov eax, dword ptr [rbx]
+  8f4d1f lea r9, [rsp + 0x50]
+  8f4d24 movups xmm0, xmmword ptr [rbx + 0x54]
+  8f4d28 mov r14, qword ptr [rip + 0xe60819] ; 0x1755548
+  8f4d2f xor edx, edx
+  8f4d31 movups xmm1, xmmword ptr [rbx + 0x64]
+  8f4d35 mov dword ptr [rsp + 0x50], eax
+  8f4d39 mov r8d, 0x10c8ec
+  8f4d3f mov eax, dword ptr [rbx + 0x74]
+  8f4d42 mov rcx, r14
+  8f4d45 mov dword ptr [rsp + 0x30], edi
+  8f4d49 mov byte ptr [rsp + 0x28], 0x1
+  8f4d4e movups xmmword ptr [rsp + 0x54], xmm0
+  8f4d53 mov dword ptr [rsp + 0x74], eax
+  8f4d57 movups xmmword ptr [rsp + 0x64], xmm1
+  8f4d5c mov dword ptr [rsp + 0x20], 0x28
+  8f4d64 call 0x138958300
+  8f4d69 cmp dword ptr [r14 + 0xcf0], 0x0
+  8f4d71 mov esi, edi
+  8f4d73 jle 0x1388f4db2
+  8f4d75 nop word ptr [rax + rax]
+  8f4d80 mov rcx, qword ptr [r14 + 0xce0]
+  8f4d87 lea r8, [rsp + 0x50]
+  8f4d8c mov r9d, 0x28
+  8f4d92 mov edx, 0x10c8ec
+  8f4d97 mov rcx, qword ptr [rcx + rdi + 0x8]
+  8f4d9c call 0x1384d3730
+  8f4da1 inc esi
+  8f4da3 lea rdi, [rdi + 0x10]
+  8f4da7 cmp esi, dword ptr [r14 + 0xcf0]
+  8f4dae jl 0x1388f4d80
+  8f4db0 xor edi, edi
+  8f4db2 cmp byte ptr [rbx + 0x98], 0x0
+  8f4db9 je 0x1388f4f12
+  8f4dbf and dword ptr [rbp + 0x14], 0xff0fffff
+  8f4dc6 lea rdx, [rip + 0x84de69] ; 0x1142c36
+  8f4dcd xor eax, eax
+  8f4dcf mov byte ptr [rbp + 0x17], 0x0
+  8f4dd3 and dword ptr [rbp + 0x14], 0xfff00000
+  8f4dda lea rcx, [rbp - 0x70]
+  8f4dde mov dword ptr [rbp + 0x30], eax
+  8f4de1 xorps xmm0, xmm0
+  8f4de4 mov rax, qword ptr [rbx + 0x48]
+  8f4de8 mov r8d, 0x80
+  8f4dee test rax, rax
+  8f4df1 mov dword ptr [rbp + 0x10], edi
+  8f4df4 mov qword ptr [rbp + 0x18], 0x0
+  8f4dfc cmovne rdx, rax
+  8f4e00 movups xmmword ptr [rbp + 0x20], xmm0
+  8f4e04 call qword ptr [rip + 0x843a46] ; 0x1138850
+  8f4e0a movups xmm0, xmmword ptr [rbx + 0x54]
+  8f4e0e mov r14, qword ptr [rip + 0xe60733] ; 0x1755548
+  8f4e15 lea r9, [rbp - 0x70]
+  8f4e19 movups xmm1, xmmword ptr [rbx + 0x64]
+  8f4e1d mov eax, dword ptr [rbx + 0x74]
+  8f4e20 xor edx, edx
+  8f4e22 mov dword ptr [rsp + 0x30], edi
+  8f4e26 mov r8d, 0x10c8f2
+  8f4e2c mov byte ptr [rsp + 0x28], 0x1
+  8f4e31 mov rcx, r14
+  8f4e34 movaps xmmword ptr [rbp + 0x10], xmm0
+  8f4e38 movaps xmmword ptr [rbp + 0x20], xmm1
+  8f4e3c mov dword ptr [rbp + 0x30], eax
+  8f4e3f mov dword ptr [rsp + 0x20], 0xa4
+  8f4e47 call 0x138958300
+  8f4e4c cmp dword ptr [r14 + 0xcf0], 0x0
+  8f4e54 mov esi, edi
+  8f4e56 jle 0x1388f4e91
+  8f4e58 nop dword ptr [rax + rax]
+  8f4e60 mov rcx, qword ptr [r14 + 0xce0]
+  8f4e67 lea r8, [rbp - 0x70]
+  8f4e6b mov r9d, 0xa4
+  8f4e71 mov edx, 0x10c8f2
+  8f4e76 mov rcx, qword ptr [rcx + rdi + 0x8]
+  8f4e7b call 0x1384d3730
+  8f4e80 inc esi
+  8f4e82 lea rdi, [rdi + 0x10]
+  8f4e86 cmp esi, dword ptr [r14 + 0xcf0]
+  8f4e8d jl 0x1388f4e60
+  8f4e8f xor edi, edi
+  8f4e91 mov r14, qword ptr [rip + 0xe606b0] ; 0x1755548
+  8f4e98 lea r9, [rbp + 0xa8]
+  8f4e9f mov eax, dword ptr [rbp + 0x98]
+  8f4ea5 mov rcx, r14
+  8f4ea8 mov dword ptr [rsp + 0x30], edi
+  8f4eac xor edx, edx
+  8f4eae mov byte ptr [rsp + 0x28], 0x1
+  8f4eb3 mov r8d, 0x1646
+  8f4eb9 mov dword ptr [rbp + 0xa8], eax
+  8f4ebf mov dword ptr [rsp + 0x20], 0x4
+  8f4ec7 call 0x138958300
+  8f4ecc cmp dword ptr [r14 + 0xcf0], 0x0
+  8f4ed4 mov esi, edi
+  8f4ed6 jle 0x1388f4f12
+  8f4ed8 nop dword ptr [rax + rax]
+  8f4ee0 mov rcx, qword ptr [r14 + 0xce0]
+  8f4ee7 lea r8, [rbp + 0xa8]
+  8f4eee mov r9d, 0x4
+  8f4ef4 mov edx, 0x1646
+  8f4ef9 mov rcx, qword ptr [rcx + rdi + 0x8]
+  8f4efe call 0x1384d3730
+  8f4f03 inc esi
+  8f4f05 lea rdi, [rdi + 0x10]
+  8f4f09 cmp esi, dword ptr [r14 + 0xcf0]
+  8f4f10 jl 0x1388f4ee0
+  8f4f12 cmp dword ptr [rbx + 0x80], 0x0
+  8f4f19 je 0x1388f4f26
+  8f4f1b mov edi, dword ptr [rbx + 0x78]
+  8f4f1e and edi, 0xffffff
+  8f4f24 jmp 0x1388f4f28
+  8f4f26 xor edi, edi
+  8f4f28 mov rcx, qword ptr [rip + 0xe60619] ; 0x1755548
+  8f4f2f call 0x1389542a0
+  8f4f34 mov edx, dword ptr [rbx]
+  8f4f36 mov r8d, edi
+  8f4f39 mov rcx, rax
+  8f4f3c mov r9, qword ptr [rax]
+  8f4f3f call qword ptr [r9 + 0x2f8]
+  8f4f46 xor esi, esi
+  8f4f48 cmp dword ptr [rbx + 0xf8], esi
+  8f4f4e jle 0x1388f4fef
+  8f4f54 xor edi, edi
+  8f4f56 lea r15, [rip + 0x8faa5b] ; 0x11ef9b8
+  8f4f5d nop dword ptr [rax]
+  8f4f60 mov r14, qword ptr [rbx + 0xe8]
+  8f4f67 cmp qword ptr [r14 + rdi + 0x8], 0x0
+  8f4f6d je 0x1388f4fd6
+  8f4f6f xor edx, edx
+  8f4f71 lea rcx, [rsp + 0x50]
+  8f4f76 call 0x1383ccde0
+  8f4f7b mov rax, qword ptr [r14 + rdi + 0x8]
+  8f4f80 lea rcx, [r13 + 0xcb0]
+  8f4f87 or dword ptr [rsp + 0x60], 0xf
+  8f4f8c lea r8, [rsp + 0x50]
+  8f4f91 mov qword ptr [rsp + 0x68], rax
+  8f4f96 lea rdx, [rip + 0x9e6433] ; 'RemoteClient.SendRemotePlaySessionStopped#1'
+  8f4f9d movzx eax, byte ptr [rbx + 0x99]
+  8f4fa4 xor r9d, r9d
+  8f4fa7 mov byte ptr [rsp + 0x70], al
+  8f4fab movzx eax, byte ptr [rbx + 0x9a]
+  8f4fb2 mov byte ptr [rsp + 0x71], al
+  8f4fb6 movzx eax, byte ptr [rbx + 0x9b]
+  8f4fbd mov byte ptr [rsp + 0x72], al
+  8f4fc1 mov rax, qword ptr [rcx]
+  8f4fc4 mov qword ptr [rsp + 0x50], r15
+  8f4fc9 call qword ptr [rax + 0x38]
+  8f4fcc lea rcx, [rsp + 0x50]
+  8f4fd1 call 0x1383ce030
+  8f4fd6 inc esi
+  8f4fd8 add rdi, 0x10
+  8f4fdc cmp esi, dword ptr [rbx + 0xf8]
+  8f4fe2 jl 0x1388f4f60
+  8f4fe8 mov r15, qword ptr [rbp + 0x90]
+  8f4fef mov rax, qword ptr [rbx + 0x40]
+  8f4ff3 test rax, rax
+  8f4ff6 je 0x1388f5055
+  8f4ff8 cmp byte ptr [rax], 0x0
+  8f4ffb je 0x1388f5055
+  8f4ffd mov ecx, 0x1d8
+  8f5002 mov qword ptr [rsp + 0x78], r13
+  8f5007 mov qword ptr [rbp - 0x80], rbx
+  8f500b call 0x138872560
+  8f5010 mov rdi, rax
+  8f5013 test rax, rax
+  8f5016 je 0x1388f5049
+  8f5018 lea r8, [rip + 0x9e7ca1] ; 'DeleteRemotePlayTogetherInvitation'
+  8f501f mov rdx, r13
+  8f5022 mov rcx, rax
+  8f5025 call 0x1385089e0
+  8f502a movups xmm0, xmmword ptr [rsp + 0x78]
+  8f502f lea rax, [rip + 0x9e97f2] ; 0x12de828
+  8f5036 mov qword ptr [rdi + 0x1c0], r13
+  8f503d mov qword ptr [rdi], rax
+  8f5040 movups xmmword ptr [rdi + 0x1c8], xmm0
+  8f5047 jmp 0x1388f504b
+  8f5049 xor edi, edi
+  8f504b xor edx, edx
+  8f504d mov rcx, rdi
+  8f5050 call 0x138cd2b70
+  8f5055 mov ecx, dword ptr [r15 + 0x818]
+  8f505c sub ecx, r12d
+  8f505f dec ecx
+  8f5061 test ecx, ecx
+  8f5063 jle 0x1388f5088
+  8f5065 mov rax, qword ptr [r15 + 0x808]
+  8f506c mov rdx, qword ptr [rsp + 0x40]
+  8f5071 movsxd r8, ecx
+  8f5074 add rdx, rax
+  8f5077 mov rcx, qword ptr [rsp + 0x48]
+  8f507c add rcx, rax
+  8f507f shl r8, 0x3
+  8f5083 call 0x1391145c0
+  8f5088 dec dword ptr [r15 + 0x818]
+  8f508f mov edx, dword ptr [rbx + 0x80]
+  8f5095 test edx, edx
+  8f5097 je 0x1388f50a5
+  8f5099 mov rax, qword ptr [r15]
+  8f509c mov rcx, r15
+  8f509f call qword ptr [rax + 0x3a0]
+  8f50a5 mov rcx, rbx
+  8f50a8 call 0x1388d7b10
+  8f50ad mov edx, 0x100
+  8f50b2 mov rcx, rbx
+  8f50b5 call 0x1388725b0
+  8f50ba mov rax, qword ptr [rsp + 0x48]
+  8f50bf lea rdx, [r15 - 0x8]
+  8f50c3 mov rcx, qword ptr [rsp + 0x40]
+  8f50c8 mov edi, dword ptr [rbp + 0x98]
+  8f50ce sub rcx, 0x8
+  8f50d2 sub rax, 0x8
+  8f50d6 sub r12d, 0x1
+  8f50da mov qword ptr [rsp + 0x40], rcx
+  8f50df mov qword ptr [rsp + 0x48], rax
+  8f50e4 jns 0x1388f4c80
+  8f50ea mov r14, qword ptr [rsp + 0x148]
+  8f50f2 mov rsi, qword ptr [rsp + 0x160]
+  8f50fa mov rbx, qword ptr [rsp + 0x168]
