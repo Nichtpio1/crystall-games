@@ -180,3 +180,19 @@ unsigned int winios_direct_cursor_copy_image(void *dst, size_t cap, struct winio
     pthread_mutex_unlock(&cursor_lock);
     return serial;
 }
+
+/* Crystall: the pointer for a stream to the player's PC. Unlike winios_direct_cursor_get it does not re-arm the app's notification.
+ * out: x, y (screen pixels), whether the program shows its cursor, how many reports there were (0: it never said), and the
+ * screen's width and height. */
+extern void winios_screen_size(int *w, int *h);
+__attribute__((visibility("default"), used)) void crystall_pointer_look(int out[6])
+{
+    pthread_mutex_lock(&cursor_lock);
+    out[0] = cursor_state.x;
+    out[1] = cursor_state.y;
+    out[2] = cursor_state.shown;
+    out[3] = (int)(cursor_state.reports & 0x7fffffff);
+    pthread_mutex_unlock(&cursor_lock);
+    out[4] = out[5] = 0;
+    winios_screen_size(&out[4], &out[5]);
+}

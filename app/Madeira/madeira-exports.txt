@@ -21,3 +21,4 @@ _crystall_audio_set_tap
 _winios_gamepad_set_state
 _winios_post_key
 _winios_pointer
+_crystall_pointer_look
