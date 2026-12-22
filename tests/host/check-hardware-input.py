@@ -568,6 +568,7 @@ print(f'PASS: {len(pc)} keys send the PC scan code and E0 flag through Wine\'s U
 # ------------------------------------------------ 3. Direct-mode cursor (C) ---
 cursor_test = r'''
 #include "WiniosCursor.h"
+void winios_screen_size(int *w, int *h) { *w = 1280; *h = 720; }   /* IOSDisplayShim.m */
 #include <assert.h>
 #include <pthread.h>
 #include <stdio.h>
