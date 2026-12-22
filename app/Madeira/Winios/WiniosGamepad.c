@@ -17,9 +17,16 @@ static struct winios_gamepad pads[WINIOS_GAMEPAD_MAX];
  * BCD counts the XInput slots only: its HID pad exists only when the player chose that identity, and then the rule stands down. */
 static uint64_t pad_reads[WINIOS_GAMEPAD_MAX];
 
-void winios_gamepad_set_state(int index, const struct winios_gamepad *state)
+/* Crystall: a slot has this device's controls and, while the game is streamed to the player's PC, those of the PC. Neither
+ * replaces the other: buttons add up, of a stick or a trigger the one that is pushed further counts. */
+static struct winios_gamepad pads_here[WINIOS_GAMEPAD_MAX], pads_far[WINIOS_GAMEPAD_MAX];
+
+static int stick_length(int x, int y) { return (int)(((long long)x * x + (long long)y * y) >> 8); }
+
+static void pad_store(struct winios_gamepad *side, int index, const struct winios_gamepad *state)
 {
     struct winios_gamepad next = {0};
+    const struct winios_gamepad *here, *far;
     if (index < 0 || index >= WINIOS_GAMEPAD_MAX) return;
     if (state && state->connected) {
         next = *state;
@@ -27,12 +34,31 @@ void winios_gamepad_set_state(int index, const struct winios_gamepad *state)
         memset(next.reserved, 0, sizeof(next.reserved));
     }
     pthread_mutex_lock(&pad_lock);
+    side[index] = next;
+    here = &pads_here[index];
+    far = &pads_far[index];
+    next = *here;
+    if (far->connected) {
+        next.connected = 1;
+        next.buttons |= far->buttons;
+        if (far->left_trigger > next.left_trigger) next.left_trigger = far->left_trigger;
+        if (far->right_trigger > next.right_trigger) next.right_trigger = far->right_trigger;
+        if (stick_length(far->lx, far->ly) > stick_length(next.lx, next.ly)) { next.lx = far->lx; next.ly = far->ly; }
+        if (stick_length(far->rx, far->ry) > stick_length(next.rx, next.ry)) { next.rx = far->rx; next.ry = far->ry; }
+    }
     next.packet = pads[index].packet;
     if (memcmp(&next, &pads[index], sizeof(next))) {
         next.packet++;
         pads[index] = next;
     }
     pthread_mutex_unlock(&pad_lock);
+}
+
+void winios_gamepad_set_state(int index, const struct winios_gamepad *state) { pad_store(pads_here, index, state); }
+
+__attribute__((visibility("default"), used)) void crystall_gamepad_far(int index, const struct winios_gamepad *state)
+{
+    pad_store(pads_far, index, state);
 }
 
 int winios_gamepad_get_state(int index, struct winios_gamepad *out)

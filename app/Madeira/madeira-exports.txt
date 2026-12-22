@@ -18,7 +18,7 @@ _bcd_postfx_encode
 # Crystall (crystall-ios): is a game running, and a Steam stream to the player's PC, its sound and what the PC's player does
 _wine_process_is_running
 _crystall_audio_set_tap
-_winios_gamepad_set_state
+_crystall_gamepad_far
 _winios_post_key
 _winios_pointer
 _crystall_pointer_look
