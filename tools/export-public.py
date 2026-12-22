@@ -74,10 +74,10 @@ MARKDOWN_PUBLIC = {"README.md", "LICENSE-BCD.md", "LICENSE-EXCEPTION.md", "THIRD
 # on every BCD release commit (2026-10-19).
 BCD_EMAIL = "190844990+thebcd69@users.noreply.github.com"
 PIN_REWRITES = Path.home() / "madeira-local" / "state" / "pin-rewrites.json"
-MIRRORS = {"FEX": "https://github.com/thebcd69/bcd-fex.git",
-           "wine": "https://github.com/thebcd69/bcd-wine.git",
-           "dxmt": "https://github.com/thebcd69/bcd-dxmt.git",
-           "madeira-dock": "https://github.com/thebcd69/bcd-dock.git"}
+MIRRORS = {"FEX": "https://github.com/Nichtpio1/bcd-fex.git",
+           "wine": "https://github.com/Nichtpio1/bcd-wine.git",
+           "dxmt": "https://github.com/Nichtpio1/bcd-dxmt.git",
+           "madeira-dock": "https://github.com/Nichtpio1/bcd-dock.git"}
 # Submodules the build never compiles (FEX's test binaries, range-v3's web pages): left out
 # of the source archive, which carries every other submodule at its pin, nested ones too.
 ARCHIVE_SKIP = ["FEX/External/fex-posixtest-bins", "FEX/External/fex-gvisor-tests-bins",
