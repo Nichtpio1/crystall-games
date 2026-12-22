@@ -1,0 +1,45 @@
+# Crystall Games: finds Steam's streaming functions in the client builds Dock supports (static, results on their own branch)
+name: Steam streaming layout
+on:
+  push:
+    branches: ["steam-remote*"]
+    paths: ["tools/steam-remote-layout.py", ".github/workflows/steam-remote.yml"]
+permissions:
+  contents: write
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        build: [january, september, november]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look
+        run: |
+          mkdir -p work && cd work
+          python3 - ${{ matrix.build }} <<'PY'
+          import hashlib, io, re, sys, urllib.request, zipfile
+          text = open('../app/Madeira/SteamRuntime.swift').read()
+          block = text[text.index('static let %s = Build(' % sys.argv[1]):]; block = block[:block.index('clientSHA256:')+100]
+          origin = re.search(r'static let origin = "([^"]+)"', text)[1]
+          wanted = re.search(r'clientSHA256: "(\w+)"', block)[1]
+          for name, sha in re.findall(r'file: "([^"]+)", bytes: [\d_]+,\s*sha256: "(\w+)"', block):
+              if not name.startswith('bins_'): continue
+              data = urllib.request.urlopen(origin+name).read()
+              assert hashlib.sha256(data).hexdigest() == sha
+              z = zipfile.ZipFile(io.BytesIO(data))
+              for n in z.namelist():
+                  if n.lower().endswith('steamclient64.dll'): open('client.dll', 'wb').write(z.read(n))
+          assert hashlib.sha256(open('client.dll', 'rb').read()).hexdigest() == wanted
+          PY
+          git clone -q https://github.com/Nichtpio1/bcd-dock.git dock
+          export OBJDUMP=$(ls /usr/bin/llvm-objdump* | sort -V | tail -1)
+          python3 ../tools/steam-remote-layout.py dock/tools/compare-client-wrappers.py client.dll out.txt || echo "failed: $?" >> out.txt
+          tail -3 out.txt | cut -c1-300
+      - name: Results
+        run: |
+          mkdir r && cp work/out.txt r/ && cd r && git init -q && git checkout -q -b x && git add . 
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "${GITHUB_SHA:0:8} ${{ matrix.build }}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git x:steam-remote-results-${{ matrix.build }}
