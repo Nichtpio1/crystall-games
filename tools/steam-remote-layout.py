@@ -52,12 +52,24 @@ for n, rva in enumerate(slots):
         say('    ids', [hex(c) for c in constants])
         say('    '+' ; '.join(body))
 
-# Events: the number is a constant beside the size of what is posted
-say('events')
-for number in range(1100000, 1100070):
+# The code around the events and the start of a stream, with the text it names
+def listing(title, begin, end):
+    say('code', title, hex(begin))
+    for a, t, c in p.disassemble(begin, end):
+        if t.startswith('int3'): continue
+        name = ''
+        if c is not None: name = ' ; '+(repr(p.string(c)) if not p.in_text(c) and p.string(c) else hex(c))
+        say('  '+hex(a)[2:], t+name)
+starts = {}
+for number, title in ((1100011, 'start stream'), (1100012, 'stop stream'), (1100019, 'authorization requested'), (1100020, 'authorization cancelled')):
     for m in re.finditer(re.escape(struct.pack('<I', number)), p.code):
         at = p.text[0]+m.start(); chunk = p.chunk(at)
-        if not chunk: continue
-        text = [(a, t) for a, t, _ in p.disassemble(*chunk) if at-70 <= a <= at+45]
-        if not any('0x%x' % number in t for _, t in text): continue
-        say('event +%d at %s in %s: %s' % (number-1100000, hex(at), hex(chunk[0]), ' ; '.join(t for _, t in text)))
+        if chunk: starts.setdefault(chunk, title)
+for text in (b'CRemoteClientJobStartStream timed out k_ERemoteClientWaitUILaunch\0', b'CRemoteDeviceJobStartStreaming timed out k_ERemoteClientWaitUIAudioPrepared\0',
+             b'CRemoteClientJobStartRemoteApp starting authorization flow with %llu (%s)\0', b'CRemoteDeviceJobAuthorizeDevice: unexpected authorization result %d\0'):
+    where = p.image.find(text)
+    if where < 0: say('no text', text); continue
+    for m in re.finditer(rb'[\x48\x4c]\x8d[\x05\x0d\x15\x1d\x25\x2d\x35\x3d]', p.code):
+        at = p.text[0]+m.start()
+        if at+7+struct.unpack_from('<i', p.image, at+3)[0] == where and p.chunk(at): starts.setdefault(p.chunk(at), text[:-1].decode())
+for (begin, end), title in sorted(starts.items()): listing(title, begin, min(end, begin+0x1c00))

@@ -34,7 +34,7 @@ jobs:
                   if n.lower().endswith('steamclient64.dll'): open('client.dll', 'wb').write(z.read(n))
           assert hashlib.sha256(open('client.dll', 'rb').read()).hexdigest() == wanted
           PY
-          git clone -q https://github.com/Nichtpio1/bcd-dock.git dock
+          git clone -q https://github.com/Nichtpio1/bcd-dock.git dock; git -C dock checkout -q f3e7b024e1735333fb2c26504bca155adb0b6196
           export OBJDUMP=$(ls /usr/bin/llvm-objdump* | sort -V | tail -1); echo "$OBJDUMP"; $OBJDUMP --version | head -2; ls -l
           python3 ../tools/steam-remote-layout.py dock/tools/compare-client-wrappers.py client.dll out.txt 2> err.txt || { echo "failed"; cat err.txt; } >> out.txt
           tail -3 out.txt | cut -c1-300
