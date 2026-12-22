@@ -852,6 +852,15 @@ void madeira_audio_set_paused(int paused)
 }
 
 /* Core Audio real-time thread. See ios_mix_stream for the constraints. */
+/* Crystall: what the game plays, for a stream to the player's PC (Natives/steamstream of crystall-ios). Runs on Core Audio's
+ * thread: the function must not wait. NULL ends it. */
+typedef void (*crystall_audio_tap_fn)(const float *samples, UInt32 frames, UInt32 channels, UInt32 rate);
+static _Atomic(crystall_audio_tap_fn) g_crystall_tap;
+__attribute__((visibility("default"), used)) void crystall_audio_set_tap(crystall_audio_tap_fn tap)
+{
+    atomic_store_explicit(&g_crystall_tap, tap, memory_order_release);
+}
+
 static OSStatus ios_audio_render_cb(void *refcon, AudioUnitRenderActionFlags *flags,
                                     const AudioTimeStamp *ts, UInt32 bus,
                                     UInt32 nframes, AudioBufferList *iodata) {
@@ -895,6 +904,10 @@ static OSStatus ios_audio_render_cb(void *refcon, AudioUnitRenderActionFlags *fl
         else if (out[k] < -1.0f) { out[k] = -1.0f; clamped++; }
     }
     if (clamped) atomic_fetch_add_explicit(&g_dev.clamped, clamped, memory_order_relaxed);
+    {
+        crystall_audio_tap_fn tap = atomic_load_explicit(&g_crystall_tap, memory_order_acquire);
+        if (tap) tap(out, nframes, dev_ch, dev_rate);
+    }
     if (atomic_load_explicit(&g_bg_mute, memory_order_relaxed))
         memset(out, 0, total * sizeof(float));
     atomic_fetch_add_explicit(&g_dev.cb_epoch, 1, memory_order_release);

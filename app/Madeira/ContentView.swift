@@ -3379,7 +3379,7 @@ struct TouchControlsOverlay: View {
                     if let pad = fold.bottom, !m.editing, !library.blocksGameplayTouch, BCDTabletopTouchpad.on {
                         BCDTabletopTouchpadSurface(area: pad, screen: geo.size)
                     }
-                    if (m.visible || m.editing) && !library.blocksGameplayTouch {
+                    if (m.visible || m.editing) && !library.blocksGameplayTouch && (session || m.editing || CrystallGameContext.shared.appID == nil) {   // Crystall Games: not over Crystall's game screen after a game ended
                         if !feel.hidden {   // madeira-bcd (round 604): hidden for want of a touch, the controls have no view at all
                             controls(geo.size, session: session)
                                 .opacity(m.editing ? 1.0 : m.opacity)

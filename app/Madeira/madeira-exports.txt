@@ -15,3 +15,9 @@ _bcd_frame_made_push_n
 # functions with dlsym(RTLD_DEFAULT, ...) when MADEIRA_POSTFX=1 (BCDPostFXEngine.m).
 _bcd_postfx_is_active
 _bcd_postfx_encode
+# Crystall (crystall-ios): is a game running, and a Steam stream to the player's PC, its sound and what the PC's player does
+_wine_process_is_running
+_crystall_audio_set_tap
+_winios_gamepad_set_state
+_winios_post_key
+_winios_pointer

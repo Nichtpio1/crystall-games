@@ -47,7 +47,7 @@ section() { printf '\n\n==== %s ====\n\n' "$1"; }
     # BCD's fork, which willfaust/madeira-dock does not have; the source this executable is built from is that commit plus tools/patch-dock-*.py.
     printf '\nCorresponding source: https://github.com/Nichtpio1/bcd-dock (commit %s), a copy of BCD'\''s fork of https://github.com/willfaust/madeira-dock,\n' \
         "$(git -C "$SRC" rev-parse HEAD 2>/dev/null || echo unknown)"
-    printf 'built with the changes that tools/patch-dock-*.py of https://github.com/thebcd69/bcd-games make to it.\n'
+    printf 'built with the changes that tools/patch-dock-*.py of https://github.com/Nichtpio1/crystall-games make to it.\n'
     section 'LICENSE-EXCEPTION.md (Madeira Converter Exception)'
     cat "$SRC/LICENSE-EXCEPTION.md"
     section 'COPYING (GNU General Public License, version 3)'
