@@ -198,6 +198,11 @@ struct CrystallGameScreen: View {
     @State private var confirmMicrosoftDelete = false
     @ObservedObject private var mojang = CrystallMojangDungeons.shared
 
+    @ObservedObject private var dock = MadeiraDockModel.shared
+
+    /// Steam games start through Valve's own client files. BCD downloads them in its settings, which Crystall's screen
+    /// does not have: they are offered right here, before Play.
+    private var needsSteamFiles: Bool { !dock.clientInstalled || dock.clientUnsupportedBuild != nil || dock.preparing }
     private var gameID: String { BCDLiveID.steam(appID) }
     private var hasMicrosoftCopy: Bool { appID == CrystallGameLayouts.dungeons }
     private var usesMicrosoft: Bool { hasMicrosoftCopy && copy == .microsoft }
@@ -250,6 +255,7 @@ struct CrystallGameScreen: View {
         .preferredColorScheme(.dark)
         .tint(CrystallLook.accent)
         .onAppear {
+            dock.refresh()
             guard hasMicrosoftCopy else { return }
             if let chosen = CrystallCopy.chosen(appID) {
                 copy = chosen
@@ -337,6 +343,8 @@ struct CrystallGameScreen: View {
                 downloading(download)
             } else if let game {
                 switch game.state {
+                case .ready where needsSteamFiles, .updateAvailable where needsSteamFiles:
+                    CrystallSteamFiles()
                 case .ready:
                     CrystallBigButton(title: "Play", symbol: "play.fill") { store.actions?.play(game) }
                     Text("Ready to play · \(CrystallLook.bytes(game.size)) on this device")
@@ -442,6 +450,31 @@ struct CrystallGameScreen: View {
             if let game {
                 Button { store.actions?.verify(game) } label: { Label("Check and repair files", systemImage: "checkmark.shield") }
                 Button(role: .destructive) { confirmDelete = true } label: { Label("Delete from this device", systemImage: "trash") }
+            }
+        }
+    }
+}
+
+/// Valve's client files (a one-time download from Valve's update servers, checked by SteamRuntimeInstaller).
+private struct CrystallSteamFiles: View {
+    @ObservedObject private var dock = MadeiraDockModel.shared
+    private var size: Int64 { Int64(SteamRuntimeFiles.packages.reduce(0) { $0 + $1.bytes }) }
+    private var replacing: Bool { dock.clientInstalled && dock.clientUnsupportedBuild != nil }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("One more step: Steam's files").font(.title3.weight(.bold))
+            Text("Steam games need a few of Steam's own files to start. Crystall gets them from Valve once (\(CrystallLook.bytes(size))). After that you can play.")
+                .font(.subheadline).foregroundStyle(.secondary)
+            if dock.preparing {
+                ProgressView("Getting Steam's files…").frame(maxWidth: .infinity)
+            } else {
+                if let error = dock.error {
+                    Label(error, systemImage: "exclamationmark.circle").font(.footnote).foregroundStyle(.red)
+                }
+                CrystallBigButton(title: dock.error == nil ? "Get Steam's files" : "Try again", symbol: "arrow.down.circle.fill") {
+                    dock.prepareClient(replacing: replacing)
+                }
             }
         }
     }
