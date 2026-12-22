@@ -35,8 +35,8 @@ jobs:
           assert hashlib.sha256(open('client.dll', 'rb').read()).hexdigest() == wanted
           PY
           git clone -q https://github.com/Nichtpio1/bcd-dock.git dock
-          export OBJDUMP=$(ls /usr/bin/llvm-objdump* | sort -V | tail -1)
-          python3 ../tools/steam-remote-layout.py dock/tools/compare-client-wrappers.py client.dll out.txt || echo "failed: $?" >> out.txt
+          export OBJDUMP=$(ls /usr/bin/llvm-objdump* | sort -V | tail -1); echo "$OBJDUMP"; $OBJDUMP --version | head -2; ls -l
+          python3 ../tools/steam-remote-layout.py dock/tools/compare-client-wrappers.py client.dll out.txt 2> err.txt || { echo "failed"; cat err.txt; } >> out.txt
           tail -3 out.txt | cut -c1-300
       - name: Results
         run: |

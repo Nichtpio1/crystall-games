@@ -9,7 +9,7 @@ import importlib.util, re, struct, sys
 
 spec = importlib.util.spec_from_file_location('wrappers', sys.argv[1])
 w = importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
-p, out = w.Image(sys.argv[2]), open(sys.argv[3], 'w')
+out = open(sys.argv[3], 'w'); p = w.Image(sys.argv[2])
 def say(*a): print(*a, file=out)
 
 say('sha256', p.sha256)
@@ -18,7 +18,7 @@ say('CSteamClient has', len(engine), 'slots')
 def field(rva):
     text = [t for _, t, _ in p.disassemble(*p.extent(rva))]
     return [m[1] for t in text for m in [re.match(r'mov rax, qword ptr \[r[a-z0-9]+ \+ (0x[0-9a-f]+)\]$', t)] if m], len(text)
-for slot in (8, 13, 43, 53, 54, 55, 56, 57, 58):
+for slot in range(len(engine)):
     try: say('engine slot', slot, hex(engine[slot]), 'returns field', *field(engine[slot]))
     except Exception as e: say('engine slot', slot, 'error', e)
 
@@ -33,7 +33,7 @@ for m in re.finditer(rb'[\x48\x4c]\x8d[\x05\x0d\x15\x1d\x25\x2d\x35\x3d]', p.cod
     for c in re.finditer(rb'\xe8', p.code):
         site = p.text[0]+c.start()
         if site+5+struct.unpack_from('<i', p.image, site+1)[0] == chunk[0]:
-            say('  built from', hex(site), '|', ' ; '.join(t for _, t, _ in p.disassemble(site, min(site+40, p.text[1]))[:7]))
+            say('  built from', hex(site), '|', ' ; '.join(t for _, t, _ in p.disassemble(site, min(site+90, p.text[1]))[:20]))
 
 WANTED = {'SetUIReadyForStream', 'StreamingAudioPreparationComplete', 'StreamingAudioFinished', 'ProcessStreamAvailable', 'ProcessStreamShutdown',
     'UpdateStreamClientResolution', 'ProcessStreamClientConnected', 'ProcessStreamClientDisconnected', 'UpdateStreamClientNetworkUtilization',
