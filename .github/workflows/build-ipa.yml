@@ -21,8 +21,9 @@ jobs:
     # Crystall Games: runs only in Nichtpio1/crystall-games
     if: github.repository == 'Nichtpio1/crystall-games'
     # Crystall: macos-26 (GitHub's standard arm64 image now). macos-15 arm64 runners stopped being handed out
-    # ("not acquired ... capacity constraints" on six runs in a row, 2026-12-14).
-    runs-on: macos-26
+    # ("not acquired ... capacity constraints" on six runs in a row, 2026-12-14). Since 2026-12-22 the macos-26 ones neither:
+    # the Intel ones are free, have the same Xcode 26.3, and BCD's build knows Intel Macs ("LOCAL (x86_64 Mac)").
+    runs-on: macos-15-intel
     # contents: write only so the token can see DRAFT releases, which is where
     # the Metal Shader Converter installer is kept (drafts are not public).
     # Nothing in this job creates, edits or pushes anything.
@@ -776,6 +777,13 @@ jobs:
 
       - name: Install llvm (need lld/llvm-dlltool for aarch64-windows PE cross target)
         run: |
+          # Homebrew has no ready-made llvm for Intel Macs any more (compiling it takes hours); the image brings 18, with lld in it
+          if [ "$(uname -m)" = x86_64 ]; then
+            L="$(brew --prefix llvm@18)/bin"
+            for t in lld llvm-dlltool llvm-objcopy; do [ -x "$L/$t" ] || { echo "::error::$L/$t is missing on this image"; exit 1; }; done
+            echo "$L" >> "$GITHUB_PATH"
+            exit 0
+          fi
           brew install llvm lld
           echo "$(brew --prefix llvm)/bin" >> "$GITHUB_PATH"
           echo "$(brew --prefix lld)/bin" >> "$GITHUB_PATH"
@@ -853,7 +861,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: wine/build-native
-          key: wine-native-v1-${{ steps.winerev.outputs.sha }}
+          key: wine-native-v1-${{ steps.winerev.outputs.sha }}${{ runner.arch == 'X64' && '-X64' || '' }}
 
       - name: "Build native wine (for host-side tools: widl/wrc/wmc)"
         if: steps.winenative.outputs.cache-hit != 'true'
@@ -879,7 +887,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: wine/build-native
-          key: wine-native-v1-${{ steps.winerev.outputs.sha }}
+          key: wine-native-v1-${{ steps.winerev.outputs.sha }}${{ runner.arch == 'X64' && '-X64' || '' }}
 
       - name: Diagnose native wine tools build
         run: |
@@ -2011,7 +2019,8 @@ jobs:
       - name: Install ninja/meson and fetch llvm-mingw
         shell: bash
         run: |
-          brew install ninja meson
+          command -v ninja >/dev/null || brew install ninja
+          brew install meson
           mkdir -p toolchains
           MINGW=toolchains/llvm-mingw-20260421-ucrt-macos-universal
           if [ -x "$MINGW/bin/arm64ec-w64-mingw32-clang++" ]; then
@@ -3977,7 +3986,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: wine/build-arm64ec
-          key: wine-arm64ec-${{ steps.winerev.outputs.sha }}-v1
+          key: wine-arm64ec-${{ steps.winerev.outputs.sha }}-v1${{ runner.arch == 'X64' && '-X64' || '' }}
 
       - name: Build extra Wine DLLs for arm64ec
         continue-on-error: true
@@ -4107,7 +4116,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: wine/build-arm64ec
-          key: wine-arm64ec-${{ steps.winerev.outputs.sha }}-v1
+          key: wine-arm64ec-${{ steps.winerev.outputs.sha }}-v1${{ runner.arch == 'X64' && '-X64' || '' }}
 
       # d3d10/avifil32/vulkan-1 stand-ins from Wine's .spec export lists:
       # Crysis Remastered imports all three and fails to load without them.
