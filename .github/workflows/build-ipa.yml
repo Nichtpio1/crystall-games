@@ -2273,7 +2273,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: FEX/build-arm64ec
-          key: fex-arm64ec-${{ steps.fexrev.outputs.sha }}-v2
+          key: fex-arm64ec-${{ steps.fexrev.outputs.sha }}-v2${{ runner.arch == 'X64' && '-X64' || '' }}
 
       - name: Build xtajit64.dll (FEX fixes, AVX opt-in)
         if: env.MINGW_OK == '1'
@@ -2282,12 +2282,21 @@ jobs:
           bash tools/crystall-check.sh python3 tests/host/check-turing-exec-recheck.py || echo "::warning title=BCD check::check-turing-exec-recheck failed (a check of BCD's, often of files its public repository leaves out); the build goes on"
           bash tools/build-xtajit64.sh
 
+      # "Verify committed PE DLLs" refuses the build without this module an hour later: say so now
+      - name: Check that xtajit64.dll was built
+        run: |
+          if ! LC_ALL=C grep -aqF 'ec-exit-pool-v1 madeira-bcd' app/Madeira/arm64ec-windows/xtajit64.dll; then
+            tail -n 25 FEX/build-arm64ec*.log 2>/dev/null || true
+            echo "::error title=xtajit64.dll was not built::$(cat FEX/build-arm64ec*.log 2>/dev/null | grep -iE -m 3 'error' | cut -c1-300 | tr '\n' ' ')"
+            exit 1
+          fi
+
       - name: Save FEX ARM64EC build
         if: steps.fexeccache.outputs.cache-hit != 'true' && hashFiles('FEX/build-arm64ec/Bin/libarm64ecfex.dll') != ''
         uses: actions/cache/save@v4
         with:
           path: FEX/build-arm64ec
-          key: fex-arm64ec-${{ steps.fexrev.outputs.sha }}-v2
+          key: fex-arm64ec-${{ steps.fexrev.outputs.sha }}-v2${{ runner.arch == 'X64' && '-X64' || '' }}
 
       # madeira-bcd: FEX's aarch64 WOW64 module (xtajit.dll, the 32-bit CPU
       # backend) was only ever built by hand (build/fex-wow64/build.sh). Built
@@ -2297,7 +2306,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: FEX/build-wow64
-          key: fex-wow64-${{ steps.fexrev.outputs.sha }}-v1
+          key: fex-wow64-${{ steps.fexrev.outputs.sha }}-v1${{ runner.arch == 'X64' && '-X64' || '' }}
 
       - name: Build xtajit.dll (WOW64, CPUID index fix)
         if: env.MINGW_OK == '1'
@@ -2309,7 +2318,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: FEX/build-wow64
-          key: fex-wow64-${{ steps.fexrev.outputs.sha }}-v1
+          key: fex-wow64-${{ steps.fexrev.outputs.sha }}-v1${{ runner.arch == 'X64' && '-X64' || '' }}
 
       - name: Restore LLVM 15.0.7 iOS build
         id: llvmcache
