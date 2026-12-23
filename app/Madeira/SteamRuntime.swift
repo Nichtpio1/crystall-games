@@ -323,6 +323,51 @@ private final class SteamRuntimeRedirects: NSObject, URLSessionTaskDelegate, @un
     }
 }
 
+/// Crystall: what Valve's client needs before it lets another device stream from here. Asked for a stream it first unlocks its own
+/// H.264 file (`libx264-142.dll.crypt`, with Steam's key for this account), and without that file it answers every request with
+/// "access denied" (14). The file is in Valve's codec package, which the client packages above leave out.
+extension SteamRuntimeFiles {
+    private static let streamFiles = ["libx264-142.dll.crypt", "libx264-142.dll.md5"]
+    /// The codec package of the 32-bit client's last manifest (January 2026's) and of the 64-bit client's.
+    private static let codecs32 = Package(file: "bins_codecs_win32.zip.6b4ae7fefdf9cd893140df9dc4026fbb644a3bf2", bytes: 11_208_316,
+                                          sha256: "f2e264360d8463b238d5398796d8ad8c757a2d44f10101a8dacec856b31efa5c")
+    private static let codecs64 = Package(file: "bins_codecs_win64.zip.8216c755efbb8503887f2fff15f958cf4b05157d", bytes: 13_244_990,
+                                          sha256: "532799cfdfba17fc60a19b86e5d1ded28b9bef01bf9c50bb21f9fac73caa8204")
+
+    /// Fetches the two files once, beside a start of the client that does not wait for them. A failure only leaves streaming out.
+    static func addStreamFiles(drive: URL) {
+        let root = drive.appendingPathComponent(relativeRoot, isDirectory: true)
+        let there = { streamFiles.allSatisfy { FileManager.default.fileExists(atPath: root.appendingPathComponent($0).path) } }
+        guard !there(), FileManager.default.fileExists(atPath: root.appendingPathComponent("steamclient64.dll").path) else { return }
+        Task.detached(priority: .utility) {
+            let package = installedBuild(drive: drive) == january ? codecs32 : codecs64
+            guard let url = URL(string: origin + package.file) else { return }
+            let configuration = URLSessionConfiguration.ephemeral
+            configuration.httpCookieStorage = nil; configuration.urlCredentialStorage = nil
+            let session = URLSession(configuration: configuration, delegate: SteamRuntimeRedirects(), delegateQueue: nil)
+            defer { session.invalidateAndCancel() }
+            for attempt in 1...3 {
+                do {
+                    let (archive, response) = try await session.data(from: url)
+                    guard (response as? HTTPURLResponse)?.statusCode == 200, archive.count == package.bytes,
+                          SHA256.hash(data: archive).map({ String(format: "%02x", $0) }).joined() == package.sha256 else {
+                        throw Failure.invalidPackage
+                    }
+                    var found: [String: Data] = [:]
+                    try unpack(archive) { name, bytes in if streamFiles.contains(name) { found[name] = bytes } }
+                    guard found.count == streamFiles.count else { throw Failure.invalidPackage }
+                    for (name, bytes) in found { try bytes.write(to: root.appendingPathComponent(name), options: .atomic) }
+                    SteamLog.event("[dock-client] streaming files added")
+                    return
+                } catch {
+                    SteamLog.event("[dock-client] streaming files: try \(attempt) failed (\(error.localizedDescription))")
+                    try? await Task.sleep(nanoseconds: 5_000_000_000)
+                }
+            }
+        }
+    }
+}
+
 /// Night round 2026-11-11 (A1 S7, A2 S7): which Valve client build is in the prefix.
 extension SteamRuntimeFiles {
     enum ClientStatus: Equatable {

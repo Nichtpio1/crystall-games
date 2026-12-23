@@ -2782,6 +2782,7 @@ struct ContentView: View {
             if !DockInstallers.installsOnly, SteamSignIn.flag("MADEIRA_DOCK_REGISTRY_REPAIR", default: true) {
                 SteamRuntimeFiles.repairRegistry(prefix: MadeiraDock.prefix, log: { logStore.log($0) })
             }
+            SteamRuntimeFiles.addStreamFiles(drive: MadeiraDock.drive)   // Crystall: a PC's Steam can stream the game from here
             if !DockInstallers.installsOnly {
                 DockCEGService.prepare(game, drive: MadeiraDock.drive, prefix: MadeiraDock.prefix)
                 // madeira-bcd (2026-10-21): Valve's client added Counter-Strike 2's dependency on the
