@@ -4345,6 +4345,7 @@ jobs:
       # madeira-bcd (round 630, G1 S3): the guest code around a call through NULL ([guest-code-at-fault], log only).
 
       - name: Fetch the VC++ runtime DLLs from Microsoft
+        timeout-minutes: 30
         shell: bash
         run: |
           set +e
@@ -4356,7 +4357,8 @@ jobs:
                 vcruntime140_threads.dll mfc140.dll mfc140u.dll"
           NWANT=$(echo $WANT | wc -w | tr -d ' ')
           command -v cabextract >/dev/null 2>&1 || brew install cabextract
-          command -v msiextract >/dev/null 2>&1 || brew install msitools
+          # Only a second way in, and on Intel Homebrew builds it and all it needs from source (over an hour)
+          [ "$(uname -m)" = x86_64 ] || command -v msiextract >/dev/null 2>&1 || brew install msitools
 
           # tools/fetch-cached.sh: the plain curl call here; on the owner's Mac (BCD_DOWNLOAD_CACHE) only when Microsoft's copy changed
           bash tools/fetch-cached.sh /tmp/vcr.exe https://aka.ms/vs/17/release/vc_redist.x64.exe \
