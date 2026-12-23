@@ -15,6 +15,16 @@ import UIKit
 // move a bar, LB and RB change the page, B goes back (a question, a page, then the game), and
 // Menu closes it.
 
+/// Crystall: the menu's colours, one flat violet on a dark panel.
+enum CrystallMenuLook {
+    static let panel = Color(red: 0.118, green: 0.090, blue: 0.188)
+    static let tile = Color(red: 0.173, green: 0.137, blue: 0.267)
+    static let accent = Color(red: 0.545, green: 0.275, blue: 0.784)
+    static let soft = Color(red: 0.788, green: 0.604, blue: 0.949)
+    /// The page that holds the tabs, and the home section drawn as tiles.
+    static let more = "home.more", tiles = "home.tiles"
+}
+
 struct BCDInGameMenu: View {
     enum Presentation { case overlay, sheet }
 
@@ -34,16 +44,24 @@ struct BCDInGameMenu: View {
         self.presentation = presentation
         _focus = StateObject(wrappedValue: focus ?? BCDFocus(watchControllers: false))
         _tab = State(initialValue: model.initialTab)
-        _pages = State(initialValue: model.initialPage.map { [$0] } ?? [])
+        // Crystall: asked for another tab than the first, the menu opens at the tabs
+        _pages = State(initialValue: model.initialPage.map { [$0] }
+                       ?? (model.initialTab != .game && model.source.home() != nil ? [CrystallMenuLook.more] : []))
     }
 
     private var source: BCDSessionMenuSource { model.source }
     private var pad: Bool { horizontal == .regular && vertical == .regular }
+    /// Crystall: the tabs show on their page behind the home page, or at once where the source has no home page.
+    private var atTabs: Bool { pages.last == CrystallMenuLook.more || (pages.isEmpty && source.home() == nil) }
+    private var battery: Int? {
+        let level = UIDevice.current.batteryLevel
+        return level >= 0 ? Int((level * 100).rounded()) : nil
+    }
 
     var body: some View {
         GeometryReader { geo in
             let wide = geo.size.width > geo.size.height
-            ZStack(alignment: wide ? .leading : .bottom) {
+            ZStack(alignment: wide ? .center : .bottom) {
                 if presentation == .overlay {
                     BCDSessionStyle.dim
                         .contentShape(Rectangle())
@@ -53,18 +71,10 @@ struct BCDInGameMenu: View {
                 }
                 panel
                     .frame(width: panelWidth(geo.size, wide: wide), height: panelHeight(geo.size, wide: wide))
-                    .background(BCDSessionStyle.panel.opacity(0.98), in: RoundedRectangle(cornerRadius: corner, style: .continuous))
-                    .overlay(alignment: .top) {
-                        // The logo's light along the top edge, drawn once.
-                        LinearGradient(colors: [BCDStyle.violet.opacity(0.22), .clear], startPoint: .top, endPoint: .bottom)
-                            .frame(height: 90)
-                            .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
-                            .allowsHitTesting(false)
-                    }
+                    .background(CrystallMenuLook.panel, in: RoundedRectangle(cornerRadius: corner, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: corner, style: .continuous).strokeBorder(BCDStyle.stroke, lineWidth: 1))
-                    .padding(.leading, wide && presentation == .overlay ? insets.leading + 12 : 0)
                     .padding(.bottom, !wide && presentation == .overlay ? insets.bottom + 8 : 0)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: wide ? .leading : .bottom)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: wide ? .center : .bottom)
             }
             .frame(width: geo.size.width, height: geo.size.height)
         }
@@ -72,6 +82,7 @@ struct BCDInGameMenu: View {
         .environmentObject(focus)
         .foregroundStyle(BCDStyle.text)
         .onAppear {
+            if !UIDevice.current.isBatteryMonitoringEnabled { UIDevice.current.isBatteryMonitoringEnabled = true }
             if let id = model.initialQuestion, let row = rowsShown.first(where: { $0.id == id }), row.confirm != nil { asking = row }
             installButtons()
             focusFirst()
@@ -90,13 +101,13 @@ struct BCDInGameMenu: View {
 
     private func panelWidth(_ size: CGSize, wide: Bool) -> CGFloat {
         if presentation == .sheet { return size.width }
-        if wide { return min(pad ? 470 : 410, max(320, size.width * 0.5)) }
+        if wide { return min(pad ? 580 : 540, size.width - insets.leading - insets.trailing - 24) }
         return min(pad ? 600 : size.width - 16, size.width - 16)
     }
 
     private func panelHeight(_ size: CGSize, wide: Bool) -> CGFloat {
         if presentation == .sheet { return size.height }
-        if wide { return max(240, size.height - insets.top - insets.bottom - 24) }
+        if wide { return min(pad ? 640 : 560, max(240, size.height - insets.top - insets.bottom - 24)) }
         return min(size.height * (pad ? 0.7 : 0.8), size.height - insets.top - insets.bottom - 24)
     }
 
@@ -106,7 +117,7 @@ struct BCDInGameMenu: View {
         VStack(alignment: .leading, spacing: 0) {
             header
                 .padding(.horizontal, 18).padding(.top, 16).padding(.bottom, 10)
-            if asking == nil && pages.isEmpty && source.tabs.count > 1 {
+            if asking == nil && atTabs && source.tabs.count > 1 {
                 tabBar.padding(.horizontal, 14).padding(.bottom, 8)
             }
             Rectangle().fill(BCDStyle.stroke.opacity(0.8)).frame(height: 1)
@@ -115,10 +126,14 @@ struct BCDInGameMenu: View {
                     VStack(alignment: .leading, spacing: 16) {
                         if let asking, let question = asking.confirm {
                             confirmCard(asking, question)
+                        } else if atTabs {
+                            ForEach(source.sections(tab)) { section($0) }
                         } else if let id = pages.last {
                             pageContent(id)
                         } else {
-                            ForEach(source.sections(tab)) { section($0) }
+                            ForEach(source.home() ?? []) { part in
+                                if part.id == CrystallMenuLook.tiles { tiles(part.rows) } else { section(part) }
+                            }
                         }
                     }
                     .padding(.horizontal, 14).padding(.vertical, 14)
@@ -153,6 +168,13 @@ struct BCDInGameMenu: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 8)
+            if pages.isEmpty, asking == nil, let battery {
+                Label("\(battery)%", systemImage: battery <= 20 ? "battery.25" : "battery.100")
+                    .font(BCDStyle.label(13).monospacedDigit())
+                    .foregroundStyle(battery <= 20 ? BCDStyle.alert : BCDStyle.textSoft)
+                    .frame(height: 36)
+                    .accessibilityLabel("Battery \(battery) percent")
+            }
             Button { source.close() } label: {
                 Image(systemName: "xmark").font(.system(size: 14, weight: .heavy))
                     .frame(width: 36, height: 36)
@@ -167,6 +189,7 @@ struct BCDInGameMenu: View {
 
     private var pageTitle: String {
         if asking != nil { return source.title }
+        if pages.last == CrystallMenuLook.more { return "More settings" }
         if let id = pages.last { return source.page(id)?.title ?? source.title }
         return source.title
     }
@@ -213,6 +236,32 @@ struct BCDInGameMenu: View {
 
     // MARK: Sections and rows
 
+    /// Crystall: the home page's large buttons side by side, two by two where the panel is narrow.
+    private func tiles(_ rows: [BCDMenuRow]) -> some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 104), spacing: 10)], spacing: 10) {
+            ForEach(rows) { item in
+                let destructive = item.kind == .action(primary: false, destructive: true)
+                Button { activate(item) } label: {
+                    VStack(spacing: 8) {
+                        Image(systemName: item.symbol ?? "circle").font(.system(size: 22, weight: .semibold))
+                            .foregroundStyle(destructive ? BCDStyle.alert : CrystallMenuLook.soft)
+                            .frame(height: 26)
+                        Text(item.title).font(BCDStyle.label(13)).lineLimit(1).minimumScaleFactor(0.75)
+                            .foregroundStyle(destructive ? BCDStyle.alert : BCDStyle.text)
+                    }
+                    .padding(.horizontal, 6)
+                    .frame(maxWidth: .infinity, minHeight: 80)
+                    .background(CrystallMenuLook.tile, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .disabled(!item.enabled)
+                .opacity(item.enabled ? 1 : 0.45)
+                .focusable(item, id: "menu.row." + item.id, radius: 16) { activate(item) }
+            }
+        }
+    }
+
     private func section(_ section: BCDMenuSection) -> some View {
         VStack(alignment: .leading, spacing: 7) {
             if let title = section.title { BCDEyebrow(text: title).padding(.leading, 4) }
@@ -225,8 +274,7 @@ struct BCDInGameMenu: View {
                         row(item)
                     }
                 }
-                .background(BCDStyle.surface.opacity(0.85), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(BCDStyle.stroke, lineWidth: 1))
+                .background(CrystallMenuLook.tile.opacity(0.7), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
         }
     }
@@ -244,10 +292,9 @@ struct BCDInGameMenu: View {
             if primary {
                 Button { activate(row) } label: {
                     Label(row.title, systemImage: row.symbol ?? "play.fill")
-                        .font(BCDStyle.label(17)).foregroundStyle(BCDStyle.onAccent)
+                        .font(BCDStyle.label(17)).foregroundStyle(Color.white)
                         .frame(maxWidth: .infinity, minHeight: 50)
-                        .background(BCDStyle.glow, in: Capsule())
-                        .shadow(color: BCDStyle.fuchsia.opacity(0.3), radius: 10, y: 3)
+                        .background(CrystallMenuLook.accent, in: Capsule())
                 }
                 .buttonStyle(.plain)
                 .focusable(row, id: id, radius: 25) { activate(row) }
@@ -272,7 +319,7 @@ struct BCDInGameMenu: View {
                 HStack {
                     titles(row, tint: BCDStyle.text)
                     Spacer(minLength: 8)
-                    Text(verbatim: text).font(BCDStyle.label(14).monospacedDigit()).foregroundStyle(BCDStyle.lavender)
+                    Text(verbatim: text).font(BCDStyle.label(14).monospacedDigit()).foregroundStyle(CrystallMenuLook.soft)
                 }
                 BCDValueBar(value: value, range: range, step: step) { new in run { source.slide(row.id, new) } }
                     .frame(height: 28)
@@ -297,7 +344,7 @@ struct BCDInGameMenu: View {
             plainRow(row, id: id, tint: BCDStyle.text) {
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                     .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(selected ? AnyShapeStyle(BCDStyle.glow) : AnyShapeStyle(BCDStyle.textSoft.opacity(0.6)))
+                    .foregroundStyle(selected ? AnyShapeStyle(CrystallMenuLook.accent) : AnyShapeStyle(BCDStyle.textSoft.opacity(0.6)))
             } action: { activate(row) }
                 .accessibilityAddTraits(selected ? .isSelected : [])
         case .note(let tone):
@@ -344,7 +391,7 @@ struct BCDInGameMenu: View {
                         .accessibilityHidden(true)
                 } else if let symbol = row.symbol {
                     Image(systemName: symbol).font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(tint == BCDStyle.text ? BCDStyle.lavender : tint)
+                        .foregroundStyle(tint == BCDStyle.text ? CrystallMenuLook.soft : tint)
                         .frame(width: 22)
                 }
                 titles(row, tint: tint)
@@ -382,7 +429,7 @@ struct BCDInGameMenu: View {
                             .foregroundStyle(on ? Color.white : BCDStyle.text)
                             .padding(.horizontal, 13).frame(minHeight: 34)
                             .background {
-                                if on { Capsule().fill(BCDStyle.glow) } else { Capsule().fill(BCDStyle.surfaceRaised) }
+                                if on { Capsule().fill(CrystallMenuLook.accent) } else { Capsule().fill(BCDStyle.surfaceRaised) }
                             }
                             .overlay(Capsule().strokeBorder(BCDStyle.stroke, lineWidth: on ? 0 : 1))
                             .contentShape(Capsule())
@@ -430,7 +477,7 @@ struct BCDInGameMenu: View {
                         .font(BCDStyle.label(16)).foregroundStyle(.white)
                         .frame(maxWidth: .infinity, minHeight: 48)
                         .background {
-                            if answer.destructive { Capsule().fill(BCDStyle.alert.opacity(0.85)) } else { Capsule().fill(BCDStyle.glow) }
+                            if answer.destructive { Capsule().fill(BCDStyle.alert.opacity(0.85)) } else { Capsule().fill(CrystallMenuLook.accent) }
                         }
                 }
                 .buttonStyle(.plain)
@@ -438,7 +485,7 @@ struct BCDInGameMenu: View {
                 .id("menu.confirm." + answer.id)
             }
             Button { asking = nil } label: {
-                Text("Cancel").font(BCDStyle.label(16)).foregroundStyle(BCDStyle.lavender)
+                Text("Cancel").font(BCDStyle.label(16)).foregroundStyle(CrystallMenuLook.soft)
                     .frame(maxWidth: .infinity, minHeight: 46)
                     .background(BCDStyle.surfaceRaised, in: Capsule())
             }
@@ -481,7 +528,7 @@ struct BCDInGameMenu: View {
     }
 
     private func cycle(_ step: Int) {
-        guard asking == nil, pages.isEmpty else { return }
+        guard asking == nil, atTabs else { return }
         let all = source.tabs
         guard let index = all.firstIndex(of: tab), !all.isEmpty else { return }
         tab = all[(index + step + all.count) % all.count]
@@ -493,8 +540,9 @@ struct BCDInGameMenu: View {
 
     /// The rows shown now, to find the one the ring is on.
     private var rowsShown: [BCDMenuRow] {
+        if atTabs { return source.sections(tab).flatMap(\.rows) }
         if let id = pages.last { return source.page(id)?.sections.flatMap(\.rows) ?? [] }
-        return source.sections(tab).flatMap(\.rows)
+        return (source.home() ?? []).flatMap(\.rows)
     }
 
     private func adjust(_ row: BCDMenuRow, by step: Int) {
@@ -531,7 +579,7 @@ struct BCDInGameMenu: View {
             (BCDHint(button: .b, title: backTitle), { back() }),
             (BCDHint(button: .menu, title: "Close"), { source.close() }),
         ]
-        if asking == nil && pages.isEmpty && source.tabs.count > 1 {
+        if asking == nil && atTabs && source.tabs.count > 1 {
             list += [(BCDHint(button: .leftShoulder, title: "Previous"), { cycle(-1) }),
                      (BCDHint(button: .rightShoulder, title: "Next"), { cycle(1) })]
         }
@@ -579,7 +627,7 @@ struct BCDSwitch: View {
     var body: some View {
         ZStack(alignment: on ? .trailing : .leading) {
             Capsule()
-                .fill(on ? AnyShapeStyle(BCDStyle.glow) : AnyShapeStyle(BCDStyle.surfaceRaised))
+                .fill(on ? AnyShapeStyle(CrystallMenuLook.accent) : AnyShapeStyle(BCDStyle.surfaceRaised))
                 .overlay(Capsule().strokeBorder(BCDStyle.stroke, lineWidth: on ? 0 : 1))
             Circle().fill(Color.white).frame(width: 22, height: 22).padding(3)
                 .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
@@ -604,7 +652,7 @@ struct BCDValueBar: View {
             let width = proxy.size.width
             ZStack(alignment: .leading) {
                 Capsule().fill(BCDStyle.surfaceRaised).frame(height: 6)
-                Capsule().fill(BCDStyle.glow).frame(width: max(6, width * fraction), height: 6)
+                Capsule().fill(CrystallMenuLook.accent).frame(width: max(6, width * fraction), height: 6)
                 Circle().fill(Color.white).frame(width: 22, height: 22)
                     .shadow(color: .black.opacity(0.3), radius: 2, y: 1)
                     .offset(x: max(0, min(width - 22, width * fraction - 11)))

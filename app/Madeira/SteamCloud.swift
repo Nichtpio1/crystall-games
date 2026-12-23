@@ -754,6 +754,9 @@ struct SteamCloudPlan: Equatable, Sendable {
     /// the marks below.
     var settled: [String: String] = [:]
 
+    /// Crystall: the SHA-1 of an empty file
+    static let emptySHA = Data(Insecure.SHA1.hash(data: Data()))
+
     static func hex(_ data: Data) -> String { data.map { String(format: "%02x", $0) }.joined() }
 
     /// Record marks besides a SHA-1. `missing:<sha>`: a save synced here at
@@ -779,6 +782,8 @@ struct SteamCloudPlan: Equatable, Sendable {
                 // A save that was missing here and is back is a new file, not a
                 // change of the synced one: never copied over the cloud's unasked.
                 let cloud = hex(entry.cloudSHA), local = hex(entry.localSHA)
+                // Crystall: Steam's storage refuses empty files, and an empty save is never worth more than the cloud's.
+                if entry.localSHA == emptySHA, let known, !marked, known == cloud { break }
                 if let known, !marked, known == cloud, known != local { plan.upload.append(entry) }
                 else if let known, !marked, known == local, known != cloud { plan.download.append(entry) }
                 else { plan.conflicts.append(entry) }
@@ -800,7 +805,8 @@ struct SteamCloudPlan: Equatable, Sendable {
             case .localOnly:
                 // New on this device. A file the cloud once had and no longer has was
                 // deleted elsewhere: it is not sent back.
-                if known == nil, !entry.localSHA.isEmpty { plan.upload.append(entry) }
+                // Crystall: not an empty file. Steam's storage refuses it (HTTP 403).
+                if known == nil, !entry.localSHA.isEmpty, entry.localSHA != emptySHA { plan.upload.append(entry) }
             }
         }
         return plan

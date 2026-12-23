@@ -1503,7 +1503,14 @@ struct ContentView: View {
         if library.cloudBypass == appID { library.cloudBypass = nil; return true }
         guard let hold = SteamOwnedLibrary.shared.cloudHold(appID) else { return true }
         library.cloudRetry = retry
-        if hold == .stale { cloudWait(appID); return false }
+        // Crystall: a sync that runs, or a check that failed, is waited for or done again before anything is asked
+        let again: Bool
+        switch hold {
+        case .stale, .syncing: again = true
+        case .unchecked: again = !DockOffline.networkDown
+        case .conflict: again = false
+        }
+        if again { cloudWait(appID); return false }
         LogStore.shared.log("[steam-cloud] app=\(appID) before-play: held \(hold)")
         library.cloudNotice = cloudNotice(appID, name: name, hold: hold)
         return false

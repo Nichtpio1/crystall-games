@@ -452,6 +452,44 @@ struct BCDSessionLiveLayer: View {
         return BCDMenuMore.arrange(own, tab: tab)   // madeira-bcd (2026-10-25, round 604): pause, windows, picture, touch feel, debug channels (BCDMenuMore.swift)
     }
 
+    // MARK: Home (Crystall)
+
+    /// Crystall: the first page. Its rows are the tabs' own, so each does what it does there.
+    func home() -> [BCDMenuSection]? {
+        let game = sections(.game)
+        func row(_ id: String, in list: [BCDMenuSection]) -> BCDMenuRow? { list.lazy.flatMap(\.rows).first { $0.id == id } }
+        var out: [BCDMenuSection] = []
+        if var resume = row("resume", in: game) {
+            if resume.title == "Resume" { resume.title = "Keep playing" }
+            out.append(BCDMenuSection(id: "home.resume", rows: [resume]))
+        }
+        let touch = BCDTouchLive.shared.menuState
+        var tiles = [
+            BCDMenuRow(id: "keyboard", title: "Keyboard", symbol: "keyboard", kind: .action()),
+            BCDMenuRow(id: "home.buttons", title: touch.visible ? "Hide buttons" : "Show buttons",
+                       symbol: touch.visible ? "hand.tap.fill" : "hand.tap", kind: .action()),
+            BCDMenuRow(id: "shot", title: "Screenshot", symbol: "camera", kind: .action()),
+        ]
+        let quit = row("quit", in: game)
+        if let quit { tiles.append(quit) }
+        out.append(BCDMenuSection(id: CrystallMenuLook.tiles, rows: tiles))
+        // a game that is closing, or does not close: its words in place of the button
+        if quit == nil, let words = game.first(where: { $0.id == "quit" }) { out.append(words) }
+        if let cloud = game.first(where: { $0.id == "cloud" }) { out.append(cloud) }
+        var settings: [BCDMenuRow] = []
+        if var fps = row("fps", in: displaySections) { fps.detail = nil; settings.append(fps) }
+        if let speed = row("speed", in: controlSections) { settings.append(speed) }
+        if touch.visible {
+            settings.append(BCDMenuRow(id: "home.opacity", title: "How visible the buttons are",
+                                       kind: .slider(touch.opacity, touch.opacityRange, step: 0.05, text: "\(Int((touch.opacity * 100).rounded()))%")))
+        }
+        if !settings.isEmpty { out.append(BCDMenuSection(id: "home.settings", rows: settings)) }
+        out.append(BCDMenuSection(id: "home.all", rows: [
+            BCDMenuRow(id: CrystallMenuLook.more, title: "More settings", symbol: "slider.horizontal.3", kind: .page(CrystallMenuLook.more, value: nil)),
+        ]))
+        return out
+    }
+
     // MARK: Game
 
     private var gameSections: [BCDMenuSection] {
@@ -740,6 +778,7 @@ struct BCDSessionLiveLayer: View {
         switch row {
         case "resume": close()
         case "desktop.home": model.showDesktopHome()
+        case "home.buttons": BCDTouchLive.shared.setVisible(!BCDTouchLive.shared.menuState.visible)   // Crystall
         case "keyboard":
             model.menu = false
             LibraryKeyboard.show()
@@ -821,6 +860,7 @@ struct BCDSessionLiveLayer: View {
         if BCDHUDMenu.owns(row) { return applyHUD(BCDHUDMenu.slide(row, value, BCDHUDState.shared.setup)) }
         switch row {
         case "speed": if input.relative { input.sensRel = value } else { input.sensAbs = value }
+        case "home.opacity": BCDTouchLive.shared.setOpacity(value)   // Crystall
         case "bind.vertical":
             model.padMouseVertical = abs(value - 1) < 0.01 ? 1 : value
             model.saveCurrentProfile()

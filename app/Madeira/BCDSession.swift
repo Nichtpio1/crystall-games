@@ -137,6 +137,9 @@ struct BCDLogLine: Identifiable, Equatable {
     var subtitle: String { get }
     var tabs: [BCDSessionTab] { get }
     func sections(_ tab: BCDSessionTab) -> [BCDMenuSection]
+    /// Crystall: the menu's first page, what a player needs most; the tabs are behind its "More settings".
+    /// nil: the menu starts at the tabs.
+    func home() -> [BCDMenuSection]?
     func page(_ id: String) -> BCDMenuPage?
     /// The live log's newest lines (the log page).
     func logLines() -> [BCDLogLine]
@@ -150,6 +153,10 @@ struct BCDLogLine: Identifiable, Equatable {
     func pageShown(_ id: String?)
     /// Resume: the menu closes.
     func close()
+}
+
+extension BCDSessionMenuSource {
+    func home() -> [BCDMenuSection]? { nil }
 }
 
 /// A controller's buttons while the menu is open.
