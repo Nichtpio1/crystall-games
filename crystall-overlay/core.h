@@ -11,7 +11,7 @@
 /* The slot (in bytes) of the interface function one of steam_api64.dll's flat functions jumps to:
  *     mov rax,[rcx] ; jmp [rax+disp]
  * -1 when the code is anything else; nothing is replaced then. */
-static int co_slot(const unsigned char *code)
+static inline int co_slot(const unsigned char *code)
 {
     int disp;
     size_t i = 3;
@@ -26,7 +26,7 @@ static int co_slot(const unsigned char *code)
 }
 
 /* An http or https address of printable characters, short enough to pass on. */
-static int co_is_page(const char *url)
+static inline int co_is_page(const char *url)
 {
     size_t n = 0;
     if (!url || (strncmp(url, "https://", 8) && strncmp(url, "http://", 7))) return 0;
@@ -35,7 +35,7 @@ static int co_is_page(const char *url)
 }
 
 /* A protocol a game asks the overlay's browser to hand back ("ms-xal-..."): letters, digits, '+', '-' and '.', a letter first. */
-static int co_is_protocol(const char *name)
+static inline int co_is_protocol(const char *name)
 {
     size_t n = 0;
     if (!name || !((name[0] >= 'a' && name[0] <= 'z') || (name[0] >= 'A' && name[0] <= 'Z'))) return 0;
@@ -47,7 +47,7 @@ static int co_is_protocol(const char *name)
 }
 
 /* The answer file's text as the address given to the game: one line of printable characters. Its length, or 0 for "closed without signing in". */
-static size_t co_answer(char *text, size_t n)
+static inline size_t co_answer(char *text, size_t n)
 {
     size_t i;
     while (n && (unsigned char)text[n - 1] <= 0x20) n--;
