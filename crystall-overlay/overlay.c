@@ -12,6 +12,7 @@
 // The addresses hold sign-in codes: the log never shows them, and both files are deleted as soon as they are read.
 #include <windows.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include "core.h"
 
 #define PARENT "C:\\ProgramData\\Crystall"
@@ -68,6 +69,15 @@ static void push_active(int on)
     push(&e);
 }
 
+static int readable(const void *p, size_t n, int write)
+{
+    MEMORY_BASIC_INFORMATION m;
+    DWORD ok = PAGE_READWRITE | PAGE_WRITECOPY | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY;
+    if (!write) ok |= PAGE_READONLY | PAGE_EXECUTE_READ;
+    if (!p || !VirtualQuery(p, &m, sizeof m) || m.State != MEM_COMMIT || !(m.Protect & ok) || (m.Protect & PAGE_GUARD)) return 0;
+    return (const char *)p + n <= (const char *)m.BaseAddress + m.RegionSize;
+}
+
 /* ---- the callbacks steam_api64.dll fetches: ours first, then Valve's ---- */
 
 static char WINAPI get_callback(int pipe, CallbackMsg *msg)
@@ -101,6 +111,28 @@ static void WINAPI free_callback(int pipe)
     if (!ours) g_free(pipe);
 }
 
+/* A game may have named its protocol before this file was ready: Microsoft's library uses "ms-xal-" and the game's number, which the
+ * game's program holds as text. */
+static void find_protocol(char *out)
+{
+    static const char want[] = "ms-xal-";
+    char *base = (char *)GetModuleHandleA(NULL);
+    IMAGE_NT_HEADERS *nt = (IMAGE_NT_HEADERS *)(base + ((IMAGE_DOS_HEADER *)base)->e_lfanew);
+    IMAGE_SECTION_HEADER *s = IMAGE_FIRST_SECTION(nt);
+    int i, k;
+    for (i = 0; i < nt->FileHeader.NumberOfSections; i++) {
+        const char *p = base + s[i].VirtualAddress, *end = p + s[i].Misc.VirtualSize;
+        if ((s[i].Characteristics & IMAGE_SCN_MEM_EXECUTE) || !(s[i].Characteristics & IMAGE_SCN_CNT_INITIALIZED_DATA) || !readable(p, 1, 0)) continue;
+        while (end - p > 40 && (p = memchr(p, 'm', (size_t)(end - p) - 40))) {
+            if (!memcmp(p, want, 7)) {
+                for (k = 7; k < 39 && ((p[k] >= '0' && p[k] <= '9') || (p[k] >= 'a' && p[k] <= 'f')); k++) {}
+                if (k >= 15) { memcpy(out, p, (size_t)k); out[k] = 0; return; }
+            }
+            p++;
+        }
+    }
+}
+
 /* ---- the interface functions ---- */
 
 static char WINAPI overlay_enabled(void *self) { (void)self; return 1; }
@@ -128,8 +160,10 @@ static void WINAPI open_page(void *self, const char *url, int mode)
 
     if (!co_is_page(url)) return;                        /* the game's own "you can close this" page: the sheet is closed already */
     EnterCriticalSection(&g_lock);
-    lstrcpyA(protocol, g_protocol[0] ? g_protocol : "-");
+    lstrcpyA(protocol, g_protocol);
     LeaveCriticalSection(&g_lock);
+    if (!protocol[0]) find_protocol(protocol);
+    if (!protocol[0]) lstrcpyA(protocol, "-");
     CreateDirectoryA(PARENT, NULL);
     CreateDirectoryA(FOLDER, NULL);
     snprintf(name, sizeof name, "%020llu-%lu-%ld", (unsigned long long)GetTickCount64(), GetCurrentProcessId(), InterlockedIncrement(&counter));
@@ -158,15 +192,6 @@ static void WINAPI open_page(void *self, const char *url, int mode)
 }
 
 /* ---- the exchange of the pointers ---- */
-
-static int readable(const void *p, size_t n, int write)
-{
-    MEMORY_BASIC_INFORMATION m;
-    DWORD ok = PAGE_READWRITE | PAGE_WRITECOPY | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY;
-    if (!write) ok |= PAGE_READONLY | PAGE_EXECUTE_READ;
-    if (!p || !VirtualQuery(p, &m, sizeof m) || m.State != MEM_COMMIT || !(m.Protect & ok) || (m.Protect & PAGE_GUARD)) return 0;
-    return (const char *)p + n <= (const char *)m.BaseAddress + m.RegionSize;
-}
 
 /* Gives `object` a copy of its table; the caller changes slots in it before the object uses it. */
 static void **copy_table(void ***object, int *slots)

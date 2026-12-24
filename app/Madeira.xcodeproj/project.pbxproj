@@ -313,6 +313,7 @@
 		A1F46007 /* BCDScreenshotLive.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F46007 /* BCDScreenshotLive.swift */; };
 		A1F46008 /* BCDFrameRing.c in Sources */ = {isa = PBXBuildFile; fileRef = A2F46008 /* BCDFrameRing.c */; };
 		A1F4600A /* BCDScreenshotShrink.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F4600A /* BCDScreenshotShrink.swift */; };
+		C7A1516000000000000000B1 /* CrystallSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A1516000000000000000F1 /* CrystallSignIn.swift */; };
 		A1F4600B /* BCDOpenURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F4600B /* BCDOpenURL.swift */; };
 		A1000BB4 /* BCDSessionLive.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000BB4 /* BCDSessionLive.swift */; };
 		A1004721 /* BCDGyroLive.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2004721 /* BCDGyroLive.swift */; };
@@ -862,6 +863,7 @@
 		A2F46008 /* BCDFrameRing.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BCDFrameRing.c; sourceTree = "<group>"; };
 		A2F46009 /* BCDFrameRing.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BCDFrameRing.h; sourceTree = "<group>"; };
 		A2F4600A /* BCDScreenshotShrink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BCDScreenshotShrink.swift; sourceTree = "<group>"; };
+		C7A1516000000000000000F1 /* CrystallSignIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrystallSignIn.swift; sourceTree = "<group>"; };
 		A2F4600B /* BCDOpenURL.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BCDOpenURL.swift; sourceTree = "<group>"; };
 		A2000BB4 /* BCDSessionLive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BCDSessionLive.swift; sourceTree = "<group>"; };
 		A2004721 /* BCDGyroLive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BCDGyroLive.swift; sourceTree = "<group>"; };
@@ -1409,6 +1411,7 @@
 				A2F46008 /* BCDFrameRing.c */,
 				A2F46009 /* BCDFrameRing.h */,
 				A2F4600A /* BCDScreenshotShrink.swift */,
+				C7A1516000000000000000F1 /* CrystallSignIn.swift */,
 				A2F4600B /* BCDOpenURL.swift */,
 				A2000BB4 /* BCDSessionLive.swift */,
 				A2004721 /* BCDGyroLive.swift */,
@@ -2125,6 +2128,7 @@
 				A1F46007 /* BCDScreenshotLive.swift in Sources */,
 				A1F46008 /* BCDFrameRing.c in Sources */,
 				A1F4600A /* BCDScreenshotShrink.swift in Sources */,
+				C7A1516000000000000000B1 /* CrystallSignIn.swift in Sources */,
 				A1F4600B /* BCDOpenURL.swift in Sources */,
 				A1000BB4 /* BCDSessionLive.swift in Sources */,
 				A1004721 /* BCDGyroLive.swift in Sources */,

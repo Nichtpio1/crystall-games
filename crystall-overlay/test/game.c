@@ -6,6 +6,7 @@
 #include "../core.h"
 #define DIR "C:\\ProgramData\\Crystall\\SignIn\\"
 static int fails; static char order[256], uri[1024];
+static const char *volatile g_named = "ms-xal-00000000445d26cc://auth";
 static void check(const char *what, int ok) { printf("%s %s\n", ok ? "ok  " : "FAIL", what); fails += !ok; }
 static void got(int id, const void *p, int size)
 {
@@ -47,7 +48,10 @@ int main(void)
     for (i = 0; i < 100 && !SteamAPI_ISteamUtils_IsOverlayEnabled(u); i++) Sleep(50);
     check("the overlay counts as on", SteamAPI_ISteamUtils_IsOverlayEnabled(u) == 1);
     check("other functions stay Steam's", SteamAPI_ISteamFriends_Other(f, 4) == 5);
-    run(got); check("Steam's own callback still arrives", !strcmp(order, "7/4 ") && *(int *)(void *)GetProcAddress(GetModuleHandleA("steamclient64.dll"), "g_released") == 1);
+    SteamAPI_ISteamFriends_ActivateGameOverlayToWebPage(f, "https://login.live.com/early", 1);
+    check("a protocol named too early is found in the game", ask(name, text, sizeof text) && !strncmp(text, g_named, strlen(g_named) - 7) && text[strlen(g_named) - 7] == '\n');
+    answer(name, ""); for (i = 0; i < 60 && !strstr(order, "331=0"); i++) { Sleep(50); run(got); }
+    { char *own = strstr(order, "7/4 "); check("Steam's own callback still arrives", own && *(int *)(void *)GetProcAddress(GetModuleHandleA("steamclient64.dll"), "g_released") == 1); }
     check("the protocol is taken and passed on", SteamAPI_ISteamFriends_RegisterProtocolInOverlayBrowser(f, "ms-xal-1") == 1 && real_calls() == 100);
     for (i = (int)strlen(url); i < 2600; i++) url[i] = 'a';
     order[0] = 0; SteamAPI_ISteamFriends_ActivateGameOverlayToWebPage(f, url, 1);

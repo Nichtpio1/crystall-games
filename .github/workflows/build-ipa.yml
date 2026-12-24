@@ -3956,6 +3956,10 @@ jobs:
         continue-on-error: true
         run: bash tools/build-bcd-helper.sh
 
+      # Crystall: the stand-in for Steam's overlay that brings the Minecraft games' Microsoft sign-in to the app (crystall-overlay/).
+      - name: Build the sign-in library (crystall-overlay-x64.dll)
+        run: bash tools/build-crystall-overlay.sh
+
       # BCD's winebrowser.exe (bcd-openurl/, round 625, the owner's item 23): what a Windows program runs to open a web page; the app
       # asks the player. x86-64 into arm64ec-windows, aarch64 into aarch64-windows, i686 into the i386 farm in place of Wine's own (after
       # the farm). A build that fails keeps the tracked programs; the check after it says whether each farm has BCD's.

@@ -12,14 +12,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build and try
-        shell: bash
+        shell: bash --noprofile --norc {0}
         run: |
-          set -e
           cd crystall-overlay; mkdir -p out
-          CC="$(command -v clang || true)"; gcc --version | head -1
-          F="-O2 -Wall -Wextra -Werror"
-          gcc $F -shared -o out/gameoverlayrenderer64.dll overlay.c
-          gcc $F -shared -o out/steamclient64.dll test/client.c
-          gcc $F -shared -o out/steam_api64.dll test/api.c
-          gcc $F -o out/game.exe test/game.c
-          cd out; for i in 1 2 3; do timeout 60 ./game.exe; done
+          F="-O2 -Wall -Wextra -Werror -Wno-format-truncation"
+          { gcc --version | head -1 &&
+            gcc $F -shared -o out/gameoverlayrenderer64.dll overlay.c &&
+            gcc $F -shared -o out/steamclient64.dll test/client.c &&
+            gcc $F -shared -o out/steam_api64.dll test/api.c &&
+            gcc $F -o out/game.exe test/game.c &&
+            cd out && for i in 1 2 3; do timeout 60 ./game.exe || exit 1; done; } > log.txt 2>&1
+          CODE=$?
+          cat log.txt
+          [ $CODE = 0 ] || { grep -E "error|FAIL|undefined" log.txt | head -20 | sed 's/^/::error::/'; tail -3 log.txt | sed 's/^/::error::/'; exit 1; }
+          echo "::notice::$(grep -c '^ok' log.txt) checks fine"
