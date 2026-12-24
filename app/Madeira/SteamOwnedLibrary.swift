@@ -605,11 +605,12 @@ final class SteamOwnedLibrary: ObservableObject {
         return cloudBaseline?["\(appID)"] ?? [:]
     }
 
-    private func recordBaseline(_ appID: Int, settled: [String: String]) {
-        guard !settled.isEmpty, let account = Self.accountKey(SteamSignIn.accountName) else { return }
+    private func recordBaseline(_ appID: Int, settled: [String: String], forget: [String] = []) {
+        guard !settled.isEmpty || !forget.isEmpty, let account = Self.accountKey(SteamSignIn.accountName) else { return }
         var files = baseline(appID)
         var changed = false
         for (key, sha) in settled where files[key] != sha { files[key] = sha; changed = true }
+        for key in forget where files.removeValue(forKey: key) != nil { changed = true }
         guard changed else { return }
         cloudBaseline?["\(appID)"] = files
         try? FileManager.default.createDirectory(at: Self.supportFolder, withIntermediateDirectories: true)
@@ -908,6 +909,22 @@ final class SteamOwnedLibrary: ObservableObject {
         return fresh
     }
 
+    /// Crystall: what is left of the app's space in the cloud, or nil when Steam does not say.
+    private func cloudSpace(_ appID: Int) async -> (bytes: Int64, files: Int64, whole: Int64)? {
+        var request = ProtobufEncoder()
+        request.writeUInt32(fieldNumber: 1, value: UInt32(appID))            // appid
+        guard let answer = try? await session.callServiceMethod(method: .cloudClientGetAppQuotaUsage, body: request.data, timeout: 20) else { return nil }
+        var decoder = ProtobufDecoder(answer)
+        var values: [Int: Int64] = [:]   // existing_files 1, existing_bytes 2, max_num_files 3, max_num_bytes 4
+        do {
+            while let tag = try decoder.readTag() {
+                if tag.wireType == .varint { values[Int(tag.fieldNumber)] = Int64(clamping: try decoder.readVarint()) } else { try decoder.skip(wireType: tag.wireType) }
+            }
+        } catch { return nil }
+        guard let bytes = values[4], let files = values[3], bytes > 0, files > 0 else { return nil }
+        return (bytes - (values[2] ?? 0), files - (values[1] ?? 0), bytes)
+    }
+
     /// Uploads the given device saves to Steam Cloud as one batch. Returns
     /// whether Steam accepted any file; the comparison that follows is what
     /// confirms the cloud now holds them.
@@ -918,6 +935,7 @@ final class SteamOwnedLibrary: ObservableObject {
         var batchID: UInt64 = 0
         var settled: [String: String] = [:]   // Crystall: what Steam accepted counts as in sync, whatever happens to the rest
         var failed: [Error] = []
+        var removed: [String] = []            // Crystall: keys of the saves taken out of the cloud
         func complete(_ ok: Bool) async {
             guard batchID != 0 else { return }
             var request = ProtobufEncoder()
@@ -945,10 +963,28 @@ final class SteamOwnedLibrary: ObservableObject {
                 }
                 SteamLog.event("[steam-cloud] app=\(appID) cloud copies backed up before upload files=\(replaced.count)")
             }
+            // Crystall: no room in the cloud: old saves the game deleted here leave it, each after a copy was put on this device
+            let space = await cloudSpace(appID)
+            var leaving: [SteamCloudEntry] = []
+            if let space {
+                let old = SteamCloudPlan.makeRoom(audit: state.audit, baseline: baseline(appID), wanted: wanted, freeBytes: space.bytes, freeFiles: space.files)
+                let backup = Self.cloudBackup(appID).appendingPathComponent("cloud", isDirectory: true)
+                for entry in old {
+                    guard !cloudBlocked, Self.cloudEnabled else { throw CancellationError() }
+                    guard let place = context.paths.location(cloudPath: entry.path), let file = try? await cloudFile(appID, entry) else { continue }
+                    var target = backup.appendingPathComponent(SteamCloudPaths.split(entry.path).root ?? "remote", isDirectory: true)
+                    for part in place.parts { target.appendPathComponent(part) }
+                    try FileManager.default.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
+                    try file.write(to: target, options: .atomic)
+                    leaving.append(entry)
+                }
+                SteamLog.event("[steam-cloud] app=\(appID) free-bytes=\(space.bytes) of=\(space.whole) free-files=\(space.files) old-saves-to-remove=\(leaving.count)/\(old.count)")
+            }
             var begin = ProtobufEncoder()
             begin.writeUInt32(fieldNumber: 1, value: UInt32(appID))          // appid
             begin.writeString(fieldNumber: 2, value: "BCD")              // machine_name
             for entry in wanted { begin.writeString(fieldNumber: 3, value: entry.path) }   // files_to_upload
+            for entry in leaving { begin.writeString(fieldNumber: 4, value: entry.path) }  // files_to_delete
             begin.writeUInt64(fieldNumber: 5, value: Self.cloudClientID)     // client_id
             begin.writeUInt64(fieldNumber: 6, value: UInt64(context.info.buildID))   // app_build_id
             var batch = ProtobufDecoder(try await session.callServiceMethod(method: .cloudBeginAppUploadBatch, body: begin.data, timeout: 30))
@@ -956,6 +992,15 @@ final class SteamOwnedLibrary: ObservableObject {
                 if tag.fieldNumber == 1, tag.wireType == .varint { batchID = try batch.readVarint() } else { try batch.skip(wireType: tag.wireType) }
             }
             guard batchID != 0 else { throw SteamFileError.invalid("Steam didn't set up an upload for this game.") }
+            for entry in leaving {
+                var request = ProtobufEncoder()
+                request.writeUInt32(fieldNumber: 1, value: UInt32(appID))    // appid
+                request.writeString(fieldNumber: 2, value: entry.path)       // filename
+                request.writeBool(fieldNumber: 3, value: true)               // is_explicit_delete
+                request.writeUInt64(fieldNumber: 4, value: batchID)          // upload_batch_id
+                let answer = try await session.callServiceMethodWithResult(method: .cloudClientDeleteFile, body: request.data, timeout: 30)
+                if answer.eresult == 1 { removed.append(entry.key) } else { SteamLog.event("[steam-cloud] app=\(appID) remove refused eresult=\(answer.eresult)") }
+            }
             func send(_ entry: SteamCloudEntry) async throws {
                 guard let place = context.paths.location(cloudPath: entry.path) else { return }
                 let url = try context.paths.resolve(base: place.base, parts: place.parts)
@@ -979,8 +1024,15 @@ final class SteamOwnedLibrary: ObservableObject {
                 request.writeUInt32(fieldNumber: 7, value: 0xFFFF_FFFF)              // platforms_to_sync: all
                 request.writeUInt32(fieldNumber: 9, value: session.cellID)           // cell_id
                 request.writeUInt64(fieldNumber: 13, value: batchID)                 // upload_batch_id
-                let answer = try SteamCloudUploadBlock.parse(
-                    try await session.callServiceMethod(method: .cloudClientBeginFileUpload, body: request.data, timeout: 30))
+                let begun = try await session.callServiceMethodWithResult(method: .cloudClientBeginFileUpload, body: request.data, timeout: 30)
+                guard begun.eresult == 1 else {
+                    SteamLog.event("[steam-cloud] app=\(appID) upload refused bytes=\(file.count) eresult=\(begun.eresult)")
+                    if begun.eresult == 25 {   // LimitExceeded
+                        throw SteamFileError.invalid("Steam Cloud has no room left for this game\(space.map { " (\($0.whole / 1_000_000) MB)" } ?? ""). Delete old saves in the game, then try again.")
+                    }
+                    throw SteamFileError.invalid("Steam did not take one of the save files (result \(begun.eresult)).")
+                }
+                let answer = try SteamCloudUploadBlock.parse(begun.body)
                 guard !answer.encrypt else { throw SteamFileError.invalid("Steam wants this upload encrypted, which BCD doesn't support.") }
                 var sent = true
                 var statuses: [Int] = []
@@ -1027,9 +1079,9 @@ final class SteamOwnedLibrary: ObservableObject {
             SteamLog.event("[steam-cloud] app=\(appID) upload failed after=\(done) reason=\(Self.reason(error))")
             state.problem = "Couldn't finish sending saves to Steam Cloud. \(SteamSignIn.message(error)) The saves on this device are untouched."
         }
-        recordBaseline(appID, settled: settled)
+        recordBaseline(appID, settled: settled, forget: removed)
         state.lastUpload = done; state.phase = .ready; cloud[appID] = state
-        return done > 0
+        return done > 0 || !removed.isEmpty
     }
 
     // MARK: Before Play

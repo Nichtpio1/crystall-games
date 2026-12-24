@@ -58,7 +58,7 @@ require('static var cloudQuitEnabled: Bool { cloudEnabled &&' in owned and 'if S
         and 'SteamOwnedLibrary.cloudEnabled ? SteamOwnedLibrary.shared.cloudUndecided.map(BCDLiveID.steam) : []' in store
         and 'SteamOwnedLibrary.cloudEnabled ? .cloud : nil' in front,
         "off: BCD's game page section, the library's note and the upload button are hidden")
-require(owned.count('Self.cloudEnabled else { throw CancellationError() }') == 3
+require(owned.count('Self.cloudEnabled else { throw CancellationError() }') == 4
         and 'guard Self.cloudEnabled, !cloudBusy.contains(appID)' in owned,
         'off: a running transfer stops between files and no choice is applied')
 turned_on = owned[owned.index('func cloudTurnedOn()'):owned.index('func cloudTurnedOff()')]
@@ -75,6 +75,8 @@ require('guard let state = cloud[appID] else { return .stale }' in owned,
 upload = owned[owned.index('private func upload(_ appID: Int'):owned.index('// MARK: Before Play')]
 require(upload.index('cloudFile(appID, entry)') < upload.index('.cloudBeginAppUploadBatch'),
         "an upload fetches the cloud's copy of every file it replaces before the batch opens")
+require(upload.index('try? await cloudFile(appID, entry)') < upload.index('leaving.append(entry)') < upload.index('.cloudClientDeleteFile'),
+        'a save leaves the cloud only after a copy of it was put on this device')
 require('appendingPathComponent("cloud", isDirectory: true)' in upload,
         "the cloud's copies go to the backup's cloud/ folder")
 require('urls(for: .documentDirectory' in owned and '"Steam Cloud Backups"' in owned,
@@ -181,6 +183,28 @@ let deleted = SteamCloudPlan.deletedMark + hex(1)
 check(only(plan(e(.cloudOnly, cloud: 1), deleted)) == "nothing", "left missing by choice: not asked again")
 check(only(plan(e(.cloudOnly, cloud: 2), deleted)) == "download", "  the cloud's copy changed since: downloaded (nothing here to lose)")
 check(only(plan(e(.differ, cloud: 1, local: 9), deleted)) == "ask", "  a new save of that name later: a choice")
+
+// Crystall: room in a full cloud. Oldest first, only what was in sync here, only as much as needed.
+func old(_ n: UInt8, _ time: UInt64, size: UInt64 = 10) -> SteamCloudEntry {
+    var x = SteamCloudEntry(path: "%WinAppDataRoaming%Game/old\(n)", kind: .cloudOnly)
+    (x.cloudSHA, x.cloudTime, x.cloudSize) = (sha(n), time, size)
+    return x
+}
+var stays = [SteamCloudEntry](), fresh = SteamCloudEntry(path: "%WinAppDataRoaming%Game/new", kind: .localOnly)
+for n in 1...3 { stays.append(SteamCloudEntry(path: "%WinAppDataRoaming%Game/same\(n)", kind: .same)) }
+(fresh.localSHA, fresh.localSize) = (sha(9), 15)
+let olds = [old(1, 300), old(2, 100), old(3, 200)]
+let record = [olds[0].key: hex(1), olds[1].key: SteamCloudPlan.missingMark + hex(2), olds[2].key: SteamCloudPlan.deletedMark + hex(3)]
+func room(_ entries: [SteamCloudEntry], _ known: [String: String], bytes: Int64, files: Int64 = 100) -> [String] {
+    SteamCloudPlan.makeRoom(audit: SteamCloudAudit(entries: entries), baseline: known, wanted: [fresh], freeBytes: bytes, freeFiles: files).map(\.name)
+}
+check(room(stays + olds, record, bytes: 15) == [], "enough room: nothing leaves the cloud")
+check(room(stays + olds, record, bytes: 10) == ["old2"], "too little room: the oldest save that is gone here leaves")
+check(room(stays + olds, record, bytes: -3) == ["old2", "old3"], "  as many as needed")
+check(room(stays + olds, record, bytes: 500, files: 0) == ["old2"], "  also when the number of files is the limit")
+check(room(stays + olds, [olds[0].key: hex(1)], bytes: -100) == ["old1"], "  never a save that was not in sync on this device")
+check(room(stays + olds, [olds[0].key: hex(7), olds[1].key: SteamCloudPlan.missingMark + hex(7)], bytes: -100) == [], "  nor one that changed in the cloud since")
+check(room(Array(stays.prefix(2)) + olds, record, bytes: -100) == [], "more saves gone than still here (a lost folder): nothing leaves")
 
 // The production comparison over a prefix laid out like a game that keeps its saves in
 // <install>/savedata/<64-bit Steam ID>/ (ufs path "savedata/{64BitSteamID}").

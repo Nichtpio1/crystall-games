@@ -811,6 +811,31 @@ struct SteamCloudPlan: Equatable, Sendable {
         }
         return plan
     }
+
+    /// Crystall: the cloud saves to take out so that `wanted` fits. A game that gives every save a new name and deletes the old
+    /// ones (Minecraft Legends) fills its space in the cloud, and Steam then refuses every upload; Steam's own client deletes
+    /// there what the game deleted. Only saves that were in sync on this device and are gone since, the oldest first, and no more
+    /// than needed. Nothing when more are gone than are still here: then the saves were lost, not deleted.
+    static func makeRoom(audit: SteamCloudAudit, baseline: [String: String], wanted: [SteamCloudEntry],
+                         freeBytes: Int64, freeFiles: Int64) -> [SteamCloudEntry] {
+        var bytes = wanted.reduce(Int64(0)) { $0 + Int64(clamping: $1.localSize) - ($1.cloudSHA.isEmpty ? 0 : Int64(clamping: $1.cloudSize)) } - freeBytes
+        var files = Int64(wanted.filter { $0.cloudSHA.isEmpty }.count) - freeFiles
+        guard bytes > 0 || files > 0 else { return [] }
+        let gone = audit.entries.filter { entry in
+            guard entry.kind == .cloudOnly, !entry.cloudSHA.isEmpty, let known = baseline[entry.key] else { return false }
+            let cloud = hex(entry.cloudSHA)
+            return known == cloud || known == missingMark + cloud || known == deletedMark + cloud
+        }
+        guard gone.count <= audit.count(.same) else { return [] }
+        var out: [SteamCloudEntry] = []
+        for entry in gone.sorted(by: { $0.cloudTime < $1.cloudTime }) {
+            guard bytes > 0 || files > 0 else { break }
+            out.append(entry)
+            bytes -= Int64(clamping: entry.cloudSize)
+            files -= 1
+        }
+        return out
+    }
 }
 
 // MARK: - Upload

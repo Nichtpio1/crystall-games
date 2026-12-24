@@ -83,6 +83,9 @@ enum SteamServiceMethod: String {
     case cloudBeginAppUploadBatch = "Cloud.BeginAppUploadBatch#1"
     case cloudClientBeginFileUpload = "Cloud.ClientBeginFileUpload#1"
     case cloudClientCommitFileUpload = "Cloud.ClientCommitFileUpload#1"
+    /// Crystall: how much of an app's space in the cloud is used, and taking a file out of it.
+    case cloudClientGetAppQuotaUsage = "Cloud.ClientGetAppQuotaUsage#1"
+    case cloudClientDeleteFile = "Cloud.ClientDeleteFile#1"
     case cloudCompleteAppUploadBatch = "Cloud.CompleteAppUploadBatchBlocking#1"
     /// Steam Workshop (BCDSteamWorkshop/): the account's subscribed items, browsing and searching an app's items, item details, subscribing.
     case workshopGetUserFiles = "PublishedFile.GetUserFiles#1"
