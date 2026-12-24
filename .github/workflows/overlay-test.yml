@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, 'sign-in*']
-    paths: ['crystall-overlay/**', '.github/workflows/overlay-test.yml']
+    paths: ['crystall-overlay/**', 'tools/build-crystall-overlay.sh', 'app/Madeira/CrystallSignIn.swift', '.github/workflows/overlay-test.yml']
 jobs:
   test:
     runs-on: windows-latest
@@ -21,8 +21,34 @@ jobs:
             gcc $F -shared -o out/steamclient64.dll test/client.c &&
             gcc $F -shared -o out/steam_api64.dll test/api.c &&
             gcc $F -o out/game.exe test/game.c &&
-            cd out && for i in 1 2 3; do timeout 60 ./game.exe || exit 1; done; } > log.txt 2>&1
+            ( cd out && for i in 1 2 3; do timeout 60 ./game.exe || exit 1; done ); } > log.txt 2>&1
           CODE=$?
           cat log.txt
           [ $CODE = 0 ] || { grep -E "error|FAIL|undefined" log.txt | head -20 | sed 's/^/::error::/'; tail -3 log.txt | sed 's/^/::error::/'; exit 1; }
           echo "::notice::$(grep -c '^ok' log.txt) checks fine"
+
+  # The same tools as the engine build, so a mistake shows here after a minute and not after an hour.
+  library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build it the way the engine build does
+        run: |
+          mkdir -p t && curl -fsSL https://github.com/mstorsjo/llvm-mingw/releases/download/20260421/llvm-mingw-20260421-ucrt-ubuntu-22.04-x86_64.tar.xz | tar xJ -C t --strip-components=1
+          MINGW="$PWD/t/bin" SHIP_DIR="$PWD/ship" bash tools/build-crystall-overlay.sh > log.txt 2>&1 || { cat log.txt; tail -15 log.txt | sed 's/^/::error::/'; exit 1; }
+          cat log.txt; ls -l ship
+
+  app:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and try the app's side
+        run: |
+          SDK="$(xcrun --sdk macosx --show-sdk-path)"; A="$(uname -m)"
+          { xcrun swiftc -swift-version 5 -sdk "$SDK" -target "$A-apple-ios17.0-macabi" -Fsystem "$SDK/System/iOSSupport/System/Library/Frameworks" \
+              -I "$SDK/System/iOSSupport/usr/lib/swift" -L "$SDK/System/iOSSupport/usr/lib/swift" \
+              -o try crystall-overlay/test/main.swift app/Madeira/CrystallSignIn.swift && ./try; } > log.txt 2>&1 || {
+              cat log.txt; grep -E "error|FAIL" log.txt | head -20 | sed 's/^/::error::/'; tail -3 log.txt | sed 's/^/::error::/'; exit 1; }
+          cat log.txt; echo "::notice::$(grep -c '^ok' log.txt) checks fine"
