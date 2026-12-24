@@ -1,0 +1,25 @@
+# The stand-in for Steam's overlay (crystall-overlay/): built and tried with a made-up Steam on Windows. A minute or two.
+name: Sign-in window test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'sign-in*']
+    paths: ['crystall-overlay/**', '.github/workflows/overlay-test.yml']
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and try
+        shell: bash
+        run: |
+          set -e
+          cd crystall-overlay; mkdir -p out
+          CC="$(command -v clang || true)"; gcc --version | head -1
+          F="-O2 -Wall -Wextra -Werror"
+          gcc $F -shared -o out/gameoverlayrenderer64.dll overlay.c
+          gcc $F -shared -o out/steamclient64.dll test/client.c
+          gcc $F -shared -o out/steam_api64.dll test/api.c
+          gcc $F -o out/game.exe test/game.c
+          cd out; for i in 1 2 3; do timeout 60 ./game.exe; done
