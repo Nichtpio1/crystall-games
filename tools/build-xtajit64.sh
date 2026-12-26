@@ -216,6 +216,8 @@ fi
 python3 "$R/tools/patch-fex-ios-mono-bp-unlocked-miss.py" "$R/FEX/FEXCore/Source/Interface/Core/Core.cpp"
 # From sky9662 (bcd-games #73, adapted 2026-12-02): the Turing Complete profile can recheck a missing executable mapped page.
 python3 "$R/tools/patch-fex-ios-exec-recheck.py" "$R/FEX/Source/Windows/Common/InvalidationTracker.cpp"
+# Crystall (2026-12-26, Minecraft Dungeons c0000005 at start): an iPhone protects 16 KB at once, so a program's rewrite of its own code is trapped by that page.
+python3 "$R/tools/patch-fex-ios-smc-host-page.py" "$R/FEX"
 # Whichever pin (round 626, agent C S4; Clair Obscur's crash reporter HWMBZ2, DQQR62, CDPEFN, 1FJAWW): an exception that arrives after the
 # emulator's context was torn down goes on to Wine instead of faulting on the null context ("[fex-fault] pc=...+0x1123c4" in 624-625).
 python3 "$R/tools/patch-fex-ios-ec-teardown-ctx.py" "$R/FEX" || echo "::warning::the torn-down context guard was not applied (FEX anchor changed); xtajit64.dll is built without it"
