@@ -228,7 +228,6 @@ struct CrystallGameScreen: View {
                     } else {
                         statusCard
                     }
-                    if CrystallSwitchCopy.titleID(appID) != nil { CrystallSwitchCard(appID: appID, title: title) }
                     if let installed = activeGame, installed.state.isInstalled {
                         CrystallGameSettingsCard(game: installed)
                         CrystallControlsCard(appID: appID, title: title)
@@ -571,53 +570,6 @@ private struct CrystallSteamSignIn: View {
 // MARK: - Crystall Games: the game's settings and its touch controls
 
 /// Reads and changes the game's library entry (LibraryEntry: what BCD keeps per game and uses at its next start).
-/// Crystall Games (2026-12-15): the Switch version of a game, played in the MeloNX the player installed and set up
-/// with their own Switch's files. Crystall only opens MeloNX's link for the game (melonx://game?id=<title id>, which
-/// MeloNX's AppEnvironment.handleDeepLink starts, enabling JIT first when it can); the game, keys and firmware stay in MeloNX.
-enum CrystallSwitchCopy {
-    /// The games' Switch title ids, in MeloNX's form (Ryujinx's GameInfo: ToString("x16"), lower case).
-    static func titleID(_ appID: Int) -> String? {
-        switch appID {
-        case CrystallGameLayouts.dungeons: return "01006c100ec08000"
-        case CrystallGameLayouts.legends: return "01007c6012cc8000"
-        case CrystallGameLayouts.dungeons2: return "0100a7c01b792000"
-        default: return nil
-        }
-    }
-    static func link(_ appID: Int) -> URL? { titleID(appID).flatMap { URL(string: "melonx://game?id=\($0)") } }
-}
-
-private struct CrystallSwitchCard: View {
-    let appID: Int
-    let title: String
-    @State private var missing = false
-
-    var body: some View {
-        CrystallCard {
-            Label("Switch version", systemImage: "gamecontroller.fill").font(.headline)
-            Text("Plays your own Switch copy of \(title) in MeloNX. Add the game, its update, your keys and firmware in MeloNX first: Crystall only opens it.")
-                .font(.subheadline).foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            CrystallBigButton(title: "Play in MeloNX", symbol: "play.fill") {
-                guard let url = CrystallSwitchCopy.link(appID) else { return }
-                NSLog("[Crystall] Switch version of %@: opening MeloNX", title)
-                UIApplication.shared.open(url) { opened in
-                    if !opened { NSLog("[Crystall] MeloNX is not installed") }
-                    missing = !opened
-                }
-            }
-            if missing {
-                Text("MeloNX isn't installed on this device. Install it with SideStore, then try again.")
-                    .font(.footnote).foregroundStyle(.orange)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            Text("If MeloNX opens but the game doesn't start, the game isn't in MeloNX's list yet.")
-                .font(.footnote).foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-    }
-}
-
 @MainActor private enum CrystallEntry {
     static func current(_ appID: Int) -> LibraryEntry? {
         if CrystallCopy.current(appID) == .microsoft { return CrystallMojangDungeons.entry }

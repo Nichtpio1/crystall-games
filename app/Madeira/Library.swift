@@ -332,6 +332,10 @@ struct LibraryEntry: Codable, Identifiable {
     var gameConfigText: String? {
         var lines: [String] = []
         if let metalFXUpscale { lines.append("metalfx-upscale = \(metalFXUpscale)") }
+        // Crystall: the Microsoft copy of Minecraft Dungeons rewrites its own code while it starts, and on some devices it then
+        // stops with 0xC0000005 at a different place each time. The emulator checks all code it runs for such rewrites, and
+        // translates it only when it is reached: slower, and more exact. The game's own lines come after these and win.
+        if relativePath.contains("Minecraft Dungeons (Microsoft)/") { lines += ["env.FEX_SMCCHECKS = full", "env.FEX_MULTIBLOCK = 0"] }
         if let config, !config.isEmpty { lines.append(config) }
         return lines.isEmpty ? nil : lines.joined(separator: "\n")
     }
