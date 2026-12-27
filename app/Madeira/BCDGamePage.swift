@@ -1049,7 +1049,7 @@ struct BCDGamePagePlan: Equatable {
             // and the iOS version (iOS 18/26: 17 -> 63 GB, iOS 27: 454 -> 512 GB); extended virtual addressing changed
             // it on no iOS version in the logs (126 logs on iOS 27, 6 on iOS 18.3/26.6.1), so a missing VA+ gets no note.
             if let limit = system.memoryLimitBytes, !system.increasedMemoryLimit {
-                notes.append(Note(text: "iOS gives BCD only \(BCDFormat.bytes(limit)) here: this install lacks the increased memory limit, so large games close early. Add it with GetMoreRam, or sign BCD with a paid developer account.", warning: true))
+                notes.append(Note(text: "iOS gives Crystall only \(BCDFormat.bytes(limit)) here: this install lacks the increased memory limit, so large games close early. Turn it on in Settings, More RAM, then refresh Crystall in SideStore.", warning: true))
             } else if let limit = system.memoryLimitBytes, limit <= Self.tinyLimitBytes, game.size == nil || (game.size ?? 0) >= Self.largeGameBytes {
                 // Round 630 (agent U S9; SCP: Secret Laboratory 1CKN4G, The Alto Collection 2BQN2G and JD41AM): a 4 GB iPhone (11/12/13
                 // class) lets apps use about 2.3 GB even with the increased limit. A game started from its own folder has no size, so the

@@ -1082,7 +1082,7 @@ import UniformTypeIdentifiers
     /// cannot fix it: say what can (2026-10-20: 54 of 257 logs came from such installs).
     private static let reportAdvice: String = EntitlementStatus.check().increasedMemory
         ? "Share the report to send it."
-        : "This install lacks the increased memory limit, the usual cause on it: add it with GetMoreRam, or sign BCD with a paid developer account, before sending a report."
+        : "This install lacks the increased memory limit, the usual cause on it: turn it on in Crystall (Settings, More RAM), refresh Crystall in SideStore, and try again before sending a report."
 
     /// How a start ended, in auto-tune's words.
     private static func said(_ outcome: String) -> String { AutoTune.enabled ? AutoTuneOffer.outcomeText(outcome) : outcome }

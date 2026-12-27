@@ -948,6 +948,7 @@ final class LibraryModel: ObservableObject {
         // Night round 2026-11-11 (G7 S2, Meccha Chameleon F4WD9B): 3 is the exit code of abort() and of Unreal's crash handler.
         let kind = status == 0xC0000005 ? " (access violation)" : status == 0xC0000017 ? " (not enough memory)"
             : status == 0xC0000135 ? " (a file the game needs was not found)"
+            : status == 0xC0000417 ? " (a Windows function got a value it does not accept)"
             : status == DockGameEndRules.abortStatus ? " (the game stopped itself: a crash or an abort)" : ""
         return "The game quit with Windows error 0x\(String(status, radix: 16, uppercase: true))\(kind). To report the problem, export the diagnostic log."
     }

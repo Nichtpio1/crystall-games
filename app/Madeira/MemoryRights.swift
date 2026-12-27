@@ -18,17 +18,16 @@ enum MemoryRights {
 
     /// Where a log is sent (Settings › Logs, a game's page).
     static let sendLogAdvice = "This install lacks the increased memory limit, the usual cause of crashes on it. "
-        + "Add it with GetMoreRam, or sign BCD with a paid developer account, before sending a log."
+        + "Turn it on in Crystall: Settings, More RAM; then refresh Crystall in SideStore, before sending a log."
 
     /// The box at start.
     static let startNotice = "This install lacks the increased memory limit, so iOS closes large games early; "
-        + "small games can still run. Add it with GetMoreRam (with SideStore or LiveContainer), or sign BCD with "
-        + "a paid developer account. BCD's README explains how."
+        + "small games can still run. Turn it on in Crystall: Settings, More RAM; then refresh Crystall in SideStore."
 
     /// Where a game has just stopped on an install without the limit (the Dock's stopped screen, auto-tune's alert): round 624 (agent N S1;
     /// Q9NC0W/YNBVQ8 wrote "does not start on iPhone 15 Pro" and "Wine starts but not the game"); the install, not the game, is the usual reason.
     static let failureNote = "This install lacks the increased memory limit, the usual reason a game stops this early. "
-        + "Add it with GetMoreRam (with SideStore or LiveContainer), or sign BCD with a paid developer account."
+        + "Turn it on in Crystall: Settings, More RAM; then refresh Crystall in SideStore."
 
     /// The defaults key holding the build the box was last shown for.
     static let shownBuildKey = "bcd.memoryNotice.shownBuild"
